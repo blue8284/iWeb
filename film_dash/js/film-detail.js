@@ -106,18 +106,25 @@ const FilmDetail = (() => {
 
     function renderVersion(v) {
         const isDead = v.link_status && v.link_status !== 'active';
-        const statusBadge = isDead
-            ? `<span class="v-status" style="color:var(--color-danger);font-size:0.65rem;font-weight:600;">⚠ ${esc(v.link_status)}</span>`
-            : '';
-        return `<div class="version-item${isDead ? ' version-dead' : ''}" style="${isDead ? 'opacity:0.5;' : ''}">
-            <span class="v-res">${esc(v.resolution || '?')}</span>
-            <span class="v-format">${esc(v.video_format || '')}</span>
-            <span class="v-size">${fmtSize(v.size_gb)}</span>
-            <span class="v-dl">${fmtNum(v.download_count)} dl</span>
-            ${isDead
-                ? `<span class="v-status-badge">${statusBadge}</span>`
-                : `<a class="dl-link" href="${esc(v.fshare_url)}" target="_blank" rel="noopener"
-                     onclick="event.stopPropagation()">📥 Download</a>`}
+        const res = (v.resolution || '?').toLowerCase();
+        const is4k = res.indexOf('2160') >= 0 || res.indexOf('4k') >= 0;
+        const is1080 = res.indexOf('1080') >= 0;
+        const resClass = is4k ? 'quality-4k' : (is1080 ? 'quality-1080p' : '');
+        const resLabel = is4k ? '💎 4K UHD' : (is1080 ? '🔵 1080p' : esc(v.resolution || 'HD'));
+
+        return `<div class="version-item${isDead ? ' version-dead' : ''}">
+            <div class="v-main-info">
+                <span class="v-res ${resClass}">${resLabel}</span>
+                <span class="v-format">${esc(v.video_format || '')}</span>
+                <span class="v-size">💾 ${fmtSize(v.size_gb)}</span>
+                <span class="v-dl">📥 ${fmtNum(v.download_count)} dl</span>
+            </div>
+            <div class="v-action-wrap">
+                ${isDead
+                    ? `<span class="v-status-badge">⚠ Link Dead</span>`
+                    : `<a class="btn-fshare-download" href="${esc(v.fshare_url)}" target="_blank" rel="noopener"
+                         onclick="event.stopPropagation()">📥 Tải Fshare</a>`}
+            </div>
         </div>`;
     }
 

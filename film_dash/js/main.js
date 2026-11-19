@@ -150,10 +150,101 @@
         }
     }
 
-    // ── Global helpers (used by stats.js cross-module jumps) ──
+    // ── Global helpers (used by stats.js cross-module jumps and glance bar) ──
+    function openBrowse() {
+        document.querySelectorAll('.sidebar-item').forEach(i => {
+            i.classList.toggle('active', i.dataset.view === 'browse');
+        });
+        setActiveModule('browseModule');
+        setBreadcrumb('Kho phim', 'Tất cả');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterBrowse4K() {
+        openBrowse();
+        const sel = document.getElementById('filterResolution');
+        if (sel) {
+            sel.value = '2160p';
+            if (typeof BrowseModule !== 'undefined' && BrowseModule.applyFilters) {
+                BrowseModule.applyFilters();
+            }
+        }
+        setBreadcrumb('Kho phim', 'Chất lượng 4K UHD');
+    }
+
+    function openSubtab(st) {
+        const sub = document.querySelector(`.sidebar-subitem[data-st="${st}"]`);
+        if (sub) {
+            sub.click();
+        } else {
+            showStatsModule();
+            if (typeof StatsModule !== 'undefined' && StatsModule.renderSubtab) {
+                StatsModule.renderSubtab(st);
+            }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Render Quick Glance Bar ────────────────────
+    function renderGlanceSummary() {
+        const bar = document.getElementById('glanceSummaryBar');
+        if (!bar || !FilmData.isLoaded()) return;
+
+        const stats = FilmData.getLibraryStats ? FilmData.getLibraryStats() : null;
+        if (!stats) return;
+
+        const totalDlFormatted = stats.totalDownloads > 1000
+            ? (stats.totalDownloads / 1000).toFixed(1) + 'k+'
+            : fmtNum(stats.totalDownloads);
+
+        bar.innerHTML = `
+            <div class="glance-card glance-card-films" onclick="window.filmDashHelpers.openBrowse()" title="Xem toàn bộ kho phim">
+                <div class="glance-card-icon">🎬</div>
+                <div class="glance-card-content">
+                    <div class="glance-card-val">${fmtNum(stats.totalFilms)}</div>
+                    <div class="glance-card-label">Kho phim sẵn sàng</div>
+                </div>
+                <div class="glance-card-sub">Khám phá ↗</div>
+            </div>
+            <div class="glance-card glance-card-4k" onclick="window.filmDashHelpers.filterBrowse4K()" title="Lọc xem riêng các phim bản 4K UHD">
+                <div class="glance-card-icon">💎</div>
+                <div class="glance-card-content">
+                    <div class="glance-card-val">${stats.count4k} phim</div>
+                    <div class="glance-card-label">Bản 4K Ultra HD</div>
+                </div>
+                <div class="glance-card-sub">Lọc 4K ↗</div>
+            </div>
+            <div class="glance-card glance-card-active" onclick="window.filmDashHelpers.openSubtab('new')" title="Xem danh sách phim mới cập nhật">
+                <div class="glance-card-icon">⚡</div>
+                <div class="glance-card-content">
+                    <div class="glance-card-val">${stats.activeVersions} link</div>
+                    <div class="glance-card-label">Bản tải Active Fshare</div>
+                </div>
+                <div class="glance-card-sub">Mới về ↗</div>
+            </div>
+            <div class="glance-card glance-card-dl" onclick="window.filmDashHelpers.openSubtab('topdl')" title="Xem phim có lượt tải cao nhất">
+                <div class="glance-card-icon">📥</div>
+                <div class="glance-card-content">
+                    <div class="glance-card-val">${totalDlFormatted}</div>
+                    <div class="glance-card-label">Lượt tải thư viện</div>
+                </div>
+                <div class="glance-card-sub">Top tải ↗</div>
+            </div>
+        `;
+    }
+
+    function fmtNum(n) {
+        if (n == null) return '0';
+        return Number(n).toLocaleString('en-US');
+    }
+
     window.filmDashHelpers = {
         setBreadcrumb: setBreadcrumb,
         showStatsModule: showStatsModule,
+        openBrowse: openBrowse,
+        filterBrowse4K: filterBrowse4K,
+        openSubtab: openSubtab,
+        renderGlanceSummary: renderGlanceSummary,
     };
 
     // ── Keyboard shortcuts ─────────────────────────
@@ -190,6 +281,7 @@
 
         updateFilmCount();
         updateSubtitle();
+        renderGlanceSummary();
 
         // Init sub-modules with error isolation
         try { BrowseModule.init(); } catch (e) { console.error('BrowseModule.init:', e); }

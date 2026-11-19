@@ -270,22 +270,30 @@ const StatsModule = (() => {
 
         parts.push('<div class="dz-media">');
         if (film.poster_url) {
-            parts.push('<img class="dz-poster" src="' + esc(film.poster_url) +
-                '" alt="' + esc(film.title) + '" loading="lazy">');
+            parts.push('<div class="dz-poster-wrap">' +
+                '<div class="dz-ambient-bg" style="background-image:url(\'' + esc(film.poster_url) + '\')"></div>' +
+                '<img class="dz-poster" src="' + esc(film.poster_url) +
+                '" alt="' + esc(film.title) + '" loading="lazy">' +
+                '</div>');
         } else {
             parts.push('<div class="dz-poster dz-poster-na">🎬</div>');
         }
         parts.push('</div>');
 
+        parts.push('<div class="dz-header-info">');
         parts.push('<div class="dz-title">' + esc(film.title) + '</div>');
-        parts.push('<div class="dz-meta">' + (film.year || '?'));
-        if (film.runtime) parts.push(' · ' + film.runtime + ' min');
+        parts.push('<div class="dz-meta">' +
+            '<span class="dz-meta-year">' + (film.year || '?') + '</span>' +
+            (film.runtime ? ' · <span class="dz-meta-runtime">⏱️ ' + film.runtime + ' min</span>' : '') +
+            '</div>');
         parts.push('</div>');
 
         if (film.rating) {
-            parts.push('<div class="dz-rating">⭐ ' + fmtRating(film.rating));
-            if (film.votes) parts.push(' <span class="dz-muted">(' + fmtNum(film.votes) + ' votes)</span>');
-            parts.push('</div>');
+            parts.push('<div class="dz-rating-box">' +
+                '<div class="dz-rating-badge">⭐ <strong>' + fmtRating(film.rating) + '</strong>' +
+                '<span class="dz-rating-scale">/10</span></div>' +
+                (film.votes ? '<span class="dz-rating-votes">(' + fmtNum(film.votes) + ' đánh giá)</span>' : '') +
+                '</div>');
         }
 
         if (film.genres && film.genres.length) {
@@ -296,6 +304,14 @@ const StatsModule = (() => {
             parts.push('</div>');
         }
 
+        if (film.trailer_url) {
+            parts.push('<div class="dz-trailer-action">' +
+                '<button class="btn btn-trailer-play" ' +
+                'onclick="TrailerPlayer.play(\'' + esc(film.trailer_url) + '\', \'' + esc(film.title) + '\')">' +
+                '<span class="trailer-play-icon">▶</span> Xem Trailer</button>' +
+                '</div>');
+        }
+
         var wpText = FilmData.getWatchProvidersText(film.watch_providers);
         if (wpText) parts.push('<div class="watch-provider-line">' + wpText + '</div>');
 
@@ -303,8 +319,30 @@ const StatsModule = (() => {
             parts.push('<div class="dz-plot">' + esc(film.plot) + '</div>');
         }
 
+        // Versions (active + dead)
+        var versions = film.versions || [];
+        var active = versions.filter(function(v) { return v.link_status === 'active'; });
+        var dead = versions.filter(function(v) { return v.link_status !== 'active'; });
+        if (versions.length) {
+            parts.push('<div class="dz-section">' +
+                '<div class="dz-section-title">⚡ CÁC PHIÊN BẢN TẢI (' + active.length + ' active)</div>');
+            active.forEach(function(v) {
+                parts.push(renderApiVersion(v, false));
+            });
+            if (dead.length) {
+                parts.push('<div class="dz-dead-count">⚠ ' + dead.length + ' bản tải đã hỏng (dead)</div>');
+                dead.forEach(function(v) {
+                    parts.push(renderApiVersion(v, true));
+                });
+            }
+            parts.push('</div>');
+        } else {
+            parts.push('<div class="dz-section"><div class="dz-section-title">⚡ CÁC PHIÊN BẢN TẢI</div>' +
+                '<div class="dz-empty">Chưa có phiên bản tải</div></div>');
+        }
+
         if (film.actors && film.actors.length) {
-            parts.push('<div class="dz-section"><div class="dz-section-title">Cast</div><div class="person-chips">');
+            parts.push('<div class="dz-section"><div class="dz-section-title">🎭 Diễn viên</div><div class="person-chips">');
             film.actors.slice(0, 8).forEach(function(a) {
                 parts.push('<span class="person-chip actor-chip" style="cursor:pointer;" ' +
                     'onclick="StatsModule.selectPersonFilms(\'' + esc(a.name) + '\')">🎭 ' + esc(a.name) + '</span>');
@@ -313,7 +351,7 @@ const StatsModule = (() => {
         }
 
         if (film.directors && film.directors.length) {
-            parts.push('<div class="dz-section"><div class="dz-section-title">Directors</div><div class="person-chips">');
+            parts.push('<div class="dz-section"><div class="dz-section-title">🎬 Đạo diễn</div><div class="person-chips">');
             film.directors.slice(0, 4).forEach(function(d) {
                 parts.push('<span class="person-chip director-chip" style="cursor:pointer;" ' +
                     'onclick="StatsModule.selectPersonFilms(\'' + esc(d.name) + '\')">🎬 ' + esc(d.name) + '</span>');
@@ -321,56 +359,38 @@ const StatsModule = (() => {
             parts.push('</div></div>');
         }
 
-        // Versions (active + dead)
-        var versions = film.versions || [];
-        var active = versions.filter(function(v) { return v.link_status === 'active'; });
-        var dead = versions.filter(function(v) { return v.link_status !== 'active'; });
-        if (versions.length) {
-            parts.push('<div class="dz-section"><div class="dz-section-title">Versions (' + versions.length + ')</div>');
-            active.forEach(function(v) {
-                parts.push(renderApiVersion(v, false));
-            });
-            if (dead.length) {
-                parts.push('<div class="dz-dead-count">⚠ ' + dead.length + ' dead version' +
-                    (dead.length > 1 ? 's' : '') + '</div>');
-                dead.forEach(function(v) {
-                    parts.push(renderApiVersion(v, true));
-                });
-            }
-            parts.push('</div>');
-        } else {
-            parts.push('<div class="dz-section"><div class="dz-section-title">Versions</div>' +
-                '<div class="dz-empty">No versions</div></div>');
-        }
-
-        if (film.trailer_url) {
-            parts.push('<div class="dz-actions">' +
-                '<button class="btn btn-primary btn-sm" ' +
-                'onclick="TrailerPlayer.play(\'' + esc(film.trailer_url) + '\', \'' + esc(film.title) + '\')">▶ Trailer</button>' +
-                '</div>');
-        }
-
         return parts.join('');
     }
 
     function renderApiVersion(v, isDead) {
-        var res = esc(v.resolution || '?');
-        var fmt = esc(v.video_format || '');
+        var res = (v.resolution || '?').toLowerCase();
+        var is4k = res.indexOf('2160') >= 0 || res.indexOf('4k') >= 0;
+        var is1080 = res.indexOf('1080') >= 0;
+        var resClass = is4k ? 'dz-res-4k' : (is1080 ? 'dz-res-1080' : 'dz-res-other');
+        var resLabel = is4k ? '💎 4K UHD' : (is1080 ? '🔵 1080p FHD' : esc(v.resolution || 'HD'));
+
+        var fmt = esc(v.video_format || 'REMUX/WEB-DL');
         var size = (v.size_gb != null) ? Number(v.size_gb).toFixed(1) + ' GB' : '';
         var dl = (v.download_count != null) ? fmtNum(v.download_count) + ' dl' : '';
         var extra = (v.name || v.folder_name || '');
 
-        var badge = isDead
-            ? '<span class="v-status-badge" title="' + esc(extra) + '">⚠ Dead</span>'
-            : '<a class="dl-link" href="' + esc(fshareUrl(v.linkcode)) +
-                '" target="_blank" rel="noopener" onclick="event.stopPropagation()">📥 Download</a>';
+        var ctaHtml = isDead
+            ? '<span class="dz-dead-badge" title="' + esc(extra) + '">⚠ Link Dead</span>'
+            : '<a class="btn-fshare-download" href="' + esc(fshareUrl(v.linkcode)) +
+                '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' +
+                '<span class="fshare-icon">📥</span> Tải Fshare <span class="fshare-code">' + esc(v.linkcode) + '</span></a>';
 
-        return '<div class="dz-version' + (isDead ? ' dz-version-dead' : '') + '">' +
-            '<span class="dz-v-res">' + res + '</span>' +
-            '<span class="dz-v-fmt">' + fmt + '</span>' +
-            '<span class="dz-v-size">' + size + '</span>' +
-            '<span class="dz-v-dl">' + dl + '</span>' +
-            '<span class="dz-v-link">' + badge + '</span>' +
+        return '<div class="dz-version-card' + (isDead ? ' dz-version-card-dead' : '') + '">' +
+            '<div class="dz-vc-top">' +
+                '<span class="dz-res-badge ' + resClass + '">' + resLabel + '</span>' +
+                (size ? '<span class="dz-vc-size">💾 ' + size + '</span>' : '') +
+                (dl ? '<span class="dz-vc-dl">📥 ' + dl + '</span>' : '') +
+            '</div>' +
+            '<div class="dz-vc-name" title="' + esc(extra) + '">' + esc(extra || fmt) + '</div>' +
+            '<div class="dz-vc-bottom">' +
+                '<span class="dz-vc-fmt">' + fmt + '</span>' +
+                ctaHtml +
+            '</div>' +
             '</div>';
     }
 
@@ -499,6 +519,16 @@ const StatsModule = (() => {
 
     // ── New Arrivals (API waterfall + day list + detail zone) ──
 
+    var naFilterType = 'all'; // 'all' | '4k' | 'rated' | 'active'
+    var naCachedData = null;
+
+    function setNaQuickFilter(type) {
+        naFilterType = type || 'all';
+        if (naCachedData) {
+            renderNewArrivalsData(naCachedData);
+        }
+    }
+
     // Shell: layout with waterfall anchor, day-grouped list and shared detail zone.
     // Returns HTML; data is fetched async via loadNewArrivals().
     function renderNewArrivals() {
@@ -506,18 +536,26 @@ const StatsModule = (() => {
             '<div class="subtab-body">' +
                 '<div class="chart-anchor" id="newArrivalsChartAnchor">' +
                     '<div class="chart-container na-chart-box">' +
-                        '<div class="chart-title">📅 Films by day (last ' + naDays + 'd)</div>' +
+                        '<div class="chart-title">📅 Phim mới cập nhật theo ngày (gần nhất ' + naDays + ' ngày)</div>' +
                         '<canvas id="chartNewArrivals"></canvas>' +
                     '</div>' +
                 '</div>' +
                 '<div class="na-controls">' +
-                    '<div class="range-toggle" id="naRangeToggle">' +
-                        '<button class="range-btn' + (naDays === 7 ? ' active' : '') + '" ' +
-                            'onclick="StatsModule.selectNewArrivalRange(7)">7d</button>' +
-                        '<button class="range-btn' + (naDays === 30 ? ' active' : '') + '" ' +
-                            'onclick="StatsModule.selectNewArrivalRange(30)">30d</button>' +
-                        '<button class="range-btn' + (naDays === 90 ? ' active' : '') + '" ' +
-                            'onclick="StatsModule.selectNewArrivalRange(90)">90d</button>' +
+                    '<div class="na-controls-left">' +
+                        '<div class="range-toggle" id="naRangeToggle">' +
+                            '<button class="range-btn' + (naDays === 7 ? ' active' : '') + '" ' +
+                                'onclick="StatsModule.selectNewArrivalRange(7)">7 ngày</button>' +
+                            '<button class="range-btn' + (naDays === 30 ? ' active' : '') + '" ' +
+                                'onclick="StatsModule.selectNewArrivalRange(30)">30 ngày</button>' +
+                            '<button class="range-btn' + (naDays === 90 ? ' active' : '') + '" ' +
+                                'onclick="StatsModule.selectNewArrivalRange(90)">90 ngày</button>' +
+                        '</div>' +
+                        '<div class="na-quick-filters" id="naQuickFilters">' +
+                            '<button class="btn-filter-pill' + (naFilterType === 'all' ? ' active' : '') + '" onclick="StatsModule.setNaQuickFilter(\'all\')">Tất cả</button>' +
+                            '<button class="btn-filter-pill' + (naFilterType === '4k' ? ' active' : '') + '" onclick="StatsModule.setNaQuickFilter(\'4k\')">💎 4K UHD</button>' +
+                            '<button class="btn-filter-pill' + (naFilterType === 'rated' ? ' active' : '') + '" onclick="StatsModule.setNaQuickFilter(\'rated\')">⭐ Điểm ≥ 7.0</button>' +
+                            '<button class="btn-filter-pill' + (naFilterType === 'active' ? ' active' : '') + '" onclick="StatsModule.setNaQuickFilter(\'active\')">🟢 Link sống</button>' +
+                        '</div>' +
                     '</div>' +
                     '<span class="na-filter-info" id="naFilterInfo"></span>' +
                 '</div>' +
@@ -525,9 +563,9 @@ const StatsModule = (() => {
             '</div>' +
             '<aside class="detail-zone" id="detailZone">' +
                 '<button class="detail-zone-toggle" id="detailZoneToggle" ' +
-                    'onclick="StatsModule.toggleDetailZone()" title="Collapse / expand">📎</button>' +
+                    'onclick="StatsModule.toggleDetailZone()" title="Thu nhỏ / Mở rộng">📎 Chi tiết & Tải phim</button>' +
                 '<div class="detail-zone-content" id="detailZoneContent">' +
-                    '<div class="wl-empty">👆 Chọn một phim<br>để xem chi tiết</div>' +
+                    '<div class="wl-empty">👆 Chọn một phim bên trái<br>để xem các link tải Fshare</div>' +
                 '</div>' +
             '</aside>' +
         '</div>';
@@ -542,7 +580,7 @@ const StatsModule = (() => {
 
         var listEl = document.getElementById('newArrivalsList');
         if (!listEl) return;
-        listEl.innerHTML = '<div class="wl-empty">Loading…</div>';
+        listEl.innerHTML = '<div class="wl-empty">Đang tải danh sách phim mới…</div>';
 
         var url = '/api/new-arrivals?days=' + days;
         if (naSelectedDay) url += '&date=' + encodeURIComponent(naSelectedDay);
@@ -553,39 +591,40 @@ const StatsModule = (() => {
                 return res.json();
             })
             .then(function(data) {
+                naCachedData = data;
                 renderNewArrivalsData(data);
             })
             .catch(function() {
                 var el = document.getElementById('newArrivalsList');
                 if (el) {
                     el.innerHTML = '<div class="wl-empty">❌ Không thể tải dữ liệu' +
-                        '<br><button class="btn" onclick="StatsModule.retryNewArrivals()">🔄 Retry</button></div>';
+                        '<br><button class="btn" onclick="StatsModule.retryNewArrivals()">🔄 Thử lại</button></div>';
                 }
             });
     }
 
     // Group API rows by first_seen and render waterfall chart + day list.
     function renderNewArrivalsData(data) {
-        var films = (data && data.films) || [];
+        var rawFilms = (data && data.films) || [];
 
-        // Group by day (descending)
-        var byDay = {};
-        films.forEach(function(f) {
+        // Waterfall chart luôn tính trên toàn bộ rawFilms
+        var chartByDay = {};
+        rawFilms.forEach(function(f) {
             var d = f.first_seen || 'unknown';
-            if (!byDay[d]) byDay[d] = [];
-            byDay[d].push(f);
+            if (!chartByDay[d]) chartByDay[d] = [];
+            chartByDay[d].push(f);
         });
-        var days = Object.keys(byDay).sort(function(a, b) {
+        var chartDays = Object.keys(chartByDay).sort(function(a, b) {
             if (a === 'unknown') return 1;
             if (b === 'unknown') return -1;
             return b.localeCompare(a);
         });
 
         // Waterfall chart: films per day + deleted per day
-        var labels = days;
-        var values = days.map(function(d) { return byDay[d].length; });
-        var deleted = days.map(function(d) {
-            return byDay[d].filter(function(f) { return f.deleted_at; }).length;
+        var labels = chartDays;
+        var values = chartDays.map(function(d) { return chartByDay[d].length; });
+        var deleted = chartDays.map(function(d) {
+            return chartByDay[d].filter(function(f) { return f.deleted_at; }).length;
         });
 
         FilmData.destroyCharts();
@@ -594,18 +633,18 @@ const StatsModule = (() => {
             data: {
                 labels: labels,
                 datasets: [
-                    { label: 'Films', data: values,
-                      backgroundColor: 'rgba(229,9,20,0.7)',
-                      borderColor: '#e50914', borderWidth: 1, borderRadius: 2 },
-                    { label: 'Deleted', data: deleted,
+                    { label: 'Phim sẵn sàng', data: values,
+                      backgroundColor: 'rgba(229,9,20,0.8)',
+                      borderColor: '#e50914', borderWidth: 1, borderRadius: 4 },
+                    { label: 'Đã xóa (Dead)', data: deleted,
                       backgroundColor: 'rgba(100,116,139,0.5)',
-                      borderColor: '#64748b', borderWidth: 1, borderRadius: 2 },
+                      borderColor: '#64748b', borderWidth: 1, borderRadius: 4 },
                 ],
             },
             options: Object.assign({}, FilmData.defaultChartOptions('', 'bar'), {
                 animation: { duration: 600, easing: 'easeOutQuart' },
                 plugins: { legend: { display: true, position: 'top',
-                    labels: { color: '#94a3b8', font: { size: 10 }, boxWidth: 12 } } },
+                    labels: { color: '#94a3b8', font: { size: 11 }, boxWidth: 12 } } },
                 onClick: function(e, els) {
                     if (els && els.length) {
                         var day = labels[els[0].index];
@@ -623,15 +662,62 @@ const StatsModule = (() => {
             });
         }
 
-        // Filter info: show when a day is selected
+        // Update quick filter buttons active state
+        var qf = document.getElementById('naQuickFilters');
+        if (qf) {
+            qf.querySelectorAll('.btn-filter-pill').forEach(function(btn) {
+                var isAct = (btn.getAttribute('onclick') || '').indexOf('\'' + naFilterType + '\'') >= 0;
+                btn.classList.toggle('active', isAct);
+            });
+        }
+
+        // Lọc danh sách phim theo naFilterType
+        var filteredFilms = rawFilms.filter(function(f) {
+            if (naFilterType === 'all') return true;
+            var dl = FilmData.getFilmDownloadSummary ? FilmData.getFilmDownloadSummary(f.imdb_id) : null;
+            if (naFilterType === '4k') {
+                return dl && dl.has4k;
+            }
+            if (naFilterType === 'rated') {
+                var r = (dl && dl.rating) || f.rating;
+                return r != null && r >= 7.0;
+            }
+            if (naFilterType === 'active') {
+                return !f.deleted_at && dl && dl.activeCount > 0;
+            }
+            return true;
+        });
+
+        // Nhóm theo ngày sau khi lọc
+        var byDay = {};
+        filteredFilms.forEach(function(f) {
+            var d = f.first_seen || 'unknown';
+            if (!byDay[d]) byDay[d] = [];
+            byDay[d].push(f);
+        });
+        var days = Object.keys(byDay).sort(function(a, b) {
+            if (a === 'unknown') return 1;
+            if (b === 'unknown') return -1;
+            return b.localeCompare(a);
+        });
+
+        // Filter info: show when a day or filter is selected
         var info = document.getElementById('naFilterInfo');
         if (info) {
+            var parts = [];
             if (naSelectedDay) {
                 var n = (byDay[naSelectedDay] || []).length;
-                info.innerHTML = '📆 ' + naSelectedDay + (n ? ' — ' + n + ' film' + (n > 1 ? 's' : '') : '') +
-                    ' <button class="btn btn-sm" onclick="StatsModule.retryNewArrivals()">✕ Clear</button>';
+                parts.push('📆 Ngày ' + naSelectedDay + ' (' + n + ' phim)');
+            }
+            if (naFilterType !== 'all') {
+                var fLabel = naFilterType === '4k' ? '💎 Chỉ 4K UHD' : (naFilterType === 'rated' ? '⭐ Điểm ≥7.0' : '🟢 Link sống');
+                parts.push(fLabel + ' (' + filteredFilms.length + '/' + rawFilms.length + ')');
+            }
+            if (parts.length) {
+                info.innerHTML = parts.join(' · ') +
+                    ' <button class="btn btn-sm btn-clear-filter" onclick="StatsModule.retryNewArrivals()">✕ Xóa lọc</button>';
             } else {
-                info.innerHTML = '';
+                info.innerHTML = '<span class="na-total-count">' + filteredFilms.length + ' phim</span>';
             }
         }
 
@@ -639,16 +725,18 @@ const StatsModule = (() => {
         var listEl = document.getElementById('newArrivalsList');
         if (!listEl) return;
         if (!days.length) {
-            listEl.innerHTML = '<div class="wl-empty">📭 No new films</div>';
+            listEl.innerHTML = '<div class="wl-empty">📭 Không có phim nào phù hợp bộ lọc' +
+                '<br><button class="btn btn-sm" style="margin-top:8px;" onclick="StatsModule.setNaQuickFilter(\'all\')">Xem tất cả</button></div>';
             return;
         }
         listEl.innerHTML = days.map(function(d, di) {
             return '<div class="na-day stagger-item" style="--i:' + di + '">' +
                 '<div class="na-day-head" onclick="StatsModule.selectNewArrivalDay(\'' + esc(d) + '\')">' +
-                    '<span class="na-day-date">' + esc(fmtDate(d)) +
-                        (naSelectedDay === d ? ' <span class="na-day-active">●</span>' : '') + '</span>' +
-                    '<span class="na-day-count">' + byDay[d].length + ' film' +
-                        (byDay[d].length > 1 ? 's' : '') + '</span>' +
+                    '<div class="na-day-date-wrap">' +
+                        '<span class="na-day-date">' + esc(fmtDate(d)) + '</span>' +
+                        (naSelectedDay === d ? ' <span class="na-day-active">● Đang xem</span>' : '') +
+                    '</div>' +
+                    '<span class="na-day-count">' + byDay[d].length + ' phim mới</span>' +
                 '</div>' +
                 '<div class="na-day-films">' +
                     byDay[d].map(function(f) { return renderNaFilm(f); }).join('') +
@@ -657,17 +745,49 @@ const StatsModule = (() => {
         }).join('');
     }
 
-    // One film row inside a day group.
+    // One film card inside a day group.
     function renderNaFilm(f) {
-        var deadBadge = f.deleted_at ? '<span class="v-status-badge">⚠ Deleted</span>' : '';
-        return '<div class="na-film" data-imdb="' + esc(f.imdb_id) + '"' +
+        var deadBadge = f.deleted_at ? '<span class="v-status-badge">⚠ Dead</span>' : '';
+        var dlInfo = FilmData.getFilmDownloadSummary ? FilmData.getFilmDownloadSummary(f.imdb_id) : null;
+        
+        var resBadge = '';
+        if (dlInfo && dlInfo.maxResolution) {
+            var is4k = dlInfo.has4k;
+            resBadge = '<span class="quality-badge ' + (is4k ? 'quality-4k' : 'quality-1080p') + '">' +
+                (is4k ? '4K' : '1080p') + '</span>';
+        }
+
+        var rVal = (dlInfo && dlInfo.rating) || f.rating;
+        var ratingBadge = rVal ? '<span class="na-film-rating">⭐ ' + fmtRating(rVal) + '</span>' : '';
+        var sizeText = (dlInfo && dlInfo.maxSizeGb) ? '<span class="na-film-size">💾 ' + dlInfo.maxSizeGb + 'G</span>' : '';
+        var activeBadge = (dlInfo && dlInfo.activeCount > 0 && !f.deleted_at)
+            ? '<span class="na-status-ready">🟢 Ready</span>'
+            : '';
+        var genreText = (dlInfo && dlInfo.genres && dlInfo.genres.length)
+            ? '<span class="na-genre-tag">' + esc(dlInfo.genres[0]) + '</span>'
+            : '';
+
+        return '<div class="na-film' + (f.deleted_at ? ' na-film-deleted' : '') + '" data-imdb="' + esc(f.imdb_id) + '"' +
             ' onclick="StatsModule.openDetailFromApi(\'' + esc(f.imdb_id) + '\')">' +
-            '<img class="na-film-poster" src="' + esc(f.poster_url || '') + '" alt="" loading="lazy"' +
-                ' onerror="this.style.display=\'none\'">' +
-            '<div class="na-film-info">' +
-                '<span class="na-film-title">' + esc(f.title) + '</span>' +
-                '<span class="na-film-meta">' + (f.year || '?') + ' ' + deadBadge + '</span>' +
+            '<div class="na-film-poster-wrap">' +
+                (f.poster_url
+                    ? '<img class="na-film-poster" src="' + esc(f.poster_url) + '" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'no-poster\');this.style.display=\'none\'">'
+                    : ''
+                ) +
+                '<div class="na-film-poster-na">🎬</div>' +
+                (resBadge ? '<div class="na-poster-badge">' + resBadge + '</div>' : '') +
             '</div>' +
+            '<div class="na-film-info">' +
+                '<div class="na-film-title" title="' + esc(f.title) + '">' + esc(f.title) + '</div>' +
+                '<div class="na-film-meta">' +
+                    '<span class="na-film-year">' + (f.year || '?') + '</span>' +
+                    ratingBadge +
+                    sizeText +
+                    genreText +
+                    (deadBadge || activeBadge) +
+                '</div>' +
+            '</div>' +
+            '<button class="na-quick-action" title="Xem & Tải">📥</button>' +
         '</div>';
     }
 
@@ -842,31 +962,59 @@ const StatsModule = (() => {
     // Table: rank | CD thumb | title | genres chips | download bar | year.
     function renderDlTable(films) {
         var maxDl = films[0].total_dl || 1;
-        var html = '<table class="stats-table">' +
+        var html = '<table class="stats-table dl-table-v4">' +
             '<thead><tr>' +
-            '<th>#</th><th></th><th>Title</th><th>Genres</th><th>Downloads</th><th class="text-right">Year</th>' +
+            '<th class="text-center" style="width:48px;">Hạng</th>' +
+            '<th style="width:64px;"></th>' +
+            '<th>Tên phim</th>' +
+            '<th>Thể loại</th>' +
+            '<th>Lượt tải Fshare</th>' +
+            '<th class="text-right">Năm</th>' +
+            '<th style="width:50px;"></th>' +
             '</tr></thead><tbody>';
 
         films.forEach(function(item, i) {
             var posterHtml = item.poster_url
-                ? '<div class="cd-thumb"><img src="' + esc(item.poster_url) + '" alt=""></div>'
+                ? '<div class="cd-thumb cd-thumb-glow"><img src="' + esc(item.poster_url) + '" alt="" loading="lazy"></div>'
                 : '<div class="cd-thumb cd-thumb-na">🎬</div>';
 
             var genresHtml = item.genres && item.genres.length
-                ? item.genres.map(function(g) { return FilmData.getGenreChip(g); }).join('')
+                ? item.genres.slice(0, 3).map(function(g) { return FilmData.getGenreChip(g); }).join('')
                 : '<span class="text-muted">—</span>';
 
             var barW = FilmData.calcBarPercent(item.total_dl, maxDl);
 
+            var rankBadge = '';
+            if (i === 0) rankBadge = '<span class="dl-rank-badge dl-rank-1">🥇 1</span>';
+            else if (i === 1) rankBadge = '<span class="dl-rank-badge dl-rank-2">🥈 2</span>';
+            else if (i === 2) rankBadge = '<span class="dl-rank-badge dl-rank-3">🥉 3</span>';
+            else rankBadge = '<span class="dl-rank-badge dl-rank-n">#' + (i + 1) + '</span>';
+
+            var dlInfo = FilmData.getFilmDownloadSummary ? FilmData.getFilmDownloadSummary(item.imdb_id) : null;
+            var qualityBadge = '';
+            if (dlInfo && dlInfo.maxResolution) {
+                var is4k = dlInfo.has4k;
+                qualityBadge = '<span class="quality-badge ' + (is4k ? 'quality-4k' : 'quality-1080p') + '">' +
+                    (is4k ? '4K UHD' : '1080p') + '</span>';
+            }
+            var ratingText = (dlInfo && dlInfo.rating) ? '<span class="dl-rating-inline">⭐ ' + fmtRating(dlInfo.rating) + '</span>' : '';
+
             html += '<tr class="stats-row-clickable stagger-row" style="--i:' + i + '"' +
                 ' data-imdb="' + esc(item.imdb_id) + '"' +
                 ' onclick="StatsModule.openDetailFromApi(\'' + esc(item.imdb_id) + '\')">' +
-                '<td>' + (i + 1) + '</td>' +
+                '<td class="text-center">' + rankBadge + '</td>' +
                 '<td class="cd-col">' + posterHtml + '</td>' +
-                '<td><strong>' + esc(item.title) + '</strong></td>' +
+                '<td><div class="dl-film-title-wrap">' +
+                    '<strong class="dl-film-title">' + esc(item.title) + '</strong>' +
+                    '<div class="dl-film-sub">' + qualityBadge + ratingText + '</div>' +
+                    '</div></td>' +
                 '<td class="genres-col">' + genresHtml + '</td>' +
-                '<td><div class="bar-cell"><div class="bar-track"><div class="bar-fill bar-fill-dl" style="width:' + barW + '%;"></div></div><span class="bar-value">' + fmtNum(item.total_dl) + '</span></div></td>' +
-                '<td class="text-right">' + (item.year || '?') + '</td>' +
+                '<td><div class="bar-cell">' +
+                    '<div class="bar-track"><div class="bar-fill bar-fill-dl bar-fill-neon" style="width:' + barW + '%;"></div></div>' +
+                    '<span class="bar-value bar-value-highlight">📥 ' + fmtNum(item.total_dl) + '</span>' +
+                    '</div></td>' +
+                '<td class="text-right dl-year-col">' + (item.year || '?') + '</td>' +
+                '<td class="text-center"><button class="btn-table-action" title="Xem chi tiết & Link tải">📥</button></td>' +
                 '</tr>';
         });
 
@@ -1736,6 +1884,7 @@ const StatsModule = (() => {
         renderNewArrivalsData: renderNewArrivalsData,
         selectNewArrivalDay: selectNewArrivalDay,
         selectNewArrivalRange: selectNewArrivalRange,
+        setNaQuickFilter: setNaQuickFilter,
         retryNewArrivals: retryNewArrivals,
         openDetailFromApi: openDetailFromApi,
         toggleDetailZone: toggleDetailZone,

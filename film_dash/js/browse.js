@@ -36,18 +36,42 @@ const BrowseModule = (() => {
         const topActors = film.actors?.slice(0, 3) || [];
         const topDirectors = film.directors?.slice(0, 2) || [];
         const versionCount = countVersions(film);
+        const dlInfo = FilmData.getFilmDownloadSummary ? FilmData.getFilmDownloadSummary(film.imdb_id) : null;
+
+        let qualityBadge = '';
+        if (dlInfo && dlInfo.maxResolution) {
+            const is4k = dlInfo.has4k;
+            qualityBadge = `<span class="card-quality-pill ${is4k ? 'quality-4k' : 'quality-1080p'}">${is4k ? '4K UHD' : '1080p'}</span>`;
+        }
+
+        const ratingVal = (dlInfo && dlInfo.rating) || film.rating;
+        const ratingBadge = ratingVal
+            ? `<span class="card-rating-pill">⭐ ${ratingVal.toFixed(1)}</span>`
+            : '';
+
+        const sizeTag = (dlInfo && dlInfo.maxSizeGb)
+            ? `<span class="card-size-tag">💾 ${dlInfo.maxSizeGb}G</span>`
+            : '';
 
         return `<div class="film-card" data-imdb="${esc(film.imdb_id)}"
                 onclick="FilmDetail.openModal(FilmData.getFilmByImdb('${esc(film.imdb_id)}'))">
-            ${film.poster_url
-                ? `<img class="film-card-poster" src="${esc(film.poster_url)}" alt="${esc(film.title)}" loading="lazy">`
-                : `<div class="film-card-poster-placeholder">🎬</div>`
-            }
+            <div class="film-card-poster-wrap">
+                ${film.poster_url
+                    ? `<img class="film-card-poster" src="${esc(film.poster_url)}" alt="${esc(film.title)}" loading="lazy">`
+                    : `<div class="film-card-poster-placeholder">🎬</div>`
+                }
+                <div class="card-top-badges">
+                    ${qualityBadge}
+                    ${ratingBadge}
+                </div>
+                <div class="film-card-gradient-overlay"></div>
+            </div>
             <div class="film-card-body">
-                <div class="film-card-title">${esc(film.title)}</div>
+                <div class="film-card-title" title="${esc(film.title)}">${esc(film.title)}</div>
                 <div class="film-card-meta">
-                    <span>${film.year || '?'}</span>
-                    ${film.rating ? `<span class="film-card-rating">⭐ ${film.rating}</span>` : ''}
+                    <span class="card-year">${film.year || '?'}</span>
+                    ${sizeTag}
+                    ${dlInfo && dlInfo.activeCount > 0 ? `<span class="card-active-tag">🟢 ${dlInfo.activeCount} bản</span>` : ''}
                 </div>
             </div>
             <div class="film-card-overlay">
@@ -58,15 +82,12 @@ const BrowseModule = (() => {
                     ${topDirectors.length ? `<span>🎬 ${topDirectors.map(d => esc(d.name)).join(', ')}</span>` : ''}
                     ${topActors.length ? `<span>🎭 ${topActors.map(a => esc(a.name)).join(', ')}</span>` : ''}
                 </div>` : ''}
-                ${versionCount > 0 ? `<div class="film-card-files">📁 ${versionCount} file</div>` : ''}
+                ${versionCount > 0 ? `<div class="film-card-files">📁 ${versionCount} phiên bản</div>` : ''}
             </div>
             <div class="film-card-actions">
-                <button class="action-btn" onclick="event.stopPropagation();FilmDetail.openModal(FilmData.getFilmByImdb('${esc(film.imdb_id)}'))">
-                    📂 Details
+                <button class="action-btn action-btn-primary" onclick="event.stopPropagation();FilmDetail.openModal(FilmData.getFilmByImdb('${esc(film.imdb_id)}'))">
+                    📥 Tải Fshare
                 </button>
-                ${versionCount > 0
-                    ? `<button class="action-btn" onclick="event.stopPropagation();FilmDetail.openModal(FilmData.getFilmByImdb('${esc(film.imdb_id)}'))">📥 Files</button>`
-                    : ''}
                 ${hasTrailer
                     ? `<button class="action-btn" onclick="event.stopPropagation();TrailerPlayer.play('${esc(film.trailer_url)}', '${esc(film.title)}')">▶ Trailer</button>`
                     : ''}

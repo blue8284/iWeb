@@ -13,10 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css?nocache=9">
+    <link rel="stylesheet" href="css/style.css?nocache=20261119">
 </head>
 <body>
     <div class="app-layout">
+        <!-- Ambient night background glow -->
+        <div class="ambient-night-glow" aria-hidden="true"></div>
+
         <!-- Hamburger button -->
         <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
 
@@ -24,33 +27,44 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-brand">
                 <div class="logo-slot-mini">
-                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
-                        <rect width="32" height="32" rx="6" fill="var(--color-primary)" opacity="0.15"/>
-                        <path d="M6 10H26L24 24H8L6 10Z" fill="var(--color-primary)" opacity="0.5"/>
-                        <rect x="13" y="6" width="6" height="4" rx="1" fill="var(--color-primary)" opacity="0.3"/>
-                        <circle cx="16" cy="17" r="3" fill="var(--color-primary)" opacity="0.6"/>
+                    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#brandGrad)"/>
+                        <circle cx="16" cy="16" r="8" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                        <circle cx="16" cy="16" r="3" fill="#ffffff"/>
+                        <path d="M16 8V12M16 20V24M8 16H12M20 16H24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#e50914"/>
+                                <stop offset="1" stop-color="#b91c1c"/>
+                            </linearGradient>
+                        </defs>
                     </svg>
                 </div>
-                <span class="sidebar-title">Film Dash</span>
+                <div class="sidebar-brand-text">
+                    <span class="sidebar-title">Film Dash</span>
+                    <span class="sidebar-badge">NIGHT CINEMA</span>
+                </div>
             </div>
 
             <nav class="sidebar-nav">
+                <div class="nav-section-label">TỔNG QUAN & THỐNG KÊ</div>
                 <button class="sidebar-item active" data-view="stats">
-                    <span>📊</span> Stats
+                    <span class="nav-icon">📊</span> Thống kê
                 </button>
                 <div class="sidebar-submenu" id="statsSubmenu">
-                    <button class="sidebar-subitem active" data-st="new">🆕 New Arrivals</button>
-                    <button class="sidebar-subitem" data-st="topdl"><svg class="icon-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Top Downloads</button>
-                    <button class="sidebar-subitem" data-st="toprt">⭐ Top Rated</button>
-                    <button class="sidebar-subitem" data-st="people">🎭 Top Cast</button>
-                    <button class="sidebar-subitem" data-st="providers">📺 Where to Watch</button>
-                    <button class="sidebar-subitem" data-st="dist">📊 Distribution</button>
+                    <button class="sidebar-subitem active" data-st="new"><span class="sub-icon">🆕</span> Hàng mới về</button>
+                    <button class="sidebar-subitem" data-st="topdl"><svg class="icon-dl" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Tải nhiều nhất</button>
+                    <button class="sidebar-subitem" data-st="toprt"><span class="sub-icon">⭐</span> Điểm cao nhất</button>
+                    <button class="sidebar-subitem" data-st="people"><span class="sub-icon">🎭</span> Diễn viên / Đạo diễn</button>
+                    <button class="sidebar-subitem" data-st="providers"><span class="sub-icon">📺</span> Nền tảng xem</button>
+                    <button class="sidebar-subitem" data-st="dist"><span class="sub-icon">📈</span> Biểu đồ phân bổ</button>
                 </div>
+                <div class="nav-section-label">KHÁM PHÁ THƯ VIỆN</div>
                 <button class="sidebar-item" data-view="browse">
-                    <span>📂</span> Browse
+                    <span class="nav-icon">📂</span> Kho phim
                 </button>
                 <button class="sidebar-item" data-view="watchlist">
-                    <span>📋</span> Watchlist
+                    <span class="nav-icon">📋</span> Watchlist
                 </button>
             </nav>
         </aside>
@@ -60,29 +74,38 @@
             <header class="dashboard-header collapsed">
                 <div class="header-brand">
                     <div class="logo-slot-mini">
-                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-                            <rect width="32" height="32" rx="6" fill="var(--color-primary)" opacity="0.15"/>
-                            <path d="M6 10H26L24 24H8L6 10Z" fill="var(--color-primary)" opacity="0.5"/>
-                            <rect x="13" y="6" width="6" height="4" rx="1" fill="var(--color-primary)" opacity="0.3"/>
-                            <circle cx="16" cy="17" r="3" fill="var(--color-primary)" opacity="0.6"/>
+                        <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                            <rect width="32" height="32" rx="8" fill="url(#brandGradHeader)"/>
+                            <circle cx="16" cy="16" r="8" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+                            <circle cx="16" cy="16" r="3" fill="#ffffff"/>
+                            <path d="M16 8V12M16 20V24M8 16H12M20 16H24" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="brandGradHeader" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#e50914"/>
+                                    <stop offset="1" stop-color="#ff3333"/>
+                                </linearGradient>
+                            </defs>
                         </svg>
                     </div>
                     <div>
-                        <h1>Film Dash</h1>
-                        <span class="header-subtitle" id="headerSubtitle">downloadable films</span>
+                        <h1>Film Dash <span class="header-pill-mode">🌙 Night Mode</span></h1>
+                        <span class="header-subtitle" id="headerSubtitle">thư viện phim sẵn sàng tải Fshare</span>
                     </div>
                 </div>
                 <div class="header-controls">
                     <span id="filmCount" class="header-stat"></span>
-                    <button class="btn theme-toggle" id="themeToggle" title="Toggle dark mode">☀️</button>
+                    <button class="btn theme-toggle" id="themeToggle" title="Chuyển chế độ giao diện">🌙</button>
                 </div>
             </header>
 
+            <!-- Quick Glance Summary Bar: Tổng quan nhanh tình hình phim có thể tải -->
+            <div class="glance-summary-bar" id="glanceSummaryBar"></div>
+
             <!-- Breadcrumb: thay đổi theo subtab -->
             <div class="breadcrumb" id="breadcrumb">
-                <span class="bc-current">Stats</span>
+                <span class="bc-current">Thống kê</span>
                 <span class="bc-sep">/</span>
-                <span class="bc-sub">New Arrivals</span>
+                <span class="bc-sub">Hàng mới về</span>
             </div>
 
             <div class="dashboard-content">
@@ -205,12 +228,12 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
     <!-- App Code -->
-    <script src="js/data.js?nocache=2"></script>
-    <script src="js/player.js"></script>
-    <script src="js/film-detail.js"></script>
-    <script src="js/browse.js"></script>
-    <script src="js/watchlist.js"></script>
-    <script src="js/stats.js?nocache=10"></script>
-    <script src="js/main.js"></script>
+    <script src="js/data.js?nocache=20261119"></script>
+    <script src="js/player.js?nocache=20261119"></script>
+    <script src="js/film-detail.js?nocache=20261119"></script>
+    <script src="js/browse.js?nocache=20261119"></script>
+    <script src="js/watchlist.js?nocache=20261119"></script>
+    <script src="js/stats.js?nocache=20261119"></script>
+    <script src="js/main.js?nocache=20261119"></script>
 </body>
 </html>

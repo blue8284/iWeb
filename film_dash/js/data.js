@@ -339,6 +339,93 @@ const FilmData = (() => {
         return charts[canvasId];
     }
 
+    // ── Film download summary & Library stats ─────
+    const filmSummaryCache = {};
+    function getFilmDownloadSummary(imdbId) {
+        if (!imdbId) return null;
+        if (filmSummaryCache[imdbId]) return filmSummaryCache[imdbId];
+        const film = getFilmByImdb(imdbId);
+        if (!film) return null;
+
+        let has4k = false;
+        let has1080 = false;
+        let has720 = false;
+        let activeCount = 0;
+        let deadCount = 0;
+        let maxSizeGb = 0;
+        let totalDl = 0;
+
+        (film.folders || []).forEach(folder => {
+            (folder.versions || []).forEach(v => {
+                if (v.link_status === 'active') {
+                    activeCount++;
+                } else if (v.link_status === 'dead') {
+                    deadCount++;
+                }
+                if (v.download_count) totalDl += v.download_count;
+                if (v.size_gb && v.size_gb > maxSizeGb) maxSizeGb = v.size_gb;
+
+                const res = (v.resolution || '').toLowerCase();
+                if (res.includes('2160') || res.includes('4k')) {
+                    has4k = true;
+                } else if (res.includes('1080')) {
+                    has1080 = true;
+                } else if (res.includes('720')) {
+                    has720 = true;
+                }
+            });
+        });
+
+        const maxRes = has4k ? '4K UHD' : (has1080 ? '1080p' : (has720 ? '720p' : null));
+        const res = {
+            has4k,
+            has1080,
+            has720,
+            maxResolution: maxRes,
+            activeCount,
+            deadCount,
+            maxSizeGb: maxSizeGb > 0 ? maxSizeGb.toFixed(1) : null,
+            totalDl,
+            rating: film.rating,
+            genres: film.genres || [],
+            year: film.year,
+            title: film.title,
+        };
+        filmSummaryCache[imdbId] = res;
+        return res;
+    }
+
+    let libraryStatsCache = null;
+    function getLibraryStats() {
+        if (libraryStatsCache) return libraryStatsCache;
+        let count4k = 0;
+        let count1080 = 0;
+        let activeVersions = 0;
+        let deadVersions = 0;
+        let totalDownloads = 0;
+
+        films.forEach(f => {
+            const sum = getFilmDownloadSummary(f.imdb_id);
+            if (sum) {
+                if (sum.has4k) count4k++;
+                if (sum.has1080) count1080++;
+                activeVersions += sum.activeCount;
+                deadVersions += sum.deadCount;
+                totalDownloads += sum.totalDl;
+            }
+        });
+
+        libraryStatsCache = {
+            totalFilms: films.length,
+            count4k,
+            count1080,
+            activeVersions,
+            deadVersions,
+            totalDownloads,
+        };
+        return libraryStatsCache;
+    }
+
     function destroyCharts() {
         Object.keys(charts).forEach(key => {
             if (charts[key]) { charts[key].destroy(); delete charts[key]; }
@@ -353,6 +440,8 @@ const FilmData = (() => {
         getWatchlist,
         getStats,
         getFilmByImdb,
+        getFilmDownloadSummary,
+        getLibraryStats,
         getAllGenres,
         getAllYears,
         getGenreIcon,
