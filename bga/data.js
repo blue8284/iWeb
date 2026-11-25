@@ -441,11 +441,21 @@ const dataModule = {
         });
     },
 
-    // Compute chronological streaks per player (current from allHistoryRows, records from periodRows)
+    // Compute chronological per-(player, game) streaks (current from allHistoryRows, records from periodRows)
     computePlayerStreaks(allHistoryRows = [], periodRows = [], playerCatalog = []) {
         const sortChrono = (list) => [...list].sort((a, b) =>
             (a.sort_key - b.sort_key) || (a.table_id_num - b.table_id_num)
         );
+
+        const groupByGame = (rows) => {
+            const byGame = new Map();
+            rows.forEach(r => {
+                const game = r['game name'] || 'Unknown';
+                if (!byGame.has(game)) byGame.set(game, []);
+                byGame.get(game).push(r);
+            });
+            return byGame;
+        };
 
         const scanRows = (sortedRows) => {
             let curWin = 0;
@@ -457,6 +467,7 @@ const dataModule = {
             let wins = 0;
             let lasts = 0;
             let totalScore = 0;
+            let lastPlayedSortKey = 0;
 
             sortedRows.forEach(r => {
                 const isWin = r.is_win_bool !== undefined ? Boolean(r.is_win_bool) : r['is win'] === '1';
@@ -484,6 +495,7 @@ const dataModule = {
                 if (curNotWin > bestNotWin) bestNotWin = curNotWin;
                 if (curLast > bestLast) bestLast = curLast;
                 totalScore += Number(r.score) || 0;
+                if ((r.sort_key || 0) > lastPlayedSortKey) lastPlayedSortKey = r.sort_key || 0;
             });
 
             const games = sortedRows.length;
@@ -498,11 +510,23 @@ const dataModule = {
                 curLast,
                 bestWin,
                 bestNotWin,
-                bestLast
+                bestLast,
+                lastPlayedSortKey
             };
         };
 
         const playerInfo = new Map();
+        const ensurePlayer = (row) => {
+            if (!row || !row.name) return;
+            if (!playerInfo.has(row.name)) {
+                playerInfo.set(row.name, {
+                    username: row.name,
+                    display_name: row.display_name || row.name,
+                    fav_color: row.fav_color || '#666666'
+                });
+            }
+        };
+
         playerCatalog.forEach(p => {
             if (p && p.username) {
                 playerInfo.set(p.username, {
@@ -516,13 +540,7 @@ const dataModule = {
         const historyByPlayer = new Map();
         allHistoryRows.forEach(r => {
             if (!r.name) return;
-            if (!playerInfo.has(r.name)) {
-                playerInfo.set(r.name, {
-                    username: r.name,
-                    display_name: r.display_name || r.name,
-                    fav_color: r.fav_color || '#666666'
-                });
-            }
+            ensurePlayer(r);
             if (!historyByPlayer.has(r.name)) historyByPlayer.set(r.name, []);
             historyByPlayer.get(r.name).push(r);
         });
@@ -530,22 +548,75 @@ const dataModule = {
         const periodByPlayer = new Map();
         periodRows.forEach(r => {
             if (!r.name) return;
-            if (!playerInfo.has(r.name)) {
-                playerInfo.set(r.name, {
-                    username: r.name,
-                    display_name: r.display_name || r.name,
-                    fav_color: r.fav_color || '#666666'
-                });
-            }
+            ensurePlayer(r);
             if (!periodByPlayer.has(r.name)) periodByPlayer.set(r.name, []);
             periodByPlayer.get(r.name).push(r);
         });
 
+        const allGameEntries = [];
+
         const players = Array.from(playerInfo.values()).map(info => {
             const histSorted = sortChrono(historyByPlayer.get(info.username) || []);
             const periodSorted = sortChrono(periodByPlayer.get(info.username) || []);
-            const histScan = scanRows(histSorted);
-            const periodScan = scanRows(periodSorted);
+            const periodTotals = scanRows(periodSorted);
+
+            const histByGame = groupByGame(histSorted);
+            const periodByGame = groupByGame(periodSorted);
+            const gameNames = new Set([...histByGame.keys(), ...periodByGame.keys()]);
+
+            const perGame = [];
+            gameNames.forEach(game => {
+                const hScan = scanRows(histByGame.get(game) || []);
+                const pScan = scanRows(periodByGame.get(game) || []);
+                const entry = {
+                    username: info.username,
+                    display_name: info.display_name,
+                    fav_color: info.fav_color,
+                    game,
+                    curWin: hScan.curWin,
+                    curNotWin: hScan.curNotWin,
+                    curLast: hScan.curLast,
+                    allTimeBestWin: hScan.bestWin,
+                    allTimeBestNotWin: hScan.bestNotWin,
+                    allTimeBestLast: hScan.bestLast,
+                    periodBestWin: pScan.bestWin,
+                    periodBestNotWin: pScan.bestNotWin,
+                    periodBestLast: pScan.bestLast,
+                    periodGames: pScan.games,
+                    lastPlayedSortKey: hScan.lastPlayedSortKey
+                };
+                perGame.push(entry);
+                allGameEntries.push(entry);
+            });
+
+            const pickPlayerPeak = (primaryKey, tieBreakKey) => {
+                if (perGame.length === 0) return { value: 0, game: '', ties: [] };
+                const sorted = [...perGame].sort((a, b) =>
+                    (b[primaryKey] - a[primaryKey]) ||
+                    (b[tieBreakKey] - a[tieBreakKey]) ||
+                    (b.lastPlayedSortKey - a.lastPlayedSortKey) ||
+                    a.game.localeCompare(b.game)
+                );
+                const top = sorted[0];
+                const val = top[primaryKey];
+                return {
+                    value: val,
+                    game: val > 0 ? top.game : '',
+                    ties: val > 0 ? sorted.filter(e => e[primaryKey] === val).map(e => e.game) : []
+                };
+            };
+
+            const curWinPeak = pickPlayerPeak('curWin', 'periodBestWin');
+            const curNotWinPeak = pickPlayerPeak('curNotWin', 'periodBestNotWin');
+            const curLastPeak = pickPlayerPeak('curLast', 'periodBestLast');
+
+            const allBestWinPeak = pickPlayerPeak('allTimeBestWin', 'curWin');
+            const allBestNotWinPeak = pickPlayerPeak('allTimeBestNotWin', 'curNotWin');
+            const allBestLastPeak = pickPlayerPeak('allTimeBestLast', 'curLast');
+
+            const periodWinPeak = pickPlayerPeak('periodBestWin', 'curWin');
+            const periodNotWinPeak = pickPlayerPeak('periodBestNotWin', 'curNotWin');
+            const periodLastPeak = pickPlayerPeak('periodBestLast', 'curLast');
 
             const recentForm = histSorted.slice(-5).map(r => {
                 const isWin = r.is_win_bool !== undefined ? Boolean(r.is_win_bool) : r['is win'] === '1';
@@ -565,55 +636,93 @@ const dataModule = {
                 display_name: info.display_name,
                 fav_color: info.fav_color,
                 current: {
-                    win: histScan.curWin,
-                    notWin: histScan.curNotWin,
-                    last: histScan.curLast
+                    win: curWinPeak.value,
+                    winGame: curWinPeak.game,
+                    winTies: curWinPeak.ties,
+                    notWin: curNotWinPeak.value,
+                    notWinGame: curNotWinPeak.game,
+                    notWinTies: curNotWinPeak.ties,
+                    last: curLastPeak.value,
+                    lastGame: curLastPeak.game,
+                    lastTies: curLastPeak.ties
                 },
                 allTimeBest: {
-                    win: histScan.bestWin,
-                    notWin: histScan.bestNotWin,
-                    last: histScan.bestLast
+                    win: allBestWinPeak.value,
+                    winGame: allBestWinPeak.game,
+                    notWin: allBestNotWinPeak.value,
+                    notWinGame: allBestNotWinPeak.game,
+                    last: allBestLastPeak.value,
+                    lastGame: allBestLastPeak.game
                 },
                 period: {
-                    games: periodScan.games,
-                    wins: periodScan.wins,
-                    lasts: periodScan.lasts,
-                    winRate: periodScan.winRate,
-                    avgScore: periodScan.avgScore,
-                    bestWin: periodScan.bestWin,
-                    bestNotWin: periodScan.bestNotWin,
-                    bestLast: periodScan.bestLast
+                    games: periodTotals.games,
+                    wins: periodTotals.wins,
+                    lasts: periodTotals.lasts,
+                    winRate: periodTotals.winRate,
+                    avgScore: periodTotals.avgScore,
+                    bestWin: periodWinPeak.value,
+                    bestWinGame: periodWinPeak.game,
+                    bestNotWin: periodNotWinPeak.value,
+                    bestNotWinGame: periodNotWinPeak.game,
+                    bestLast: periodLastPeak.value,
+                    bestLastGame: periodLastPeak.game
                 },
+                perGame,
                 recentForm
             };
         });
 
-        // Pick spotlight leader per streak metric: prefer highest active current streak, fallback to period best
+        // Pick spotlight leader per streak metric across all (player, game) pairs
         const pickSpotlight = (curKey, bestKey) => {
-            const active = players.filter(p => p.current[curKey] > 0 || p.period[bestKey] > 0);
+            const active = allGameEntries.filter(e => e[curKey] > 0 || e[bestKey] > 0);
             if (active.length === 0) return null;
 
             const byCurrent = [...active].sort((a, b) =>
-                (b.current[curKey] - a.current[curKey]) ||
-                (b.period[bestKey] - a.period[bestKey]) ||
-                (b.period.games - a.period.games)
+                (b[curKey] - a[curKey]) ||
+                (b[bestKey] - a[bestKey]) ||
+                (b.periodGames - a.periodGames) ||
+                (b.lastPlayedSortKey - a.lastPlayedSortKey)
             );
             const byRecord = [...active].sort((a, b) =>
-                (b.period[bestKey] - a.period[bestKey]) ||
-                (b.current[curKey] - a.current[curKey]) ||
-                (b.period.games - a.period.games)
+                (b[bestKey] - a[bestKey]) ||
+                (b[curKey] - a[curKey]) ||
+                (b.periodGames - a.periodGames) ||
+                (b.lastPlayedSortKey - a.lastPlayedSortKey)
             );
 
-            const leader = byCurrent[0];
-            const recordHolder = byRecord[0];
-            const showingCurrent = leader.current[curKey] > 0;
+            const showingCurrent = byCurrent[0][curKey] > 0;
+            const ordered = showingCurrent ? byCurrent : byRecord;
+            const top = ordered[0];
+            const val = showingCurrent ? top[curKey] : top[bestKey];
+            const recTop = byRecord[0];
+
+            const ties = ordered
+                .slice(1)
+                .filter(e => (showingCurrent ? e[curKey] : e[bestKey]) === val)
+                .map(e => ({
+                    username: e.username,
+                    display_name: e.display_name,
+                    fav_color: e.fav_color,
+                    game: e.game
+                }));
 
             return {
                 mode: showingCurrent ? 'current' : 'record',
-                value: showingCurrent ? leader.current[curKey] : recordHolder.period[bestKey],
-                leader: showingCurrent ? leader : recordHolder,
-                recordHolder,
-                recordValue: recordHolder.period[bestKey]
+                value: val,
+                game: top.game,
+                leader: {
+                    username: top.username,
+                    display_name: top.display_name,
+                    fav_color: top.fav_color
+                },
+                ties,
+                recordHolder: recTop[bestKey] > 0 ? {
+                    username: recTop.username,
+                    display_name: recTop.display_name,
+                    fav_color: recTop.fav_color
+                } : null,
+                recordGame: recTop[bestKey] > 0 ? recTop.game : '',
+                recordValue: recTop[bestKey]
             };
         };
 
@@ -635,9 +744,9 @@ const dataModule = {
         return {
             players,
             spotlight: {
-                win: pickSpotlight('win', 'bestWin'),
-                notWin: pickSpotlight('notWin', 'bestNotWin'),
-                last: pickSpotlight('last', 'bestLast')
+                win: pickSpotlight('curWin', 'periodBestWin'),
+                notWin: pickSpotlight('curNotWin', 'periodBestNotWin'),
+                last: pickSpotlight('curLast', 'periodBestLast')
             },
             summary: {
                 totalTables: tables.size,

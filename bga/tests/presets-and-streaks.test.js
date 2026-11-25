@@ -140,3 +140,42 @@ test('computePlayerStreaks tracks current across months, period bests, and skips
     assert.equal(result.summary.sizeMix.p3, 1);
     assert.equal(result.summary.sizeMix.p4, 0);
 });
+
+test('computePlayerStreaks tracks streaks independently per (player, game) and exposes game names', () => {
+    const history = dataModule.enrichTableRows([
+        // Alice wins Harmonies #1
+        makeRow({ tableId: 201, game: 'Harmonies', dateTime: '2026-11-01 18:00', rank: 1, name: 'alice', score: 100, isWin: true, isFallen: false }),
+        makeRow({ tableId: 201, game: 'Harmonies', dateTime: '2026-11-01 18:00', rank: 2, name: 'bob', score: 80, isWin: false, isFallen: true }),
+
+        // Alice plays YRO and finishes last -> must NOT break her Harmonies win streak!
+        makeRow({ tableId: 202, game: 'YRO', dateTime: '2026-11-02 18:00', rank: 1, name: 'bob', score: 50, isWin: true, isFallen: false }),
+        makeRow({ tableId: 202, game: 'YRO', dateTime: '2026-11-02 18:00', rank: 2, name: 'alice', score: 30, isWin: false, isFallen: true }),
+
+        // Alice wins Harmonies #2 -> Harmonies win streak is now 2!
+        makeRow({ tableId: 203, game: 'Harmonies', dateTime: '2026-11-03 18:00', rank: 1, name: 'alice', score: 110, isWin: true, isFallen: false }),
+        makeRow({ tableId: 203, game: 'Harmonies', dateTime: '2026-11-03 18:00', rank: 2, name: 'bob', score: 75, isWin: false, isFallen: true }),
+    ]);
+
+    const result = dataModule.computePlayerStreaks(history, history);
+    const byName = Object.fromEntries(result.players.map(p => [p.username, p]));
+
+    // Alice: 2 consecutive wins in Harmonies (despite losing YRO in between), and 1 last in YRO
+    assert.equal(byName.alice.current.win, 2);
+    assert.equal(byName.alice.current.winGame, 'Harmonies');
+    assert.equal(byName.alice.current.last, 1);
+    assert.equal(byName.alice.current.lastGame, 'YRO');
+
+    // Bob: 2 consecutive notWin & last in Harmonies (despite winning YRO in between)
+    assert.equal(byName.bob.current.notWin, 2);
+    assert.equal(byName.bob.current.notWinGame, 'Harmonies');
+    assert.equal(byName.bob.current.last, 2);
+    assert.equal(byName.bob.current.lastGame, 'Harmonies');
+
+    // Spotlight reports both player and game
+    assert.equal(result.spotlight.win.leader.username, 'alice');
+    assert.equal(result.spotlight.win.game, 'Harmonies');
+    assert.equal(result.spotlight.win.value, 2);
+    assert.equal(result.spotlight.last.leader.username, 'bob');
+    assert.equal(result.spotlight.last.game, 'Harmonies');
+    assert.equal(result.spotlight.last.value, 2);
+});

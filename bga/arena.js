@@ -176,9 +176,9 @@ const arenaModule = {
         header.innerHTML = `
             <div class="bento-title-group">
                 <span class="bento-kicker">STREAK RADAR</span>
-                <h3 class="bento-heading">Chuỗi phong độ &amp; Kỷ lục</h3>
+                <h3 class="bento-heading">Chuỗi phong độ theo game</h3>
             </div>
-            <span class="bento-meta-note">Đang chạy xuyên lịch sử · 2–4 người</span>
+            <span class="bento-meta-note">Tính riêng từng game · Xuyên lịch sử · 2–4 người</span>
         `;
         spotlightPanel.appendChild(header);
 
@@ -256,6 +256,14 @@ const arenaModule = {
                 subTag.textContent = modeLabel;
                 card.appendChild(subTag);
 
+                if (item.game) {
+                    const gameTag = document.createElement('div');
+                    gameTag.className = 'spotlight-game-tag';
+                    gameTag.textContent = `🎲 ${item.game}`;
+                    gameTag.title = item.game;
+                    card.appendChild(gameTag);
+                }
+
                 const holder = document.createElement('button');
                 holder.type = 'button';
                 holder.className = 'spotlight-player-pill';
@@ -274,10 +282,22 @@ const arenaModule = {
                 });
                 card.appendChild(holder);
 
+                if (item.ties && item.ties.length > 0) {
+                    const tiesEl = document.createElement('div');
+                    tiesEl.className = 'spotlight-ties';
+                    const firstTie = item.ties[0];
+                    const extra = item.ties.length > 1 ? ` (+${item.ties.length - 1})` : '';
+                    tiesEl.textContent = `Đồng hạng: ${firstTie.display_name} · ${firstTie.game}${extra}`;
+                    tiesEl.title = item.ties.map(t => `${t.display_name} (${t.game})`).join(', ');
+                    card.appendChild(tiesEl);
+                }
+
                 const footer = document.createElement('div');
                 footer.className = 'spotlight-footer';
                 if (item.recordValue > 0 && item.recordHolder) {
-                    footer.textContent = `Kỷ lục kỳ: ${item.recordHolder.display_name} (${item.recordValue})`;
+                    const recGamePart = item.recordGame ? ` · ${item.recordGame}` : '';
+                    footer.textContent = `Kỷ lục kỳ: ${item.recordHolder.display_name}${recGamePart} (${item.recordValue})`;
+                    footer.title = footer.textContent;
                 } else {
                     footer.textContent = `Chưa ghi nhận trong kỳ`;
                 }
@@ -426,7 +446,7 @@ const arenaModule = {
         sectionHeader.className = 'arena-section-head';
         sectionHeader.innerHTML = `
             <h3>🏆 Bảng xếp hạng &amp; Chuỗi từng thành viên</h3>
-            <span class="section-sub-note">Chuỗi hiện tại tính xuyên tháng · Kỷ lục kỳ tính theo bộ lọc đang chọn</span>
+            <span class="section-sub-note">Hiển thị chuỗi dài nhất theo từng game (hiện tại xuyên tháng · kỷ lục trong kỳ)</span>
         `;
         this.elements.statsContainer.appendChild(sectionHeader);
 
@@ -505,19 +525,28 @@ const arenaModule = {
                 {
                     label: 'Thắng',
                     cur: player.current.win,
+                    curGame: player.current.winGame,
+                    curTies: player.current.winTies || [],
                     best: player.period.bestWin,
+                    bestGame: player.period.bestWinGame,
                     activeClass: player.current.win >= 2 ? 'is-hot' : (player.current.win === 1 ? 'is-warm' : '')
                 },
                 {
                     label: 'K.Nhất',
                     cur: player.current.notWin,
+                    curGame: player.current.notWinGame,
+                    curTies: player.current.notWinTies || [],
                     best: player.period.bestNotWin,
+                    bestGame: player.period.bestNotWinGame,
                     activeClass: player.current.notWin >= 3 ? 'is-cold' : ''
                 },
                 {
                     label: 'Chót',
                     cur: player.current.last,
+                    curGame: player.current.lastGame,
+                    curTies: player.current.lastTies || [],
                     best: player.period.bestLast,
+                    bestGame: player.period.bestLastGame,
                     activeClass: player.current.last >= 2 ? 'is-danger' : (player.current.last === 1 ? 'is-warn' : '')
                 }
             ];
@@ -525,11 +554,38 @@ const arenaModule = {
             streakCells.forEach(cell => {
                 const cellEl = document.createElement('div');
                 cellEl.className = `streak-pill ${cell.activeClass}`.trim();
-                cellEl.innerHTML = `
-                    <span class="streak-pill-label">${cell.label}</span>
-                    <span class="streak-pill-cur">${cell.cur}</span>
-                    <span class="streak-pill-best">Kỳ max: ${cell.best}</span>
-                `;
+
+                const labelEl = document.createElement('span');
+                labelEl.className = 'streak-pill-label';
+                labelEl.textContent = cell.label;
+
+                const curEl = document.createElement('span');
+                curEl.className = 'streak-pill-cur';
+                curEl.textContent = String(cell.cur);
+
+                const gameEl = document.createElement('span');
+                gameEl.className = 'streak-pill-game';
+                if (cell.cur > 0 && cell.curGame) {
+                    const extraTies = cell.curTies.length > 1 ? ` +${cell.curTies.length - 1}` : '';
+                    gameEl.textContent = `${cell.curGame}${extraTies}`;
+                    gameEl.title = cell.curTies.length > 1 ? cell.curTies.join(', ') : cell.curGame;
+                } else {
+                    gameEl.textContent = '—';
+                }
+
+                const bestEl = document.createElement('span');
+                bestEl.className = 'streak-pill-best';
+                if (cell.best > 0 && cell.bestGame) {
+                    bestEl.textContent = `Max ${cell.best} · ${cell.bestGame}`;
+                    bestEl.title = `Kỷ lục trong kỳ: ${cell.best} ván (${cell.bestGame})`;
+                } else {
+                    bestEl.textContent = `Max: ${cell.best}`;
+                }
+
+                cellEl.appendChild(labelEl);
+                cellEl.appendChild(curEl);
+                cellEl.appendChild(gameEl);
+                cellEl.appendChild(bestEl);
                 trio.appendChild(cellEl);
             });
             card.appendChild(trio);
