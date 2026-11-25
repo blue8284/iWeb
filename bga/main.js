@@ -180,12 +180,13 @@ const app = {
         if (!container) return;
 
         const filters = filtersModule.getFilters();
+        const presetMeta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : { label: 'This Month' };
         const data = dataModule.getFilteredData(filters);
 
         container.innerHTML = '';
 
         if (data.length === 0) {
-            if (subtitleEl) subtitleEl.textContent = 'No games in selected range';
+            if (subtitleEl) subtitleEl.textContent = `${presetMeta.label} · No games in selected range`;
             return;
         }
 
@@ -207,15 +208,15 @@ const app = {
         // Update subtitle
         if (subtitleEl) {
             if (hottestPlayer) {
-                subtitleEl.textContent = `🔥 ${hottestPlayer.display_name} leads with ${hottestEntry[1]} wins`;
+                subtitleEl.textContent = `${presetMeta.label} · 🔥 ${hottestPlayer.display_name} leads with ${hottestEntry[1]} win${hottestEntry[1] > 1 ? 's' : ''}`;
             } else {
-                subtitleEl.textContent = 'Recent Performance';
+                subtitleEl.textContent = `${presetMeta.label} · Performance & Streaks`;
             }
         }
 
         // Build pills
         const stats = [
-            { value: totalGames, label: 'Games' },
+            { value: totalGames, label: 'Tables' },
             { value: totalWins, label: 'Wins' },
             { value: uniquePlayers, label: 'Players' }
         ];

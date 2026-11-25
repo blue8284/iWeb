@@ -121,9 +121,11 @@ function setLogo(imageUrl) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    if (LOGO_PATH) setLogo(LOGO_PATH);
-});
+if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        if (LOGO_PATH) setLogo(LOGO_PATH);
+    });
+}
 
 // ============================================================
 // Animations - Entrance, Counter, Loading
@@ -423,10 +425,71 @@ function isThisWeek(dateStr) {
     return date >= startOfWeek && date <= today;
 }
 
+function formatShortDateLabel(isoDate) {
+    if (!isoDate) return '';
+    const parts = isoDate.split('-');
+    if (parts.length !== 3) return isoDate;
+    return `${parts[2]}/${parts[1]}`;
+}
+
+function computeDatePresetRange(preset = 'TM', referenceDate = new Date()) {
+    const ref = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate());
+    const y = ref.getFullYear();
+    const m = ref.getMonth();
+    const key = String(preset || 'TM').toUpperCase();
+
+    if (key === 'ALL') {
+        return {
+            preset: 'all',
+            dateFrom: '',
+            dateTo: '',
+            label: 'All Time',
+            rangeText: 'Toàn bộ lịch sử'
+        };
+    }
+
+    if (key === 'LM') {
+        const from = new Date(y, m - 1, 1);
+        const to = new Date(y, m, 0);
+        const dateFrom = toLocalISODate(from);
+        const dateTo = toLocalISODate(to);
+        return {
+            preset: 'LM',
+            dateFrom,
+            dateTo,
+            label: 'Last Month',
+            rangeText: `${formatShortDateLabel(dateFrom)} – ${formatShortDateLabel(dateTo)}/${to.getFullYear()}`
+        };
+    }
+
+    if (key === '3M') {
+        const from = new Date(y, m - 2, 1);
+        const dateFrom = toLocalISODate(from);
+        const dateTo = toLocalISODate(ref);
+        return {
+            preset: '3M',
+            dateFrom,
+            dateTo,
+            label: 'Last 3 Months',
+            rangeText: `${formatShortDateLabel(dateFrom)} – ${formatShortDateLabel(dateTo)}/${ref.getFullYear()}`
+        };
+    }
+
+    const from = new Date(y, m, 1);
+    const dateFrom = toLocalISODate(from);
+    const dateTo = toLocalISODate(ref);
+    return {
+        preset: 'TM',
+        dateFrom,
+        dateTo,
+        label: 'This Month',
+        rangeText: `${formatShortDateLabel(dateFrom)} – ${formatShortDateLabel(dateTo)}/${ref.getFullYear()}`
+    };
+}
+
 // -- Export -------------------------------------------------------
 
-window.theme = theme;
-window.themeUtils = {
+const exportedThemeUtils = {
     getChartColor,
     createLineGradient,
     createBarGradient,
@@ -449,6 +512,8 @@ window.themeUtils = {
     getDateDaysAgo,
     isToday,
     isThisWeek,
+    formatShortDateLabel,
+    computeDatePresetRange,
     // Animation helpers
     animateStaggered,
     observeEntrance,
@@ -458,3 +523,12 @@ window.themeUtils = {
     createStatCard,
     createEmptyState,
 };
+
+if (typeof window !== 'undefined') {
+    window.theme = theme;
+    window.themeUtils = exportedThemeUtils;
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { theme, ...exportedThemeUtils };
+}

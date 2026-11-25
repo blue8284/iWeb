@@ -1,9 +1,10 @@
 // ============================================
-// Arena Module - Recent Performance
+// Arena Module - Bento Command Grid & Streaks
 // ============================================
 
 const arenaModule = {
     elements: {
+        quickControls: null,
         statsContainer: null,
         chartCanvas: null,
         chart: null
@@ -17,163 +18,553 @@ const arenaModule = {
     },
 
     cacheElements() {
+        this.elements.quickControls = document.getElementById('arenaQuickControls');
         this.elements.statsContainer = document.getElementById('arenaStats');
         this.elements.chartCanvas = document.getElementById('arenaChart');
     },
 
     async render() {
         const filters = filtersModule.getFilters();
-        const data = dataModule.getFilteredData(filters);
+        this.renderQuickControls(filters);
 
-        // Clear container for fresh render
+        const periodData = dataModule.getFilteredData(filters);
+        const streakPeriodRows = dataModule.getFilteredData({ ...filters, winsOnly: false });
+        const allHistoryRows = dataModule.getFilteredData({
+            ...filters,
+            dateFrom: '',
+            dateTo: '',
+            winsOnly: false
+        });
+
+        const streakModel = dataModule.computePlayerStreaks(
+            allHistoryRows,
+            streakPeriodRows,
+            dataModule.getUniquePlayers()
+        );
+
         if (this.elements.statsContainer) {
             this.elements.statsContainer.innerHTML = '';
         }
 
-        if (data.length === 0) {
-            this.showNoData();
+        // Remove stale empty state on chart container before re-rendering
+        const chartParent = this.elements.chartCanvas?.parentElement;
+        if (chartParent) {
+            chartParent.querySelectorAll('.empty-state').forEach(el => el.remove());
+        }
+
+        if (periodData.length === 0) {
+            if (allHistoryRows.length > 0) {
+                this.renderBentoHighlightRow(streakModel, filters, { emptyPeriod: true });
+            }
+            this.showNoData(filters);
             return;
         }
 
-        const stats = this.calculateStats(data);
-        this.renderStats(stats);
-        this.renderChart(data);
+        this.renderBentoHighlightRow(streakModel, filters, { emptyPeriod: false });
+        this.renderPlayerBentoGrid(streakModel, periodData);
+        this.renderChart(periodData);
 
-        // Animate the stat cards after DOM is painted
         requestAnimationFrame(() => {
-            animateStaggered('#arenaStats .stat-card', 'animate-fade-in-up', 0.07);
+            animateStaggered('#arenaStats .bento-panel, #arenaStats .player-bento-card', 'animate-fade-in-up', 0.06);
         });
     },
 
-    calculateStats(data) {
-        // Group by player
-        const byPlayer = {};
-        data.forEach(row => {
-            const username = row.name;
-            if (!byPlayer[username]) {
-                byPlayer[username] = {
-                    games: 0,
-                    wins: 0,
-                    firstPlaces: 0,
-                    totalScore: 0,
-                    display_name: row.display_name,
-                    fav_color: row.fav_color
-                };
-            }
-            byPlayer[username].games++;
-            if (row['is win'] === '1') byPlayer[username].wins++;
-            byPlayer[username].totalScore += parseInt(row.score) || 0;
-        });
+    // ── Quick Date Preset Bar ─────────────────────────────────
 
-        // Derive 1st place by highest score per table (not `is win` boolean)
-        const tables = {};
-        data.forEach(row => {
-            const tableId = row['table id'];
-            if (!tableId) return;
-            if (!tables[tableId]) tables[tableId] = [];
-            tables[tableId].push(row);
-        });
+    renderQuickControls(filters) {
+        const container = this.elements.quickControls;
+        if (!container) return;
 
-        Object.values(tables).forEach(rows => {
-            if (rows.length < 2) return;
-            let best = rows[0];
-            rows.forEach(row => {
-                const score = parseInt(row.score) || 0;
-                const bestScore = parseInt(best.score) || 0;
-                if (score > bestScore) best = row;
-            });
-            if (best && byPlayer[best.name]) {
-                byPlayer[best.name].firstPlaces++;
-            }
-        });
-
-        // Convert to array with computed stats
-        const playerStats = Object.entries(byPlayer).map(([username, s]) => ({
-            username,
-            display_name: s.display_name,
-            fav_color: s.fav_color,
-            games: s.games,
-            wins: s.wins,
-            firstPlaces: s.firstPlaces,
-            winRate: s.wins / s.games * 100,
-            avgScore: s.totalScore / s.games
-        }));
-
-        playerStats.sort((a, b) => b.winRate - a.winRate);
-
-        // Recent wins (last 7 days)
-        const weekAgo = new Date();
-        weekAgo.setDate(weekAgo.getDate() - 7);
-        const recentData = data.filter(row => new Date(row['end date']) >= weekAgo);
-
-        const recentWinsByPlayer = {};
-        recentData.forEach(row => {
-            if (row['is win'] === '1') {
-                const username = row.name;
-                recentWinsByPlayer[username] = (recentWinsByPlayer[username] || 0) + 1;
-            }
-        });
-
-        return {
-            playerStats,
-            recentWins: recentWinsByPlayer,
-            totalGames: data.length,
-            totalPlayers: Object.keys(byPlayer).length
+        const meta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : {
+            preset: filters.datePreset || 'TM',
+            label: 'This Month',
+            rangeText: ''
         };
+
+        const presets = [
+            { id: 'TM', label: 'TM', hint: 'This Month' },
+            { id: 'LM', label: 'LM', hint: 'Last Month' },
+            { id: '3M', label: '3M', hint: 'Last 3 Months' },
+            { id: 'all', label: 'All', hint: 'All Time' }
+        ];
+
+        container.innerHTML = '';
+
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'quick-preset-group';
+
+        const caption = document.createElement('span');
+        caption.className = 'quick-bar-label';
+        caption.textContent = 'Kỳ dữ liệu';
+        leftGroup.appendChild(caption);
+
+        const pillsWrap = document.createElement('div');
+        pillsWrap.className = 'quick-preset-pills';
+
+        presets.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quick-preset-pill' + (meta.preset === p.id ? ' active' : '');
+            btn.dataset.range = p.id;
+            btn.title = p.hint;
+            btn.innerHTML = `<span class="pill-code">${p.label}</span><span class="pill-hint">${p.hint}</span>`;
+            btn.addEventListener('click', () => {
+                if (filtersModule.setDatePreset) {
+                    filtersModule.setDatePreset(p.id);
+                }
+            });
+            pillsWrap.appendChild(btn);
+        });
+
+        leftGroup.appendChild(pillsWrap);
+        container.appendChild(leftGroup);
+
+        const rightGroup = document.createElement('div');
+        rightGroup.className = 'quick-range-badge';
+        const rangeDot = document.createElement('span');
+        rangeDot.className = 'range-dot';
+        rangeDot.setAttribute('aria-hidden', 'true');
+        const rangeTextEl = document.createElement('span');
+        rangeTextEl.className = 'range-text';
+        rangeTextEl.textContent = meta.rangeText || meta.label;
+        rightGroup.appendChild(rangeDot);
+        rightGroup.appendChild(rangeTextEl);
+        container.appendChild(rightGroup);
     },
 
-    renderStats(stats) {
+    // ── SVG Icons (Baoyu-style themed inline SVGs) ────────────
+
+    getStreakSvg(type) {
+        if (type === 'win') {
+            return `
+                <svg class="bento-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3C13.8 6.4 17 8.4 17 12.6C17 16.1 14.8 19 12 19C9.2 19 7 16.4 7 13.2C7 10.6 8.3 8.8 9.6 7.4C9.8 9.4 11 10.2 11.4 10.2C11 7.6 11.5 5 12 3Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                    <path d="M9 21H15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+        if (type === 'notWin') {
+            return `
+                <svg class="bento-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 4H17M7 20H17M8.5 4C8.5 8.2 12 10 12 12C12 14 8.5 15.8 8.5 20M15.5 4C15.5 8.2 12 10 12 12C12 14 15.5 15.8 15.5 20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9.5 17.5H14.5L12 14.5L9.5 17.5Z" fill="currentColor" fill-opacity="0.22"/>
+                </svg>
+            `;
+        }
+        return `
+            <svg class="bento-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="6" r="2.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M12 8.2V19.5M8.5 11.5H15.5M6.5 14.5C6.5 17.5 9 19.5 12 19.5C15 19.5 17.5 17.5 17.5 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        `;
+    },
+
+    // ── Bento Row 1: Streak Spotlight + Period Pulse ──────────
+
+    renderBentoHighlightRow(streakModel, filters, { emptyPeriod = false } = {}) {
         if (!this.elements.statsContainer) return;
 
-        const title = document.createElement('h3');
-        title.textContent = '🏆 Player Performance';
-        title.style.cssText = `
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-semibold);
-            margin-bottom: var(--spacing-md);
-            color: var(--color-text);
+        const row = document.createElement('div');
+        row.className = 'arena-bento-row';
+
+        // Left Cell: Streak Spotlight (2fr)
+        const spotlightPanel = document.createElement('section');
+        spotlightPanel.className = 'bento-panel bento-spotlight';
+
+        const header = document.createElement('div');
+        header.className = 'bento-panel-header';
+        header.innerHTML = `
+            <div class="bento-title-group">
+                <span class="bento-kicker">STREAK RADAR</span>
+                <h3 class="bento-heading">Chuỗi phong độ &amp; Kỷ lục</h3>
+            </div>
+            <span class="bento-meta-note">Đang chạy xuyên lịch sử · 2–4 người</span>
         `;
-        this.elements.statsContainer.appendChild(title);
+        spotlightPanel.appendChild(header);
 
-        const grid = document.createElement('div');
-        grid.className = 'stats-grid';
+        const spotGrid = document.createElement('div');
+        spotGrid.className = 'spotlight-grid';
 
-        const topPlayers = stats.playerStats.slice(0, 6);
+        const spotDefs = [
+            {
+                key: 'win',
+                tone: 'win',
+                title: 'Chuỗi thắng',
+                activeTag: 'Đang thắng liên tiếp',
+                recordTag: 'Kỷ lục thắng trong kỳ',
+                emptyText: 'Chưa có chuỗi thắng',
+                data: streakModel.spotlight.win
+            },
+            {
+                key: 'notWin',
+                tone: 'notwin',
+                title: 'Chuỗi không nhất',
+                activeTag: 'Đang khát thắng',
+                recordTag: 'Dài nhất trong kỳ',
+                emptyText: 'Chưa có chuỗi',
+                data: streakModel.spotlight.notWin
+            },
+            {
+                key: 'last',
+                tone: 'last',
+                title: 'Chuỗi chót',
+                activeTag: 'Đang đội sổ liên tiếp',
+                recordTag: 'Kỷ lục chót trong kỳ',
+                emptyText: 'Chưa có chuỗi chót',
+                data: streakModel.spotlight.last
+            }
+        ];
 
-        topPlayers.forEach((player, index) => {
-            const recentWins = stats.recentWins[player.username] || 0;
-            const badge = recentWins > 0 ? `🔥 ${recentWins}W this week` : null;
+        spotDefs.forEach(def => {
+            const card = document.createElement('div');
+            card.className = `spotlight-card tone-${def.tone}`;
 
-            const card = createStatCard({
-                title: player.display_name,
-                value: `${player.winRate.toFixed(1)}%`,
-                subtitle: `${player.wins}W / ${player.games}G`,
-                label: 'Win Rate',
-                accentColor: player.fav_color,
-                username: player.username,
-                badge: badge,
-                animateDelay: index * 0.07
-            });
+            const top = document.createElement('div');
+            top.className = 'spotlight-top';
+            top.innerHTML = `
+                <span class="spotlight-icon-box">${this.getStreakSvg(def.key)}</span>
+                <span class="spotlight-label">${def.title}</span>
+            `;
+            card.appendChild(top);
 
-            if (index === 0) {
-                card.classList.add('is-top-player');
+            if (!def.data || def.data.value === 0) {
+                const emptyBody = document.createElement('div');
+                emptyBody.className = 'spotlight-empty';
+                emptyBody.textContent = def.emptyText;
+                card.appendChild(emptyBody);
+            } else {
+                const item = def.data;
+                const modeLabel = item.mode === 'current' ? def.activeTag : def.recordTag;
+
+                const metricRow = document.createElement('div');
+                metricRow.className = 'spotlight-metric-row';
+
+                const valEl = document.createElement('span');
+                valEl.className = 'spotlight-value';
+                valEl.textContent = `${item.value}`;
+
+                const unitEl = document.createElement('span');
+                unitEl.className = 'spotlight-unit';
+                unitEl.textContent = 'ván';
+
+                metricRow.appendChild(valEl);
+                metricRow.appendChild(unitEl);
+                card.appendChild(metricRow);
+
+                const subTag = document.createElement('div');
+                subTag.className = 'spotlight-subtag';
+                subTag.textContent = modeLabel;
+                card.appendChild(subTag);
+
+                const holder = document.createElement('button');
+                holder.type = 'button';
+                holder.className = 'spotlight-player-pill';
+                const holderDot = document.createElement('span');
+                holderDot.className = 'chip-dot';
+                holderDot.style.background = item.leader.fav_color;
+                const holderName = document.createElement('span');
+                holderName.className = 'holder-name';
+                holderName.textContent = item.leader.display_name;
+                holder.appendChild(holderDot);
+                holder.appendChild(holderName);
+                holder.addEventListener('click', () => {
+                    if (window.playerProfileModule) {
+                        window.playerProfileModule.open(item.leader.username);
+                    }
+                });
+                card.appendChild(holder);
+
+                const footer = document.createElement('div');
+                footer.className = 'spotlight-footer';
+                if (item.recordValue > 0 && item.recordHolder) {
+                    footer.textContent = `Kỷ lục kỳ: ${item.recordHolder.display_name} (${item.recordValue})`;
+                } else {
+                    footer.textContent = `Chưa ghi nhận trong kỳ`;
+                }
+                card.appendChild(footer);
             }
 
-            // Add first place info
-            const footer = document.createElement('div');
-            footer.style.cssText = `
-                font-size: var(--font-size-xs);
-                color: var(--color-text-muted);
-                margin-top: var(--spacing-xs);
+            spotGrid.appendChild(card);
+        });
+
+        spotlightPanel.appendChild(spotGrid);
+        row.appendChild(spotlightPanel);
+
+        // Right Cell: Monthly / Period Pulse (1fr)
+        const pulsePanel = document.createElement('section');
+        pulsePanel.className = 'bento-panel bento-pulse';
+
+        const meta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : { label: 'Period' };
+        const pulseHeader = document.createElement('div');
+        pulseHeader.className = 'bento-panel-header';
+        pulseHeader.innerHTML = `
+            <div class="bento-title-group">
+                <span class="bento-kicker">PERIOD PULSE</span>
+                <h3 class="bento-heading">${meta.label}</h3>
+            </div>
+        `;
+        pulsePanel.appendChild(pulseHeader);
+
+        if (emptyPeriod) {
+            const emptyBox = document.createElement('div');
+            emptyBox.className = 'pulse-empty';
+            emptyBox.innerHTML = `
+                <p>Chưa có ván nào trong <strong>${meta.label}</strong>.</p>
+                <div class="pulse-empty-actions">
+                    <button type="button" class="btn-mini-accent" data-switch="LM">Xem LM (Tháng trước)</button>
+                    <button type="button" class="btn-mini-ghost" data-switch="all">Xem All</button>
+                </div>
             `;
-            footer.textContent = `🥇 ${player.firstPlaces} first place${player.firstPlaces !== 1 ? 's' : ''}`;
-            card.appendChild(footer);
+            emptyBox.querySelectorAll('button[data-switch]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (filtersModule.setDatePreset) {
+                        filtersModule.setDatePreset(btn.dataset.switch);
+                    }
+                });
+            });
+            pulsePanel.appendChild(emptyBox);
+        } else {
+            const activePlayers = streakModel.players
+                .filter(p => p.period.games > 0)
+                .sort((a, b) => (b.period.winRate - a.period.winRate) || (b.period.wins - a.period.wins));
+            const mvp = activePlayers[0];
+
+            if (mvp) {
+                const mvpBox = document.createElement('div');
+                mvpBox.className = 'pulse-mvp-box';
+
+                const mvpTop = document.createElement('div');
+                mvpTop.className = 'pulse-mvp-top';
+                mvpTop.innerHTML = `<span class="pulse-mvp-tag">👑 Dẫn đầu kỳ</span><span class="pulse-mvp-rate">${mvp.period.winRate.toFixed(1)}%</span>`;
+
+                const mvpNameRow = document.createElement('div');
+                mvpNameRow.className = 'pulse-mvp-name-row';
+                const mvpDot = document.createElement('span');
+                mvpDot.className = 'chip-dot';
+                mvpDot.style.background = mvp.fav_color;
+                const mvpName = document.createElement('span');
+                mvpName.className = 'pulse-mvp-name';
+                mvpName.textContent = mvp.display_name;
+                mvpName.addEventListener('click', () => {
+                    if (window.playerProfileModule) window.playerProfileModule.open(mvp.username);
+                });
+                const mvpRec = document.createElement('span');
+                mvpRec.className = 'pulse-mvp-record';
+                mvpRec.textContent = `${mvp.period.wins}W / ${mvp.period.games}G`;
+
+                mvpNameRow.appendChild(mvpDot);
+                mvpNameRow.appendChild(mvpName);
+                mvpNameRow.appendChild(mvpRec);
+                mvpBox.appendChild(mvpTop);
+                mvpBox.appendChild(mvpNameRow);
+                pulsePanel.appendChild(mvpBox);
+            }
+
+            // Table size mix bar (2P / 3P / 4P)
+            const mix = streakModel.summary.sizeMix;
+            const totalTables = streakModel.summary.totalTables;
+            const mixBox = document.createElement('div');
+            mixBox.className = 'pulse-mix-box';
+
+            const mixHead = document.createElement('div');
+            mixHead.className = 'pulse-mix-head';
+            mixHead.innerHTML = `<span>Cơ cấu bàn đấu</span><span class="mono-num">${totalTables} bàn</span>`;
+            mixBox.appendChild(mixHead);
+
+            const segments = [
+                { key: 'p4', label: '4P', count: mix.p4, cls: 'seg-4p' },
+                { key: 'p3', label: '3P', count: mix.p3, cls: 'seg-3p' },
+                { key: 'p2', label: '2P', count: mix.p2, cls: 'seg-2p' },
+                { key: 'other', label: 'Khác', count: mix.other + mix.solo, cls: 'seg-other' }
+            ].filter(s => s.count > 0);
+
+            const bar = document.createElement('div');
+            bar.className = 'pulse-mix-bar';
+            segments.forEach(s => {
+                const seg = document.createElement('div');
+                seg.className = `pulse-mix-seg ${s.cls}`;
+                seg.style.width = `${(s.count / Math.max(totalTables, 1)) * 100}%`;
+                seg.title = `${s.label}: ${s.count} bàn`;
+                bar.appendChild(seg);
+            });
+            mixBox.appendChild(bar);
+
+            const legend = document.createElement('div');
+            legend.className = 'pulse-mix-legend';
+            segments.forEach(s => {
+                const item = document.createElement('span');
+                item.className = 'pulse-mix-item';
+                item.innerHTML = `<i class="mix-dot ${s.cls}"></i>${s.label}: <strong>${s.count}</strong>`;
+                legend.appendChild(item);
+            });
+            mixBox.appendChild(legend);
+            pulsePanel.appendChild(mixBox);
+        }
+
+        row.appendChild(pulsePanel);
+        this.elements.statsContainer.appendChild(row);
+    },
+
+    // ── Bento Row 2: Player Standings & Streak Trio Cards ─────
+
+    renderPlayerBentoGrid(streakModel, periodData) {
+        if (!this.elements.statsContainer) return;
+
+        // Respect winsOnly display counts if user toggled winsOnly, while streaks remain truthful
+        const activeUsernames = new Set(periodData.map(r => r.name));
+        const players = streakModel.players
+            .filter(p => p.period.games > 0 && activeUsernames.has(p.username))
+            .sort((a, b) =>
+                (b.period.winRate - a.period.winRate) ||
+                (b.period.wins - a.period.wins) ||
+                (b.period.games - a.period.games)
+            );
+
+        if (players.length === 0) return;
+
+        const sectionHeader = document.createElement('div');
+        sectionHeader.className = 'arena-section-head';
+        sectionHeader.innerHTML = `
+            <h3>🏆 Bảng xếp hạng &amp; Chuỗi từng thành viên</h3>
+            <span class="section-sub-note">Chuỗi hiện tại tính xuyên tháng · Kỷ lục kỳ tính theo bộ lọc đang chọn</span>
+        `;
+        this.elements.statsContainer.appendChild(sectionHeader);
+
+        const grid = document.createElement('div');
+        grid.className = 'player-bento-grid';
+
+        players.forEach((player, index) => {
+            const card = document.createElement('article');
+            card.className = 'player-bento-card' + (index === 0 ? ' is-top-player' : '');
+            card.style.setProperty('--stat-accent', player.fav_color || 'var(--color-primary)');
+
+            // Card Top: Avatar Initial + Clickable Name + Rank Pill
+            const cardTop = document.createElement('div');
+            cardTop.className = 'pcard-top';
+
+            const identity = document.createElement('div');
+            identity.className = 'pcard-identity';
+
+            const avatar = document.createElement('span');
+            avatar.className = 'pcard-avatar';
+            avatar.textContent = (player.display_name || '?').charAt(0).toUpperCase();
+            avatar.style.borderColor = player.fav_color;
+            avatar.style.color = player.fav_color;
+
+            const nameBtn = document.createElement('button');
+            nameBtn.type = 'button';
+            nameBtn.className = 'pcard-name player-name-link';
+            nameBtn.textContent = player.display_name;
+            nameBtn.addEventListener('click', () => {
+                if (window.playerProfileModule) {
+                    window.playerProfileModule.open(player.username);
+                }
+            });
+
+            identity.appendChild(avatar);
+            identity.appendChild(nameBtn);
+
+            const rankBadge = document.createElement('span');
+            rankBadge.className = 'pcard-rank' + (index === 0 ? ' is-first' : '');
+            rankBadge.textContent = index === 0 ? '#1 👑' : `#${index + 1}`;
+
+            cardTop.appendChild(identity);
+            cardTop.appendChild(rankBadge);
+            card.appendChild(cardTop);
+
+            // KPI Row: Win Rate + W/G + Lasts
+            const kpiRow = document.createElement('div');
+            kpiRow.className = 'pcard-kpi-row';
+            const kpiMain = document.createElement('div');
+            kpiMain.className = 'pcard-kpi-main';
+            const winRateEl = document.createElement('span');
+            winRateEl.className = 'pcard-winrate';
+            winRateEl.style.color = player.fav_color;
+            winRateEl.textContent = `${player.period.winRate.toFixed(1)}%`;
+            const kpiLabel = document.createElement('span');
+            kpiLabel.className = 'pcard-kpi-label';
+            kpiLabel.textContent = 'Win Rate';
+            kpiMain.appendChild(winRateEl);
+            kpiMain.appendChild(kpiLabel);
+
+            const kpiMeta = document.createElement('div');
+            kpiMeta.className = 'pcard-kpi-meta';
+            kpiMeta.innerHTML = `
+                <span class="pcard-meta-pill">${player.period.wins}W / ${player.period.games}G</span>
+                <span class="pcard-meta-pill is-muted">💀 ${player.period.lasts} chót</span>
+            `;
+            kpiRow.appendChild(kpiMain);
+            kpiRow.appendChild(kpiMeta);
+            card.appendChild(kpiRow);
+
+            // 3-Streak Trio: Win | Not-Win | Last-Place
+            const trio = document.createElement('div');
+            trio.className = 'streak-trio';
+
+            const streakCells = [
+                {
+                    label: 'Thắng',
+                    cur: player.current.win,
+                    best: player.period.bestWin,
+                    activeClass: player.current.win >= 2 ? 'is-hot' : (player.current.win === 1 ? 'is-warm' : '')
+                },
+                {
+                    label: 'K.Nhất',
+                    cur: player.current.notWin,
+                    best: player.period.bestNotWin,
+                    activeClass: player.current.notWin >= 3 ? 'is-cold' : ''
+                },
+                {
+                    label: 'Chót',
+                    cur: player.current.last,
+                    best: player.period.bestLast,
+                    activeClass: player.current.last >= 2 ? 'is-danger' : (player.current.last === 1 ? 'is-warn' : '')
+                }
+            ];
+
+            streakCells.forEach(cell => {
+                const cellEl = document.createElement('div');
+                cellEl.className = `streak-pill ${cell.activeClass}`.trim();
+                cellEl.innerHTML = `
+                    <span class="streak-pill-label">${cell.label}</span>
+                    <span class="streak-pill-cur">${cell.cur}</span>
+                    <span class="streak-pill-best">Kỳ max: ${cell.best}</span>
+                `;
+                trio.appendChild(cellEl);
+            });
+            card.appendChild(trio);
+
+            // Recent 5 Form Strip
+            const formWrap = document.createElement('div');
+            formWrap.className = 'form-strip';
+
+            const formLabel = document.createElement('span');
+            formLabel.className = 'form-strip-label';
+            formLabel.textContent = '5 ván gần nhất';
+            formWrap.appendChild(formLabel);
+
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'form-dots';
+            player.recentForm.forEach((entry, i) => {
+                const dot = document.createElement('span');
+                const isLatest = i === player.recentForm.length - 1;
+                const cls = entry.code === 'W' ? 'is-win' : (entry.code === 'L' ? 'is-last' : 'is-mid');
+                dot.className = `form-dot ${cls}${isLatest ? ' is-latest' : ''}`;
+                dot.textContent = entry.code === 'W' ? 'W' : (entry.code === 'L' ? 'L' : '•');
+                const sizeText = entry.tableSize ? `#${entry.rank || '?'}/${entry.tableSize}` : '';
+                dot.title = `${entry.game} · ${entry.date} ${sizeText}`.trim();
+                dotsWrap.appendChild(dot);
+            });
+            formWrap.appendChild(dotsWrap);
+            card.appendChild(formWrap);
 
             grid.appendChild(card);
         });
 
         this.elements.statsContainer.appendChild(grid);
     },
+
+    // ── Daily Wins Trend Chart ────────────────────────────────
 
     renderChart(data) {
         if (!this.elements.chartCanvas) return;
@@ -306,7 +697,7 @@ const arenaModule = {
                 borderColor: color,
                 backgroundColor: function(ctx) {
                     const chart = ctx.chart;
-                    const {ctx: c, chartArea} = chart;
+                    const { ctx: c, chartArea } = chart;
                     if (!chartArea) return hexToRgba(color, 0.15);
                     return createLineGradient(c, chartArea, color, 0.2, 0.01);
                 },
@@ -327,26 +718,29 @@ const arenaModule = {
         return { labels: dates, datasets };
     },
 
-    showNoData() {
+    showNoData(filters) {
         if (this.elements.statsContainer) {
-            this.elements.statsContainer.appendChild(
-                createEmptyState('🎲', 'No games match your current filter selection.')
-            );
+            const emptyCard = createEmptyState('🎲', 'Không có ván nào khớp bộ lọc hiện tại.');
+            const meta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : null;
+            if (meta && meta.preset === 'TM') {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'btn-mini-accent';
+                btn.textContent = 'Chuyển sang tháng trước (LM)';
+                btn.addEventListener('click', () => filtersModule.setDatePreset?.('LM'));
+                emptyCard.appendChild(btn);
+            }
+            this.elements.statsContainer.appendChild(emptyCard);
         }
 
-        // Destroy chart if exists
         if (this.elements.chart) {
             this.elements.chart.destroy();
             this.elements.chart = null;
         }
 
-        // Show empty state in chart container
         const chartParent = this.elements.chartCanvas?.parentElement;
-        if (chartParent) {
-            // Check if there's already an empty state
-            if (!chartParent.querySelector('.empty-state')) {
-                chartParent.appendChild(createEmptyState('📊', 'Adjust filters to see performance data.'));
-            }
+        if (chartParent && !chartParent.querySelector('.empty-state')) {
+            chartParent.appendChild(createEmptyState('📊', 'Chọn LM hoặc All để xem biểu đồ theo ngày.'));
         }
     }
 };

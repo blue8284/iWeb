@@ -32,7 +32,7 @@ const filtersModule = {
         dateTo: '',
         winsOnly: false,
         showRetiredGames: false,
-        datePreset: '30'
+        datePreset: 'TM'
     },
 
     async init() {
@@ -89,11 +89,7 @@ const filtersModule = {
         // ── Date presets ──
         this.elements.presetButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                const range = btn.dataset.range;
-                this.elements.presetButtons.forEach(b => b.classList.toggle('active', b === btn));
-                this.state.datePreset = range;
-                this.applyDatePreset(range);
-                this.onFiltersChanged();
+                this.setDatePreset(btn.dataset.range);
             });
         });
 
@@ -102,7 +98,7 @@ const filtersModule = {
             this.elements.dateFrom.addEventListener('change', () => {
                 this.state.dateFrom = this.elements.dateFrom.value;
                 // Deactivate preset buttons when manually editing
-                this.elements.presetButtons.forEach(b => b.classList.remove('active'));
+                this.syncPresetButtons('custom');
                 this.state.datePreset = 'custom';
                 this.onFiltersChanged();
             });
@@ -110,7 +106,7 @@ const filtersModule = {
         if (this.elements.dateTo) {
             this.elements.dateTo.addEventListener('change', () => {
                 this.state.dateTo = this.elements.dateTo.value;
-                this.elements.presetButtons.forEach(b => b.classList.remove('active'));
+                this.syncPresetButtons('custom');
                 this.state.datePreset = 'custom';
                 this.onFiltersChanged();
             });
@@ -149,26 +145,51 @@ const filtersModule = {
 
     // ── Date Presets ──────────────────────────────
 
-    applyDatePreset(range) {
-        const today = new Date();
-        let from;
+    syncPresetButtons(activeRange) {
+        this.elements.presetButtons.forEach(b => {
+            b.classList.toggle('active', b.dataset.range === activeRange);
+        });
+        document.querySelectorAll('.quick-preset-pill').forEach(b => {
+            b.classList.toggle('active', b.dataset.range === activeRange);
+        });
+    },
 
-        if (range === 'all') {
-            from = null;
-        } else {
-            const days = parseInt(range);
-            from = new Date(today);
-            from.setDate(today.getDate() - days);
-        }
+    setDatePreset(range) {
+        this.state.datePreset = range;
+        this.syncPresetButtons(range);
+        this.applyDatePreset(range);
+        this.onFiltersChanged();
+    },
+
+    applyDatePreset(range) {
+        const resolved = (window.themeUtils && window.themeUtils.computeDatePresetRange)
+            ? window.themeUtils.computeDatePresetRange(range)
+            : { preset: range, dateFrom: '', dateTo: '' };
 
         if (this.elements.dateFrom) {
-            this.elements.dateFrom.value = from ? toLocalISODate(from) : '';
-            this.state.dateFrom = from ? toLocalISODate(from) : '';
+            this.elements.dateFrom.value = resolved.dateFrom;
         }
         if (this.elements.dateTo) {
-            this.elements.dateTo.value = toLocalISODate(today);
-            this.state.dateTo = toLocalISODate(today);
+            this.elements.dateTo.value = resolved.dateTo;
         }
+        this.state.dateFrom = resolved.dateFrom;
+        this.state.dateTo = resolved.dateTo;
+    },
+
+    getPresetMeta() {
+        const preset = this.state.datePreset;
+        if (preset && preset !== 'custom' && window.themeUtils?.computeDatePresetRange) {
+            return window.themeUtils.computeDatePresetRange(preset);
+        }
+        const from = this.state.dateFrom ? window.themeUtils?.formatShortDateLabel(this.state.dateFrom) : '...';
+        const to = this.state.dateTo ? window.themeUtils?.formatShortDateLabel(this.state.dateTo) : '...';
+        return {
+            preset: 'custom',
+            dateFrom: this.state.dateFrom,
+            dateTo: this.state.dateTo,
+            label: 'Custom Range',
+            rangeText: `${from} – ${to}`
+        };
     },
 
     // ── Drawer ────────────────────────────────────
@@ -197,8 +218,9 @@ const filtersModule = {
         this.populateGameTags();
         this.populatePlayerOptions();
 
-        // Apply default date preset (30 days)
-        this.applyDatePreset('30');
+        // Apply default date preset (TM = This Month)
+        this.syncPresetButtons('TM');
+        this.applyDatePreset('TM');
     },
 
     // ── Game Tag Picker (replaces multi-select) ──
@@ -352,10 +374,10 @@ const filtersModule = {
             this.state.players = [];
         }
 
-        // Date — back to 30D preset
-        this.state.datePreset = '30';
-        this.elements.presetButtons.forEach(b => b.classList.toggle('active', b.dataset.range === '30'));
-        this.applyDatePreset('30');
+        // Date — back to TM (This Month) preset
+        this.state.datePreset = 'TM';
+        this.syncPresetButtons('TM');
+        this.applyDatePreset('TM');
 
         // Wins only
         if (this.elements.winsOnly) {

@@ -139,7 +139,7 @@ const dataModule = {
         });
         
         // Join fact rows with dimensions
-        return factData.map(row => {
+        const joined = factData.map(row => {
             const username = row.name;
             const gameName = row['game name'];
             
@@ -161,6 +161,8 @@ const dataModule = {
                 objective: game.objective || ''
             };
         });
+
+        return this.enrichTableRows(joined);
     },
     
     // Parse CSV text into array of objects
@@ -203,7 +205,12 @@ const dataModule = {
     // Generate mock data for testing
     generateMockData() {
         const games = ['Harmonies', 'Wingspan', 'Terraforming Mars', 'Gloomhaven', 'Scythe', 'Codenames'];
-        const players = ['tuanhuytruong13', 'hoaiphan0109', 'blue8284', 'alice'];
+        const players = [
+            { username: 'tuanhuytruong13', display_name: 'Tuấn Huy', fav_color: '#38bdf8' },
+            { username: 'hoaiphan0109', display_name: 'Hoài Phan', fav_color: '#f472b6' },
+            { username: 'blue8284', display_name: 'Xuân Đài', fav_color: '#4ade80' },
+            { username: 'vannguyen123', display_name: 'Thuỳ Vân', fav_color: '#c084fc' }
+        ];
         
         const data = [];
         
@@ -217,13 +224,15 @@ const dataModule = {
             
             const gameId = 700000000 + i;
             
-            // Each game has all 4 players
-            const shuffledPlayers = [...players].sort(() => Math.random() - 0.5);
-            const scores = [100, 85, 70, 55].map(s => s + Math.floor(Math.random() * 20));
+            // Variable 2, 3, or 4 players per game
+            const seatCount = [2, 3, 4, 4][i % 4];
+            const shuffledPlayers = [...players].sort(() => Math.random() - 0.5).slice(0, seatCount);
+            const scores = [100, 85, 70, 55].slice(0, seatCount).map(s => s + Math.floor(Math.random() * 20));
             
             shuffledPlayers.forEach((player, index) => {
                 const rank = index + 1;
                 const isWin = rank === 1;
+                const isLast = index === shuffledPlayers.length - 1;
                 
                 data.push({
                     'table id': gameId,
@@ -231,13 +240,17 @@ const dataModule = {
                     'end date time': date.toISOString().slice(0, 16).replace('T', ' '),
                     'duration (minutes)': duration,
                     'rank': rank,
-                    'name': player,
+                    'name': player.username,
+                    'display_name': player.display_name,
+                    'fav_color': player.fav_color,
+                    'game_aliases': [],
+                    'is_active_15': true,
                     'score': scores[index],
                     'is_crv': Math.random() > 0.7 ? '1' : '0',
                     'end date': date.toISOString().slice(0, 10),
                     'duration hour': (duration / 60).toFixed(1),
                     'start datetime': new Date(date.getTime() - duration * 60000).toISOString().slice(0, 16).replace('T', ' '),
-                    'is fallen': '0',
+                    'is fallen': isLast ? '1' : '0',
                     'is win': isWin ? '1' : '0',
                     'not win': isWin ? '0' : '1',
                     'is playing': 'TRUE'
@@ -245,7 +258,7 @@ const dataModule = {
             });
         }
         
-        return data;
+        return this.enrichTableRows(data);
     },
     
     // Get filtered data based on current filters
@@ -369,6 +382,270 @@ const dataModule = {
         // Already normalized to YYYY-MM-DD
         return new Date(value + 'T00:00:00');
     },
+
+    // Parse full match timestamp for chronological streak sorting
+    parsePlayTimestamp(row) {
+        const dt = String(row['end date time'] || '').trim();
+        if (dt) {
+            const normalized = dt.includes('T') ? dt : dt.replace(' ', 'T');
+            const withSeconds = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(normalized)
+                ? `${normalized}:00`
+                : normalized;
+            const parsed = new Date(withSeconds).getTime();
+            if (!Number.isNaN(parsed)) return parsed;
+        }
+        return this.parseDate(row['end date']).getTime();
+    },
+
+    // Enrich rows with table_size, is_win_bool, is_last_bool, and chronological sort keys
+    enrichTableRows(rows) {
+        const tables = new Map();
+        rows.forEach((row, index) => {
+            const rawTableId = String(row['table id'] || '').trim();
+            const key = rawTableId || `__row_${index}`;
+            if (!tables.has(key)) tables.set(key, []);
+            tables.get(key).push(row);
+        });
+
+        const metaByRow = new WeakMap();
+        tables.forEach(tableRows => {
+            const tableSize = tableRows.length;
+            const numericRanks = tableRows
+                .map(r => Number(r.rank))
+                .filter(n => Number.isFinite(n) && n > 0);
+            const maxRank = numericRanks.length === tableSize
+                ? Math.max(...numericRanks)
+                : null;
+
+            tableRows.forEach(row => {
+                const isWin = row['is win'] === '1';
+                const rankNum = Number(row.rank);
+                const isFallen = row['is fallen'] === '1';
+                const isRankLast = maxRank !== null && Number.isFinite(rankNum) && rankNum === maxRank;
+                // Solo games (tableSize < 2) must never count as last-place finishes
+                const isLast = tableSize >= 2 && !isWin && (isFallen || isRankLast);
+
+                metaByRow.set(row, {
+                    table_size: tableSize,
+                    is_win_bool: isWin,
+                    is_last_bool: isLast,
+                    sort_key: this.parsePlayTimestamp(row),
+                    table_id_num: Number(row['table id']) || 0
+                });
+            });
+        });
+
+        return rows.map(row => {
+            const meta = metaByRow.get(row) || {};
+            return { ...row, ...meta };
+        });
+    },
+
+    // Compute chronological streaks per player (current from allHistoryRows, records from periodRows)
+    computePlayerStreaks(allHistoryRows = [], periodRows = [], playerCatalog = []) {
+        const sortChrono = (list) => [...list].sort((a, b) =>
+            (a.sort_key - b.sort_key) || (a.table_id_num - b.table_id_num)
+        );
+
+        const scanRows = (sortedRows) => {
+            let curWin = 0;
+            let curNotWin = 0;
+            let curLast = 0;
+            let bestWin = 0;
+            let bestNotWin = 0;
+            let bestLast = 0;
+            let wins = 0;
+            let lasts = 0;
+            let totalScore = 0;
+
+            sortedRows.forEach(r => {
+                const isWin = r.is_win_bool !== undefined ? Boolean(r.is_win_bool) : r['is win'] === '1';
+                const isLast = r.is_last_bool !== undefined
+                    ? Boolean(r.is_last_bool)
+                    : ((r.table_size || 0) >= 2 && !isWin && r['is fallen'] === '1');
+
+                if (isWin) {
+                    wins++;
+                    curWin++;
+                    curNotWin = 0;
+                    curLast = 0;
+                } else {
+                    curWin = 0;
+                    curNotWin++;
+                    if (isLast) {
+                        lasts++;
+                        curLast++;
+                    } else {
+                        curLast = 0;
+                    }
+                }
+
+                if (curWin > bestWin) bestWin = curWin;
+                if (curNotWin > bestNotWin) bestNotWin = curNotWin;
+                if (curLast > bestLast) bestLast = curLast;
+                totalScore += Number(r.score) || 0;
+            });
+
+            const games = sortedRows.length;
+            return {
+                games,
+                wins,
+                lasts,
+                winRate: games > 0 ? (wins / games) * 100 : 0,
+                avgScore: games > 0 ? totalScore / games : 0,
+                curWin,
+                curNotWin,
+                curLast,
+                bestWin,
+                bestNotWin,
+                bestLast
+            };
+        };
+
+        const playerInfo = new Map();
+        playerCatalog.forEach(p => {
+            if (p && p.username) {
+                playerInfo.set(p.username, {
+                    username: p.username,
+                    display_name: p.display_name || p.username,
+                    fav_color: p.fav_color || '#666666'
+                });
+            }
+        });
+
+        const historyByPlayer = new Map();
+        allHistoryRows.forEach(r => {
+            if (!r.name) return;
+            if (!playerInfo.has(r.name)) {
+                playerInfo.set(r.name, {
+                    username: r.name,
+                    display_name: r.display_name || r.name,
+                    fav_color: r.fav_color || '#666666'
+                });
+            }
+            if (!historyByPlayer.has(r.name)) historyByPlayer.set(r.name, []);
+            historyByPlayer.get(r.name).push(r);
+        });
+
+        const periodByPlayer = new Map();
+        periodRows.forEach(r => {
+            if (!r.name) return;
+            if (!playerInfo.has(r.name)) {
+                playerInfo.set(r.name, {
+                    username: r.name,
+                    display_name: r.display_name || r.name,
+                    fav_color: r.fav_color || '#666666'
+                });
+            }
+            if (!periodByPlayer.has(r.name)) periodByPlayer.set(r.name, []);
+            periodByPlayer.get(r.name).push(r);
+        });
+
+        const players = Array.from(playerInfo.values()).map(info => {
+            const histSorted = sortChrono(historyByPlayer.get(info.username) || []);
+            const periodSorted = sortChrono(periodByPlayer.get(info.username) || []);
+            const histScan = scanRows(histSorted);
+            const periodScan = scanRows(periodSorted);
+
+            const recentForm = histSorted.slice(-5).map(r => {
+                const isWin = r.is_win_bool !== undefined ? Boolean(r.is_win_bool) : r['is win'] === '1';
+                const isLast = Boolean(r.is_last_bool);
+                return {
+                    code: isWin ? 'W' : (isLast ? 'L' : 'M'),
+                    game: r['game name'] || '',
+                    date: r['end date'] || '',
+                    rank: r.rank || '',
+                    tableSize: r.table_size || 0,
+                    score: r.score || ''
+                };
+            });
+
+            return {
+                username: info.username,
+                display_name: info.display_name,
+                fav_color: info.fav_color,
+                current: {
+                    win: histScan.curWin,
+                    notWin: histScan.curNotWin,
+                    last: histScan.curLast
+                },
+                allTimeBest: {
+                    win: histScan.bestWin,
+                    notWin: histScan.bestNotWin,
+                    last: histScan.bestLast
+                },
+                period: {
+                    games: periodScan.games,
+                    wins: periodScan.wins,
+                    lasts: periodScan.lasts,
+                    winRate: periodScan.winRate,
+                    avgScore: periodScan.avgScore,
+                    bestWin: periodScan.bestWin,
+                    bestNotWin: periodScan.bestNotWin,
+                    bestLast: periodScan.bestLast
+                },
+                recentForm
+            };
+        });
+
+        // Pick spotlight leader per streak metric: prefer highest active current streak, fallback to period best
+        const pickSpotlight = (curKey, bestKey) => {
+            const active = players.filter(p => p.current[curKey] > 0 || p.period[bestKey] > 0);
+            if (active.length === 0) return null;
+
+            const byCurrent = [...active].sort((a, b) =>
+                (b.current[curKey] - a.current[curKey]) ||
+                (b.period[bestKey] - a.period[bestKey]) ||
+                (b.period.games - a.period.games)
+            );
+            const byRecord = [...active].sort((a, b) =>
+                (b.period[bestKey] - a.period[bestKey]) ||
+                (b.current[curKey] - a.current[curKey]) ||
+                (b.period.games - a.period.games)
+            );
+
+            const leader = byCurrent[0];
+            const recordHolder = byRecord[0];
+            const showingCurrent = leader.current[curKey] > 0;
+
+            return {
+                mode: showingCurrent ? 'current' : 'record',
+                value: showingCurrent ? leader.current[curKey] : recordHolder.period[bestKey],
+                leader: showingCurrent ? leader : recordHolder,
+                recordHolder,
+                recordValue: recordHolder.period[bestKey]
+            };
+        };
+
+        // Table size distribution for periodRows
+        const tables = new Map();
+        periodRows.forEach((r, idx) => {
+            const tid = String(r['table id'] || `__row_${idx}`);
+            if (!tables.has(tid)) tables.set(tid, r.table_size || 1);
+        });
+        const sizeMix = { p2: 0, p3: 0, p4: 0, other: 0, solo: 0 };
+        tables.forEach(size => {
+            if (size === 1) sizeMix.solo++;
+            else if (size === 2) sizeMix.p2++;
+            else if (size === 3) sizeMix.p3++;
+            else if (size === 4) sizeMix.p4++;
+            else sizeMix.other++;
+        });
+
+        return {
+            players,
+            spotlight: {
+                win: pickSpotlight('win', 'bestWin'),
+                notWin: pickSpotlight('notWin', 'bestNotWin'),
+                last: pickSpotlight('last', 'bestLast')
+            },
+            summary: {
+                totalTables: tables.size,
+                totalWins: periodRows.filter(r => r.is_win_bool || r['is win'] === '1').length,
+                sizeMix
+            }
+        };
+    },
     
     // Get dimension tables (for advanced use)
     getDimensions() {
@@ -381,4 +658,9 @@ const dataModule = {
 };
 
 // Export for use in other modules
-window.dataModule = dataModule;
+if (typeof window !== 'undefined') {
+    window.dataModule = dataModule;
+}
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = dataModule;
+}
