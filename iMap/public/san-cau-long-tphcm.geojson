@@ -1,0 +1,4642 @@
+{
+  "type": "FeatureCollection",
+  "name": "san-cau-long-tphcm",
+  "schema_version": "1.0",
+  "checked_on": "2026-11-26",
+  "coverage": "Danh sách chọn lọc từ các hồ sơ công khai ở TP.HCM. Nhiều địa chỉ dùng tên khu vực cũ. Ngày tra cứu là ngày đọc nguồn trực tuyến. Yêu cầu xác minh trực tiếp khi đặt.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "san-cau-long-an-binh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.780038,
+          10.838736
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-an-binh",
+        "name": "Sân Cầu Lông An Bình",
+        "area": "Tăng Nhơn Phú",
+        "address": "86/2 Đình Phong Phú, Tăng Nhơn Phú B",
+        "phones": [
+          "+84961256499"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=86%2F2%20%C4%90%C3%ACnh%20Phong%20Ph%C3%BA%2C%20T%C4%83ng%20Nh%C6%A1n%20Ph%C3%BA%20B&query_place_id=ChIJW8euVw8ndTERE6LCFGb5TPY",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792217350/badminton/user-uploads/yu8cy8ucbzl9scb52xxv.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-an-binh",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-be-badminton",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6705384,
+          10.8303397
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-be-badminton",
+        "name": "Sân Cầu Lông Be Badminton Gò Vấp",
+        "area": "Gò Vấp",
+        "address": "262/1 Đ. Quang Trung, Phường Gò Vấp, TP.HCM",
+        "phones": [
+          "+84773333371"
+        ],
+        "court_count": 18,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=262%2F1%20%C4%90.%20Quang%20Trung%2C%20Ph%C6%B0%E1%BB%9Dng%2010&query_place_id=ChIJd58PVwApdTERcSu-sR7clus",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792218057/badminton/user-uploads/n6cadmxrlicu7rqxudnz.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-be-badminton",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-c30-hoa-binh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.657879,
+          10.778617
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-c30-hoa-binh",
+        "name": "Sân Cầu Lông C30-Hoà Bình",
+        "area": "Diên Hồng",
+        "address": "141 Đ. Bắc Hải, Phường Diên Hồng, TP.HCM",
+        "phones": [
+          "+842862711868"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=141%20%C4%90.%20B%E1%BA%AFc%20H%E1%BA%A3i%2C%20Ph%C6%B0%E1%BB%9Dng%2014&query_place_id=ChIJX_YoYwAvdTERieB2UZdgAqY",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1785321986/courts/ho_chi_minh/ChIJX_YoYwAvdTERieB2UZdgAqY.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-c30-hoa-binh",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-cau-long-ngoc-anh-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6765,
+          10.852
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-cau-long-ngoc-anh-2",
+        "name": "Sân Cầu Lông Cầu lông Ngọc Anh 2",
+        "area": "An Nhơn",
+        "address": "42 Nguyễn Văn Dung, Phường An Nhơn, TP.HCM",
+        "phones": [
+          "+84938275170"
+        ],
+        "court_count": 19,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=42%20Nguy%E1%BB%85n%20V%C4%83n%20Dung%2C%20Ph%C6%B0%E1%BB%9Dng%206&query_place_id=ChIJOZUPTxspdTER6OMDr4RDBTQ",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1783329425/badminton/user-uploads/akx1cjw63mij3wr9naic.png",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-cau-long-ngoc-anh-2",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hung-phu-an-lac-pickleball-cau-long",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6055,
+          10.7485
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hung-phu-an-lac-pickleball-cau-long",
+        "name": "Sân Cầu Lông Hưng Phú An Lạc Pickleball - Cầu Lông",
+        "area": "An Lạc",
+        "address": "532/3/31 Kinh Dương Vương, An Lạc",
+        "phones": [
+          "+84909998877"
+        ],
+        "court_count": 14,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=532%2F3%2F31%20Kinh%20D%C6%B0%C6%A1ng%20V%C6%B0%C6%A1ng%2C%20An%20L%E1%BA%A1c&query_place_id=ChIJs81adgAtdTERD7FyCd0GN9Q",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1793821574/courts/thanh_pho_ho_chi_minh/ChIJs81adgAtdTERD7FyCd0GN9Q.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-hung-phu-an-lac-pickleball-cau-long",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-k3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6385,
+          10.8065
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-k3",
+        "name": "Sân Cầu Lông K3",
+        "area": "Tân Bình",
+        "address": "147 Nguyễn Đức Thuận, Phường Tân Bình, TP.HCM",
+        "phones": [
+          "+84916668188"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=147%20Nguy%E1%BB%85n%20%C4%90%E1%BB%A9c%20Thu%E1%BA%ADn%2C%20Ph%C6%B0%E1%BB%9Dng%2013&query_place_id=place_k3_tan_binh",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792427709/badminton/user-uploads/yznquq4346tq6nlf0wu3.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-k3",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-nghia-thanh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.723291,
+          10.8527463
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-nghia-thanh",
+        "name": "Sân Cầu Lông Nghĩa Thành",
+        "area": "Thủ Đức",
+        "address": "9, 30 Đ. Số 8, Thủ Đức, TP.HCM",
+        "phones": [
+          "+84918451842"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=9%2C%2030%20%C4%90.%20S%E1%BB%91%208&query_place_id=ChIJnw8Wz98ndTERD9FQz6G8Eck",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1785321960/courts/ho_chi_minh/ChIJnw8Wz98ndTERD9FQz6G8Eck.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-nghia-thanh",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-nha-van-hoa-thanh-nien",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6975247,
+          10.7816457
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-nha-van-hoa-thanh-nien",
+        "name": "Sân Cầu Lông Nhà Văn hoá Thanh niên",
+        "area": "Sài Gòn",
+        "address": "4 Phạm Ngọc Thạch, Phường Sài Gòn, TP.HCM",
+        "phones": [
+          "+842838242729"
+        ],
+        "court_count": 4,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=4%20Ph%E1%BA%A1m%20Ng%E1%BB%8Dc%20Th%E1%BA%A1ch%2C%20Ph%C6%B0%E1%BB%9Dng%20B%E1%BA%BFn%20Ngh%C3%A9&query_place_id=ChIJpV2RWDYvdTERdALQlZOJCH0",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1785321932/courts/ho_chi_minh/ChIJpV2RWDYvdTERdALQlZOJCH0.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-nha-van-hoa-thanh-nien",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-phu-tho",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.658477,
+          10.767588
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-phu-tho",
+        "name": "Sân Cầu Lông Phú Thọ",
+        "area": "Phú Thọ",
+        "address": "Lầu 3, 219 Đ. Lý Thường Kiệt, Phường Phú Thọ, TP.HCM",
+        "phones": [
+          "+842838646095"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=L%E1%BA%A7u%203%2C%20219%20%C4%90.%20L%C3%BD%20Th%C6%B0%E1%BB%9Dng%20Ki%E1%BB%87t%2C%20Ph%C6%B0%E1%BB%9Dng%2015&query_place_id=ChIJmeyLZ-kudTERo16twYwmKHc",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1785321934/courts/ho_chi_minh/ChIJmeyLZ-kudTERo16twYwmKHc.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-phu-tho",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-quan-khu-7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.666123,
+          10.798912
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-quan-khu-7",
+        "name": "Sân Cầu Lông Quân Khu 7",
+        "area": "Tân Hòa",
+        "address": "202 Hoàng Văn Thụ, Phường Tân Hòa, TP.HCM",
+        "phones": [
+          "+84909885216"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=202%20Ho%C3%A0ng%20V%C4%83n%20Th%E1%BB%A5%2C%20Ph%C6%B0%E1%BB%9Dng%209&query_place_id=ChIJzcVrogcpdTER15anIglc0iI",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1785321993/courts/ho_chi_minh/ChIJzcVrogcpdTER15anIglc0iI.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-quan-khu-7",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tada-binh-loi",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.711812,
+          10.825234
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tada-binh-loi",
+        "name": "Sân Cầu Lông Tada Bình Lợi",
+        "area": "Hiệp Bình",
+        "address": "42 Đường Kha Vạn Cân, Phường Hiệp Bình, TP.HCM",
+        "phones": [
+          "+84901321369"
+        ],
+        "court_count": 8,
+        "court_count_status": "conflicting_sources",
+        "google_maps_url": "https://maps.app.goo.gl/E5SKNMLSf8rCzJ6D8",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792239950/badminton/user-uploads/fxdb2vh2irtr9gjdqlvr.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-tada-binh-loi",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Sportnet",
+            "url": "https://sportnet.vn/venues/san-cau-long-tada-cn2",
+            "fields": [
+              "address",
+              "court_count",
+              "phones",
+              "google_maps_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/san-cau-long-tada-binh-loi.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2026-08-22",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Sportnet ghi 8 sân. Vmito ghi 6 sân và công bố số điện thoại khác."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tada-d2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7156386,
+          10.807979
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tada-d2",
+        "name": "Sân Cầu Lông Tada D2",
+        "area": "Thạnh Mỹ Tây",
+        "address": "59 Đ. Ung Văn Khiêm, Phường Thạnh Mỹ Tây, TP.HCM",
+        "phones": [
+          "+84901321369"
+        ],
+        "court_count": 12,
+        "court_count_status": "corroborated",
+        "google_maps_url": "https://maps.app.goo.gl/tb8yYmshCq7PxwmE8",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792239950/badminton/user-uploads/fxdb2vh2irtr9gjdqlvr.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-tada-d2",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Sportnet",
+            "url": "https://sportnet.vn/venues/san-cau-long-tada-cn2",
+            "fields": [
+              "address",
+              "court_count",
+              "phones",
+              "google_maps_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-the-b-hoa-binh-4h28o",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6315,
+          10.771
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-the-b-hoa-binh-4h28o",
+        "name": "Sân Cầu Lông The B Hòa Bình",
+        "area": "Phú Thạnh",
+        "address": "314-316 Hòa Bình, Phường Phú Thạnh, TP.HCM",
+        "phones": [
+          "+84909630316"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=314-316%20H%C3%B2a%20B%C3%ACnh&query_place_id=ChIJuRnZFqktdTER1_1p0pbrLtc",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1788676222/badminton/user-uploads/dtdxavvq6zqdqj29ljwg.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-the-b-hoa-binh-4h28o",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-the-b-hoang-van-thu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6698356,
+          10.8003202
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-the-b-hoang-van-thu",
+        "name": "Sân Cầu Lông & Pickleball The B Hoàng Văn Thụ",
+        "area": "Đức Nhuận",
+        "address": "202B Đ. Hoàng Văn Thụ, Phường Đức Nhuận, TP.HCM",
+        "phones": [
+          "+84564202202"
+        ],
+        "court_count": 15,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=202B%20%C4%90.%20Ho%C3%A0ng%20V%C4%83n%20Th%E1%BB%A5%2C%20Ph%C6%B0%E1%BB%9Dng%209&query_place_id=ChIJte6QYAApdTERJlmjFDswxNQ",
+        "booking_url": null,
+        "photo_url": "https://sportnet.vn/uploads/venue/1330/banner-san-cau-long--pickleball-the-b-hoang-van-thu-1753178167.jpeg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-the-b-hoang-van-thu",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-ttdt-tan-binh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.662432,
+          10.801567
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-ttdt-tan-binh",
+        "name": "Sân Cầu Lông TTDT Tân Bình",
+        "area": "Tân Sơn Nhất",
+        "address": "448 Hoàng Văn Thụ, Phường Tân Sơn Nhất, TP.HCM",
+        "phones": [
+          "+842838440170"
+        ],
+        "court_count": 10,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=448%20Ho%C3%A0ng%20V%C4%83n%20Th%E1%BB%A5%2C%20Ph%C6%B0%E1%BB%9Dng%204&query_place_id=ChIJ8eklceEpdTERpXk-ulP3cIs",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1793821643/courts/thanh_pho_ho_chi_minh/ChIJ8eklceEpdTERpXk-ulP3cIs.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-ttdt-tan-binh",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "be-badminton-quan-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7398468,
+          10.7914885
+        ]
+      },
+      "properties": {
+        "id": "be-badminton-quan-2",
+        "name": "Be Badminton Quận 2",
+        "area": "An Khánh",
+        "address": "55 Đ. Số 4, Khu đô thị An Phú An Khánh, An Khánh, Hồ Chí Minh",
+        "phones": [
+          "+84777699399"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=12679008693198311331",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/be-badminton-quan-2-ccfa3-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/be-badminton-quan-2/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cau-lac-bo-cau-long-t793",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6984366,
+          10.7473452
+        ]
+      },
+      "properties": {
+        "id": "cau-lac-bo-cau-long-t793",
+        "name": "Câu Lạc Bộ Cầu Lông T793",
+        "area": "Tân Hưng",
+        "address": "793/58/1 Trần Xuân Soạn, Tân Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84903634710"
+        ],
+        "court_count": 10,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=406593480847841627",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/cau-lac-bo-cau-long-t793-cd95b-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/cau-lac-bo-cau-long-t793/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/gia-thue-san-cau-long.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cau-long-binh-an",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6197376,
+          10.7224671
+        ]
+      },
+      "properties": {
+        "id": "cau-long-binh-an",
+        "name": "Cầu Lông Bình An",
+        "area": "Phú Định",
+        "address": "144 - 146 An Dương Vương, Phú Định, Hồ Chí Minh 73014",
+        "phones": [
+          "+84908318318"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=10902401637999608555",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/cau-long-binh-an-a82eb-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/cau-long-binh-an/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "clb-cau-long-panda-sport",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6236217,
+          10.7094621
+        ]
+      },
+      "properties": {
+        "id": "clb-cau-long-panda-sport",
+        "name": "CLB Cầu lông Panda Sport",
+        "area": "Bình Đông",
+        "address": "3026 Phạm Thế Hiển, Bình Đông, Hồ Chí Minh 752426",
+        "phones": [
+          "+842822044789"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=11734649966776504783",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/clb-cau-long-panda-sport-351cf-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/clb-cau-long-panda-sport/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nha-be-badminton-pickleball",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6918712,
+          10.7105475
+        ]
+      },
+      "properties": {
+        "id": "nha-be-badminton-pickleball",
+        "name": "Nhà Bè Badminton Pickleball",
+        "area": "Nhà Bè",
+        "address": "197 Đào Sư Tích, Đê thủy lợi Ấp 3, Nhà Bè, Hồ Chí Minh",
+        "phones": [
+          "+84906330177"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1962588871580490495",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/nha-be-badminton-pickleball-09aff-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/nha-be-badminton-pickleball/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-1114",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5994052,
+          10.7548925
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-1114",
+        "name": "Sân cầu lông 1114",
+        "area": "Tân Tạo",
+        "address": "1114 TL10, Tân Tạo, Hồ Chí Minh",
+        "phones": [
+          "+84939387331"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1014491737823594757",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-1114-b4905-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-1114/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-3n",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7337501,
+          10.8340774
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-3n",
+        "name": "Sân cầu lông 3N",
+        "area": "Hiệp Bình",
+        "address": "23/18/12 Đường Số 27, Hiệp Bình, Hồ Chí Minh 700000",
+        "phones": [
+          "+84938313818"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=17447965827590323499",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-3n-cfd2b-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-3n/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-an-khanh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7309154,
+          10.7856929
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-an-khanh",
+        "name": "Sân cầu lông An Khánh",
+        "area": "An Khánh",
+        "address": "26 Lương Định Của, Bình Khánh, An Khánh, Hồ Chí Minh",
+        "phones": [
+          "+84983124942"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1199040209471552740",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-an-khanh-63ce4-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-an-khanh/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-anh-duong",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6376258,
+          10.7585223
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-anh-duong",
+        "name": "Sân Cầu Lông Ánh Dương",
+        "area": "Minh Phụng",
+        "address": "131 Lạc Long Quân, Minh Phụng, Hồ Chí Minh",
+        "phones": [
+          "+84799131133"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=13718173814781739466",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-anh-duong-181ca-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-anh-duong/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-apex",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6742276,
+          10.8635877
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-apex",
+        "name": "Sân Cầu Lông APEX",
+        "area": "Thới An",
+        "address": "110/2 Tô Ngọc Vân, Thới An, Hồ Chí Minh 700000",
+        "phones": [
+          "+84934434101"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=14283423029638091444",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-apex-652b4-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-apex/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-badminton-club-tan-phuc-tan-phu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6362366,
+          10.7787125
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-badminton-club-tan-phuc-tan-phu",
+        "name": "Sân cầu lông Badminton Club Tấn Phúc – Tân Phú",
+        "area": "Tân Phú",
+        "address": "36/48 Đ. Huỳnh Thiện Lộc, Tân Phú, Hồ Chí Minh",
+        "phones": [
+          "+84903938919"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=2936360900252385681",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-badminton-club-tan-phuc-tan-phu-3c191-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-badminton-club-tan-phuc-tan-phu/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-bb-dao-su-tich",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6930774,
+          10.7060752
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-bb-dao-su-tich",
+        "name": "Sân cầu lông B&B Đào Sư Tích",
+        "area": "Nhà Bè",
+        "address": "Tổ 21 Đê thủy lợi Ấp 3, Nhà Bè, Hồ Chí Minh",
+        "phones": [
+          "+84901309124"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=13111356102251935118",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-bb-dao-su-tich-0758e-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-bb-dao-su-tich/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/san-cau-long-b-b-dao-su-tich.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2026-06-18",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-billiards-genz",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6325069,
+          10.8515697
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-billiards-genz",
+        "name": "Sân Cầu Lông & Billiards GENZ",
+        "area": "Đông Hưng Thuận",
+        "address": "Khu phố 2, Đông Hưng Thuận, Hồ Chí Minh",
+        "phones": [
+          "+84337924575"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=15709582314071371308",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-billiards-genz-bae2c-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-billiards-genz/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-binh-an",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7293126,
+          10.7922769
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-binh-an",
+        "name": "Sân Cầu Lông Bình An",
+        "area": "An Khánh",
+        "address": "11 Đường Số 29, Khu phố 1, An Khánh, Hồ Chí Minh",
+        "phones": [
+          "+84936985193"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=14868126352899972752",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-binh-an-a1e90-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-binh-an/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-binh-thai",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7680631,
+          10.8382948
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-binh-thai",
+        "name": "Sân cầu lông Bình Thái",
+        "area": "Phước Long",
+        "address": "624/3 Xa lộ Hà Nội, tổ 2, KP1, Phước Long, Hồ Chí Minh",
+        "phones": [
+          "+84902328812"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=4330837511757844791",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-binh-thai-35137-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-binh-thai/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-boc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.768346,
+          10.8188299
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-boc",
+        "name": "Sân Cầu Lông Bóc",
+        "area": "Phước Long",
+        "address": "20A Đường Số 16, Phước Long, Hồ Chí Minh",
+        "phones": [
+          "+84328177768"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=5289967739819095135",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-boc-1745f-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-boc/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-bui-thi-xuan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6643541,
+          10.7949933
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-bui-thi-xuan",
+        "name": "Sân Cầu Lông Bùi Thị Xuân",
+        "area": "Tân Sơn Hòa",
+        "address": "191 Bùi Thị Xuân, Tân Sơn Hòa, Hồ Chí Minh 700000",
+        "phones": [
+          "+84979496086"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=13704902615818797317",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-bui-thi-xuan-38105-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-bui-thi-xuan/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-cd98",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5979705,
+          10.7791284
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-cd98",
+        "name": "Sân Cầu Lông CD98",
+        "area": "Bình Hưng Hòa",
+        "address": "11/6 Đường 18A, Bình Hưng Hòa, Hồ Chí Minh 70000",
+        "phones": [
+          "+84869385288"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=9190769404378661896",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-cd98-4c408-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-cd98/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-dai-hoc-canh-sat",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6952815,
+          10.734499
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-dai-hoc-canh-sat",
+        "name": "Sân Cầu Lông Đại Học Cảnh Sát",
+        "area": "Tân Hưng",
+        "address": "Cổng 4 Đại học Cảnh sát, Hoàng Trọng Mậu, Tân Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84357156979"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=17811240927288472417",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-dai-hoc-canh-sat-db361-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-dai-hoc-canh-sat/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-dni-sports",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7355283,
+          10.7407065
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-dni-sports",
+        "name": "Sân Cầu Lông D’Ni Sports",
+        "area": "Tân Thuận",
+        "address": "85 Nguyễn Văn Quỳ, Tân Thuận, Hồ Chí Minh",
+        "phones": [
+          "+84703988881"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=10459658394944945334",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-dni-sports-03cb6-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-dni-sports/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-d-ni-sport",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-dong-ho",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6527103,
+          10.7835445
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-dong-ho",
+        "name": "Sân Cầu Lông Đông Hồ",
+        "area": "Tân Hòa",
+        "address": "37 Đông Hồ, Tân Hòa, Hồ Chí Minh",
+        "phones": [
+          "+84978670037"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=4338851586147545659",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-dong-ho-6f23b-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-dong-ho/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-genz",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.644017,
+          10.846859
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-genz",
+        "name": "Sân Cầu Lông GENZ",
+        "area": "An Hội Tây",
+        "address": "Hẻm 111/9 Đ. Phạm Văn Chiêu, An Hội Tây, Hồ Chí Minh",
+        "phones": [
+          "+84327779456"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=11748244334636599664",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-genz-28970-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-genz/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hiep-thanh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6295177,
+          10.8864202
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hiep-thanh",
+        "name": "Sân cầu lông Hiệp Thành",
+        "area": "Tân Thới Hiệp",
+        "address": "163/50 tổ 58, khu phố 7, Tân Thới Hiệp, Hồ Chí Minh",
+        "phones": [
+          "+84354484277"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=4857813119614222781",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-hiep-thanh-681bd-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-hiep-thanh/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hita",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8142406,
+          10.8536942
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hita",
+        "name": "Sân cầu lông HiTa",
+        "area": "Long Bình",
+        "address": "44/8 Đường Hoàng Hữu Nam, Long Bình, Hồ Chí Minh 71200",
+        "phones": [
+          "+84706068468"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=9584397824025599033",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-hita-29c39-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-hita/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/tong-hop-12-san-cau-long-o-quan-thu-duc-cap-nhat-moi-nhat.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hoang-phuc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6563372,
+          10.80595
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hoang-phuc",
+        "name": "Sân Cầu Lông Hoàng Phúc",
+        "area": "Tân Sơn Nhất",
+        "address": "36 Đ. Phan Thúc Duyện, Tân Sơn Nhất, Hồ Chí Minh",
+        "phones": [
+          "+84385979179"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=14465049943666822909",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-hoang-phuc-b8efd-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-hoang-phuc/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hoc-mon",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5933125,
+          10.8843125
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hoc-mon",
+        "name": "Sân Cầu Lông Hóc Môn",
+        "area": "Hóc Môn",
+        "address": "Khu phố 2, Hóc Môn, Hồ Chí Minh",
+        "phones": [
+          "+84931468094"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=16353280411227779745",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-hoc-mon-5f2a1-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-hoc-mon/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-k-sport",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6062038,
+          10.8613928
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-k-sport",
+        "name": "Sân cầu lông K Sport",
+        "area": "Bà Điểm",
+        "address": "38/2A Ấp Mỹ Hòa 1, Trung Chánh, Bà Điểm, Hồ Chí Minh 700000",
+        "phones": [
+          "+84876977633"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1729403967151404031",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-k-sport-5f3ff-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-k-sport/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-kdt",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.772731,
+          10.8386032
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-kdt",
+        "name": "Sân Cầu Lông KDT",
+        "area": "Tăng Nhơn Phú",
+        "address": "44 Quang Trung, Tăng Nhơn Phú, Hồ Chí Minh 71300",
+        "phones": [
+          "+84983801508"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=17246036264559323200",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-kdt-02840-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-kdt/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-ky-hoa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6733204,
+          10.7734968
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-ky-hoa",
+        "name": "Sân cầu lông Kỳ Hòa",
+        "area": "Hòa Hưng",
+        "address": "238 3 Tháng 2, Hòa Hưng, Hồ Chí Minh 70000",
+        "phones": [
+          "+84902929529"
+        ],
+        "court_count": 4,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=10996180802996482617",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-ky-hoa-33239-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-ky-hoa/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-ky-hoa",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-lan-huong-quan-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.634886,
+          10.8651869
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-lan-huong-quan-12",
+        "name": "Sân Cầu Lông Lan Hương Quận 12",
+        "area": "Tân Thới Hiệp",
+        "address": "256/2 Dương Thị Mười, Tân Thới Hiệp, Hồ Chí Minh",
+        "phones": [
+          "+84936054269"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=16647331446632948314",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-lan-huong-quan-12-f225a-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-lan-huong-quan-12/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-lio-sport-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6225516,
+          10.856615
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-lio-sport-2",
+        "name": "Sân cầu lông LIO SPORT 2",
+        "area": "Trung Mỹ Tây",
+        "address": "242 Tô Ký, Trung Mỹ Tây, Hồ Chí Minh 70000",
+        "phones": [
+          "+84329301454"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=6680412193454546587",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-lio-sport-2-bde9b-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-lio-sport-2/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-long-vien",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6910474,
+          10.7505607
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-long-vien",
+        "name": "Sân cầu lông Lông Viên",
+        "area": "Tân Hưng",
+        "address": "414/13 Trần Xuân Soạn, Tân Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84918751359"
+        ],
+        "court_count": 11,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=1443979515138569556",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-long-vien-67554-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-long-vien/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/cap-nhat-danh-sach-cac-san-cau-long-quan-7-moi-nhat-2020.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2025-12-02",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-minh-tam-chi-nhanh-pham-van-chieu",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6481634,
+          10.8479927
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-minh-tam-chi-nhanh-pham-van-chieu",
+        "name": "Sân cầu lông Minh Tâm – Chi nhánh Phạm Văn Chiêu",
+        "area": "Thông Tây Hội",
+        "address": "214/1 Đ. Phạm Văn Chiêu, Thông Tây Hội, Hồ Chí Minh",
+        "phones": [
+          "+84986733011"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=10812805523655185600",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-minh-tam-chi-nhanh-pham-van-chieu-954c0-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-minh-tam-chi-nhanh-pham-van-chieu/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-minh-tam-nguyen-van-qua",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6302877,
+          10.8372119
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-minh-tam-nguyen-van-qua",
+        "name": "Sân Cầu Lông Minh Tâm – Nguyễn Văn Quá",
+        "area": "Đông Hưng Thuận",
+        "address": "412/17 Đ. Nguyễn Văn Quá, Đông Hưng Thuận, Hồ Chí Minh",
+        "phones": [
+          "+84986733011"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=14754787735739667691",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-minh-tam-nguyen-van-qua-d94eb-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-minh-tam-nguyen-van-qua/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-nguyen-van-luong",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6684424,
+          10.8376264
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-nguyen-van-luong",
+        "name": "Sân cầu lông Nguyễn Văn Lượng",
+        "area": "Gò Vấp",
+        "address": "70 Đ. Nguyễn Văn Lượng, Gò Vấp, Hồ Chí Minh",
+        "phones": [
+          "+84862857171"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=5197459721690928303",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-nguyen-van-luong-9d4af-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-nguyen-van-luong/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-no-trang-long",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7007712,
+          10.8190273
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-no-trang-long",
+        "name": "Sân cầu lông Nơ Trang Long",
+        "area": "Bình Lợi Trung",
+        "address": "327 Nơ Trang Long, Bình Lợi Trung, Hồ Chí Minh 70000",
+        "phones": [
+          "+84869283551"
+        ],
+        "court_count": 12,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=2216805923354314125",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-no-trang-long-4058d-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-no-trang-long/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-no-trang-long",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-pham-huu-lau",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7357059,
+          10.7048632
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-pham-huu-lau",
+        "name": "Sân Cầu Lông Phạm Hữu Lầu",
+        "area": "Tân Mỹ",
+        "address": "57 Phạm Hữu Lầu, Tân Mỹ, Hồ Chí Minh 70000",
+        "phones": [
+          "+84948394968"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=18132876964400772448",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-pham-huu-lau-8b560-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-pham-huu-lau/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-pham-le-sport",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5972686,
+          10.8845166
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-pham-le-sport",
+        "name": "Sân Cầu Lông Phạm Lê Sport",
+        "area": "Hóc Môn",
+        "address": "421/25 Lê Thị Hà, Khu Phố 8, Hóc Môn, Hồ Chí Minh",
+        "phones": [
+          "+84961982118"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=7193303379582344510",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-pham-le-sport-f5d3e-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-pham-le-sport/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-phu-my",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7305548,
+          10.7134603
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-phu-my",
+        "name": "Sân Cầu Lông Phú Mỹ",
+        "area": "Tân Mỹ",
+        "address": "83/4 Hoàng Quốc Việt, Tân Mỹ, Hồ Chí Minh",
+        "phones": [
+          "+84372697978"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1433642254615779839",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-phu-my-d19ff-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-phu-my/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-phu-xuan-quan-7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7444288,
+          10.7069335
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-phu-xuan-quan-7",
+        "name": "Sân Cầu Lông Phú Xuân Quận 7",
+        "area": "Phú Thuận",
+        "address": "118 Đường Chuyên Dùng Chính, Phú Thuận, Hồ Chí Minh",
+        "phones": [
+          "+84969896565"
+        ],
+        "court_count": 4,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=16507142863906241299",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-phu-xuan-quan-7-17b13-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-phu-xuan-quan-7/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/cap-nhat-danh-sach-cac-san-cau-long-quan-7-moi-nhat-2020.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2025-12-02",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-quoc-lo-1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7417341,
+          10.8721689
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-quoc-lo-1",
+        "name": "Sân Cầu Lông Quốc Lộ 1",
+        "area": "Tam Bình",
+        "address": "400 QL1A, Tam Bình, Hồ Chí Minh",
+        "phones": [
+          "+84325799725"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=7345110478353102338",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-quoc-lo-1-c7602-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-quoc-lo-1/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-quoc-tung",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8312534,
+          10.8278204
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-quoc-tung",
+        "name": "Sân cầu lông Quốc Tùng",
+        "area": "Long Bình",
+        "address": "408/13 Nguyễn Xiển, Long Bình, Hồ Chí Minh 700000",
+        "phones": [
+          "+84769408189"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=11441981026386052560",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-quoc-tung-005d0-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-quoc-tung/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-rach-cat",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6262732,
+          10.7148518
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-rach-cat",
+        "name": "Sân Cầu Lông Rạch Cát",
+        "area": "Phú Định",
+        "address": "186A Mễ Cốc, Phú Định, Hồ Chí Minh 700000",
+        "phones": [
+          "+84948113353"
+        ],
+        "court_count": 8,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=11862735598381584319",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-rach-cat-a4fbf-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-rach-cat/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/clb-cau-long-rach-cat.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2026-01-16",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-sai-gon",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6246755,
+          10.7719936
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-sai-gon",
+        "name": "Sân cầu lông Sài Gòn",
+        "area": "Phú Thạnh",
+        "address": "237/2/3 Hòa Bình, Phú Thạnh, Hồ Chí Minh",
+        "phones": [
+          "+84798052799"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=3777899581774001320",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-sai-gon-c74a8-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-sai-gon/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-sgb-lac-long-quan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6464996,
+          10.7734843
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-sgb-lac-long-quan",
+        "name": "Sân cầu lông SGB Lạc Long Quân",
+        "area": "Hòa Bình",
+        "address": "473 Lạc Long Quân, Hòa Bình, Hồ Chí Minh 70000",
+        "phones": [
+          "+84901333473"
+        ],
+        "court_count": 9,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=4965594922191812157",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-sgb-lac-long-quan-9f63d-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-sgb-lac-long-quan/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/san-cau-long-sgb-lac-long-quan.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2026-09-05",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-station-badminton",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6027158,
+          10.769202
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-station-badminton",
+        "name": "Sân Cầu Lông Station Badminton",
+        "area": "Bình Trị Đông",
+        "address": "217 Mã Lò, Bình Trị Đông, Hồ Chí Minh 700000",
+        "phones": [
+          "+84926225828"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=11249629252961308686",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-station-badminton-a100e-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-station-badminton/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-t12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7091101,
+          10.7638079
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-t12",
+        "name": "Học viện Cầu lông TPro",
+        "area": "Xóm Chiếu",
+        "address": "1B Hoàng Diệu, Xóm Chiếu, Hồ Chí Minh 70000",
+        "phones": [
+          "+84702221515"
+        ],
+        "court_count": 13,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/CB6D5aWsMTWvUQeGA",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-t12-bad27-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-t12/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Tuấn Việt",
+            "url": "https://tuanviet.vn/top-10-san-cau-long-thanh-pho-ho-chi-minh-dep-gia-tot-dang-trai-nghiem",
+            "fields": [
+              "name",
+              "court_count",
+              "address",
+              "phones",
+              "google_maps_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Địa chỉ 1B Hoàng Diệu cũng có trong danh bạ dưới tên T12. Số điện thoại hiển thị là số công bố cho TPro.",
+        "aliases": [
+          "T12",
+          "T-Pro",
+          "T Pro"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tam-anh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6548039,
+          10.7039998
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tam-anh",
+        "name": "Sân Cầu Lông Tam Anh",
+        "area": "Bình Hưng",
+        "address": "1455 QL50, Bình Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84968780899"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=7279878049303622574",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tam-anh-7f3ae-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tam-anh/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tam-khoe-badminton",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.785273,
+          10.8300413
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tam-khoe-badminton",
+        "name": "Sân cầu lông Tám Khỏe Badminton",
+        "area": "Tăng Nhơn Phú",
+        "address": "270 Bưng Ông Thoàn, Tăng Nhơn Phú, Hồ Chí Minh 70000",
+        "phones": [
+          "+84901118139"
+        ],
+        "court_count": 2,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=12902813880774935557",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tam-khoe-badminton-1c405-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tam-khoe-badminton/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/dia-chi-cac-san-cau-long-quan-9-cap-nhat-moi-nhat-2020.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tan-chanh-hiep",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6233534,
+          10.8570139
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tan-chanh-hiep",
+        "name": "Sân Cầu Lông Tân Chánh Hiệp",
+        "area": "Trung Mỹ Tây",
+        "address": "53 Tân Chánh Hiệp 36, Trung Mỹ Tây, Hồ Chí Minh",
+        "phones": [
+          "+84937957689"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=10442722836057711117",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tan-chanh-hiep-4620d-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tan-chanh-hiep/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tan-tien-thang",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5982044,
+          10.7159999
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tan-tien-thang",
+        "name": "Sân Cầu Lông Tân Tiến Thắng",
+        "area": "Tân Nhựt",
+        "address": "B2/3B QL1A, Tân Nhựt, Hồ Chí Minh",
+        "phones": [
+          "+84962777847"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=15486616074137882005",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tan-tien-thang-7cd95-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tan-tien-thang/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tao-dan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6947053,
+          10.7747674
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tao-dan",
+        "name": "Sân cầu lông Tao Đàn",
+        "area": "Bến Thành",
+        "address": "01 Huyền Trân Công Chúa, Bến Thành, Hồ Chí Minh",
+        "phones": [
+          "+842838224158"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=12590994936540338101",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tao-dan-a97b5-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tao-dan/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-thach-da",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6528226,
+          10.8518612
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-thach-da",
+        "name": "Sân cầu lông Thạch Đà",
+        "area": "An Hội Tây",
+        "address": "Hẻm 26, 1/8, An Hội Tây, Hồ Chí Minh",
+        "phones": [
+          "+84938240093"
+        ],
+        "court_count": 3,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=11847602679687490307",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-thach-da-d2b03-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-thach-da/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/san-cau-long-thach-da.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-thanh-da",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7343593,
+          10.8269226
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-thanh-da",
+        "name": "Sân Cầu Lông Thanh Đa",
+        "area": "Bình Quới",
+        "address": "353/7A Bình Quới, Bình Quới, Hồ Chí Minh",
+        "phones": [
+          "+84969774372"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=2227532893875061347",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-thanh-da-bc263-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-thanh-da/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-thanh-yen-quan-8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6884306,
+          10.741041
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-thanh-yen-quan-8",
+        "name": "Sân Cầu Lông Thanh Yến quận 8",
+        "area": "Chánh Hưng",
+        "address": "294D Bá Trạc, Chánh Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84904400022"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=9266333158874605187",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-thanh-yen-quan-8-4e683-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-thanh-yen-quan-8/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-thao-nguyen-quan-9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8148376,
+          10.865533
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-thao-nguyen-quan-9",
+        "name": "Sân Cầu Lông Thảo Nguyên Quận 9",
+        "area": "Long Thạnh Mỹ",
+        "address": "5 Đường Số 2, Long Thạnh Mỹ, Hồ Chí Minh 70000",
+        "phones": [
+          "+84909689224"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=4960235117365258905",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-thao-nguyen-quan-9-96a99-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-thao-nguyen-quan-9/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-the-m",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5725486,
+          10.7793548
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-the-m",
+        "name": "Sân cầu lông The M",
+        "area": "Tân Vĩnh Lộc",
+        "address": "185, 35 Đ. Công Nghệ Mới, Tân Vĩnh Lộc, Hồ Chí Minh",
+        "phones": [
+          "+84978521911"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=17771357397716769704",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-the-m-b1ba8-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-the-m/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-thien-khang",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6244447,
+          10.7751766
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-thien-khang",
+        "name": "Sân Cầu Lông Thiên Khang",
+        "area": "Phú Thạnh",
+        "address": "369 Thoại Ngọc Hầu, Phú Thạnh, Hồ Chí Minh",
+        "phones": [
+          "+84787368369"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=17325258896093798915",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-thien-khang-8e203-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-thien-khang/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tran-xuan-soan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6932479,
+          10.7509953
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tran-xuan-soan",
+        "name": "Sân Cầu Lông Trần Xuân Soạn",
+        "area": "Tân Hưng",
+        "address": "999 Trần Xuân Soạn, Tân Hưng, Hồ Chí Minh",
+        "phones": [
+          "+84838394525"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1755340928901294278",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tran-xuan-soan-da8c6-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tran-xuan-soan/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-tth-huong-lo-2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6074203,
+          10.7678356
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-tth-huong-lo-2",
+        "name": "Sân Cầu Lông TTH – Hương Lộ 2",
+        "area": "Bình Trị Đông",
+        "address": "688/1 HL2, Bình Trị Đông, Hồ Chí Minh",
+        "phones": [
+          "+84867700701"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=1827424924482747267",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-tth-huong-lo-2-d3b83-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-tth-huong-lo-2/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-van-nguyen",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6327403,
+          10.728287
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-van-nguyen",
+        "name": "Sân Cầu Lông Vạn Nguyên",
+        "area": "Phú Định",
+        "address": "2B Hẻm 5 Mễ Cốc, Phú Định, Hồ Chí Minh",
+        "phones": [
+          "+84764499558"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=9410879314182777454",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-van-nguyen-faa6e-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-van-nguyen/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-viettel-tan-binh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.649822,
+          10.8080595
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-viettel-tan-binh",
+        "name": "Sân cầu lông Viettel Tân Bình",
+        "area": "Bảy Hiền",
+        "address": "158/67/30 Hoàng Hoa Thám, Bảy Hiền, Hồ Chí Minh 72100",
+        "phones": [
+          "+84936233677"
+        ],
+        "court_count": 14,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.google.com/?cid=4784060888997133826",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-viettel-tan-binh-37e02-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-viettel-tan-binh/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-viettel",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-vy-phong",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6287127,
+          10.72209
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-vy-phong",
+        "name": "Sân Cầu lông Vy Phong",
+        "area": "Phú Định",
+        "address": "47 Phú Định (kế hẻm 378), Phú Định, Hồ Chí Minh",
+        "phones": [
+          "+84398690986"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=6204497473011568472",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-vy-phong-9cf58-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-vy-phong/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "smash8-san-cau-long",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7399103,
+          10.7176977
+        ]
+      },
+      "properties": {
+        "id": "smash8-san-cau-long",
+        "name": "Smash8 Sân Cầu Lông",
+        "area": "Phú Thuận",
+        "address": "1333/58C Huỳnh Tấn Phát, Phú Thuận, Hồ Chí Minh 700000",
+        "phones": [
+          "+84839723458"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.google.com/?cid=10688002166461313992",
+        "booking_url": null,
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/smash8-san-cau-long-833c8-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/smash8-san-cau-long/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cau-lac-bo-cau-long-phuong-9-f735",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          107.0873749,
+          10.3715333
+        ]
+      },
+      "properties": {
+        "id": "cau-lac-bo-cau-long-phuong-9-f735",
+        "name": "Câu lạc bộ cầu lông Phường 9",
+        "area": "Vũng Tàu",
+        "address": "Số 2 Sương Nguyệt Ánh, Phường 9 Tp vũng tàu",
+        "phones": [
+          "+84342597272"
+        ],
+        "court_count": 11,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10.371533341275601,107.08737487110302",
+        "booking_url": "https://lool.vn/san/cau-lac-bo-cau-long-phuong-9-f735/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/cau-lac-bo-cau-long-phuong-9-f735",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "clb-cau-long-bingo-2713",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5993116,
+          10.7546841
+        ]
+      },
+      "properties": {
+        "id": "clb-cau-long-bingo-2713",
+        "name": "CLB Cầu Lông Bingo",
+        "area": "Tân Tạo",
+        "address": "1095 TL10, Tân Tạo, Bình Tân, Thành phố Hồ Chí Minh",
+        "phones": [],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10.754684088087794,106.59931160277013",
+        "booking_url": "https://lool.vn/san/clb-cau-long-bingo-2713/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/clb-cau-long-bingo-2713",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "clb-cau-long-gia-han-b617",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6105156,
+          10.8318539
+        ]
+      },
+      "properties": {
+        "id": "clb-cau-long-gia-han-b617",
+        "name": "CLB Cầu Lông Gia Hân",
+        "area": "TP.HCM",
+        "address": "299 Phan Văn Hớn, P. Đông Hưng Thuận, Quận 12, Thành phố Hồ Chí Minh",
+        "phones": [
+          "+84797897799"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/YzTyoHLtCu3WnC7u5",
+        "booking_url": "https://lool.vn/san/clb-cau-long-gia-han-b617/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/clb-cau-long-gia-han-b617",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dong-phuong-b8be",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7763215,
+          10.7894892
+        ]
+      },
+      "properties": {
+        "id": "dong-phuong-b8be",
+        "name": "Đông Phương",
+        "area": "Bình Trưng",
+        "address": "873 đường 47 phường Bình Trưng Đông Thành phố Thủ Đức, TPHCM",
+        "phones": [
+          "+84903030406"
+        ],
+        "court_count": 11,
+        "court_count_status": "conflicting_sources",
+        "google_maps_url": "https://maps.app.goo.gl/B75zNFJx5E1nyqAt8",
+        "booking_url": "https://lool.vn/san/dong-phuong-b8be/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/dong-phuong-b8be",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Thể Thao Thiên Long",
+            "url": "https://thethaothienlong.vn/danh-sach-san-cau-long-o-tphcm/",
+            "fields": [
+              "court_count",
+              "phones"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/gia-thue-san-cau-long.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "LOOL liệt kê 11 sân đặt được. Bài giới thiệu của Thiên Long ghi khoảng 4 sân. ShopVNB ghi 9 sân."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "icons-badminton-pickleball-5937",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6537927,
+          10.8074724
+        ]
+      },
+      "properties": {
+        "id": "icons-badminton-pickleball-5937",
+        "name": "ICONS BADMINTON & PICKLEBALL",
+        "area": "Tân Bình (cũ)",
+        "address": "Đường C2, Phường 04, Tân Bình",
+        "phones": [
+          "+84795182222"
+        ],
+        "court_count": 7,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/eXxadjgZrme7tf2N7",
+        "booking_url": "https://lool.vn/san/icons-badminton-pickleball-5937/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/icons-badminton-pickleball-5937",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jj-sports-badminton-a064",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.684051,
+          10.9901957
+        ]
+      },
+      "properties": {
+        "id": "jj-sports-badminton-a064",
+        "name": "JJ SPORTS Badminton",
+        "area": "Phú Lợi",
+        "address": "109 Đường Một Tháng Mười Hai, Phường Phú Lợi, Thủ Dầu Một, Bình Dương",
+        "phones": [
+          "+84971975971"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.app.goo.gl/1yVNp8m5L4BX6hRe7",
+        "booking_url": "https://lool.vn/san/jj-sports-badminton-a064/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/jj-sports-badminton-a064",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Trang đặt sân có nhiều môn. Chưa xác định được số sân riêng dành cho cầu lông."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "phong-son-marie-curie-8495",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6902997,
+          10.7819576
+        ]
+      },
+      "properties": {
+        "id": "phong-son-marie-curie-8495",
+        "name": "Phong Sơn Marie Curie",
+        "area": "Quận 3 (cũ)",
+        "address": "26 Lê Qúy Đôn, Phường Võ Thị Sáu, Quận 3, TP.HCM",
+        "phones": [
+          "+84901554955"
+        ],
+        "court_count": 4,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/zdugWE7kQ86DDvGp9",
+        "booking_url": "https://lool.vn/san/phong-son-marie-curie-8495/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/phong-son-marie-curie-8495",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "phong-son-tan-binh-93a6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6282522,
+          10.798739
+        ]
+      },
+      "properties": {
+        "id": "phong-son-tan-binh-93a6",
+        "name": "Phong Sơn Tân Bình",
+        "area": "Tân Sơn Nhì",
+        "address": "19 Hoa bằng, P. Tân Sơn Nhì, Tân Phú",
+        "phones": [
+          "+84909535813"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/Tk4KmkUFSaRFozD77",
+        "booking_url": "https://lool.vn/san/phong-son-tan-binh-93a6/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/phong-son-tan-binh-93a6",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rian-sports-fefb",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6758695,
+          10.8341719
+        ]
+      },
+      "properties": {
+        "id": "rian-sports-fefb",
+        "name": "Rian Sports",
+        "area": "Gò Vấp",
+        "address": "185B Nguyễn Oanh, P.10, Gò Vấp",
+        "phones": [
+          "+84941851185"
+        ],
+        "court_count": 11,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/Y583wG8hWgTr3Y2A6",
+        "booking_url": "https://lool.vn/san/rian-sports-fefb/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/rian-sports-fefb",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-ca-u-lo-ng-hmc-5149",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.5982569,
+          10.7594522
+        ]
+      },
+      "properties": {
+        "id": "san-ca-u-lo-ng-hmc-5149",
+        "name": "SÂN CẦU LÔNG HMC",
+        "area": "Tân Tạo",
+        "address": "175 Lê Đình Cẩn, Phường Tân Tạo, Hồ Chí Minh",
+        "phones": [
+          "+84909691551"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/5esJnEuBoHQuCvHJ9",
+        "booking_url": "https://lool.vn/san/san-ca-u-lo-ng-hmc-5149/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-ca-u-lo-ng-hmc-5149",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-bao-kim-12c1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6304307,
+          10.7282199
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-bao-kim-12c1",
+        "name": "Sân cầu lông Bảo Kim",
+        "area": "Phú Định",
+        "address": "180/36 Phú Định, P.16 Q.8",
+        "phones": [
+          "+84903811853"
+        ],
+        "court_count": 5,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/d8uALojQ5EyJC2Do7",
+        "booking_url": "https://lool.vn/san/san-cau-long-bao-kim-12c1/book",
+        "photo_url": "https://thethaophui.vn/wp-content/uploads/2026/10/san-cau-long-trung-kien-2-107e5-1.webp",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-bao-kim-12c1",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Thể Thao Phủi VN",
+            "url": "https://thethaophui.vn/san/san-cau-long-trung-kien-2/",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Địa chỉ này cũng được đăng dưới tên Trung Kiên 2 với số điện thoại khác. Liên hệ sân để đối chiếu."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-c5fd",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6274515,
+          10.788439
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-c5fd",
+        "name": "Sân cầu lông Vườn Lài",
+        "area": "Tân Phú",
+        "address": "218/20 Đ. Vườn Lài, Phú Thọ Hoà, Tân Phú, Thành phố Hồ Chí Minh",
+        "phones": [],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10.788438951022844,106.62745152097531",
+        "booking_url": "https://lool.vn/san/san-cau-long-c5fd/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-c5fd",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Trang đặt sân có nhiều môn. Chưa xác định được số sân riêng dành cho cầu lông."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-d-badminton-tan-phu-e3e5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6352942,
+          10.7784263
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-d-badminton-tan-phu-e3e5",
+        "name": "Sân Cầu Lông D-Badminton Tân Phú",
+        "area": "Tân Phú",
+        "address": "450 Lũy Bán Bích, Tân Phú, Hồ Chí Minh",
+        "phones": [],
+        "court_count": 5,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/Qk2PJC3HmMxZTXdB8",
+        "booking_url": "https://lool.vn/san/san-cau-long-d-badminton-tan-phu-e3e5/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-d-badminton-tan-phu-e3e5",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-dong-an-3-6cec",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7546773,
+          10.9283714
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-dong-an-3-6cec",
+        "name": "Sân Cầu Lông Đông An 3",
+        "area": "Dĩ An",
+        "address": "139 Vũng Thiện, Tân Đông Hiệp, Dĩ An, Bình Dương",
+        "phones": [],
+        "court_count": 7,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/naAyG1dsrvMCESQn8",
+        "booking_url": "https://lool.vn/san/san-cau-long-dong-an-3-6cec/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-dong-an-3-6cec",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-hai-anh-68e7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7140115,
+          10.8157614
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-hai-anh-68e7",
+        "name": "Sân cầu lông Hải Anh",
+        "area": "Bình Thạnh",
+        "address": "204/17 Quốc lộ 13, Phường Bình Thạnh, Hồ Chí Minh",
+        "phones": [
+          "+84819494929"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/PK1rYVGcMqJjCEfe6",
+        "booking_url": "https://lool.vn/san/san-cau-long-hai-anh-68e7/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-hai-anh-68e7",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-nu-cuoi-1e40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6415282,
+          10.8062999
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-nu-cuoi-1e40",
+        "name": "Sân cầu lông Nụ Cười",
+        "area": "Tân Bình",
+        "address": "08 Nguyễn Đức Thuận, Phường Tân Bình, Tân Bình, Thành phố Hồ Chí Minh",
+        "phones": [
+          "+84963060798"
+        ],
+        "court_count": 12,
+        "court_count_status": "corroborated",
+        "google_maps_url": "https://maps.app.goo.gl/AeYHe5WDeB74zKF86",
+        "booking_url": "https://lool.vn/san/san-cau-long-nu-cuoi-1e40/book",
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792157606/badminton/user-uploads/gcl3e0iuqb0f6beo2yss.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-cau-long-nu-cuoi-1e40",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-nu-cuoi",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-the-rubi-7722",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7327214,
+          10.7497782
+        ]
+      },
+      "properties": {
+        "id": "san-the-rubi-7722",
+        "name": "Sân The Rubi",
+        "area": "Tân Thuận",
+        "address": "136A Bùi Văn Ba, Tân Thuận Đông, Quận 7, TP. HCM",
+        "phones": [],
+        "court_count": 16,
+        "court_count_status": "corroborated",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=10.7497782,106.7327214",
+        "booking_url": "https://lool.vn/san/san-the-rubi-7722/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/san-the-rubi-7722",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "ShopVNB",
+            "url": "https://shopvnb.com/cap-nhat-danh-sach-cac-san-cau-long-quan-7-moi-nhat-2020.html",
+            "fields": [
+              "court_count"
+            ],
+            "published_or_updated_on": "2025-12-02",
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tada-thanh-da-ba7e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.7222311,
+          10.8192858
+        ]
+      },
+      "properties": {
+        "id": "tada-thanh-da-ba7e",
+        "name": "TADA Thanh Đa",
+        "area": "Bình Quới",
+        "address": "129/15 Bình Quới, Phường 27, Bình Thạnh, Thành phố Hồ Chí Minh",
+        "phones": [
+          "+84901321369"
+        ],
+        "court_count": 8,
+        "court_count_status": "corroborated",
+        "google_maps_url": "https://maps.app.goo.gl/MqZCMWV2ptLosZ7YA",
+        "booking_url": "https://lool.vn/san/tada-thanh-da-ba7e/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/tada-thanh-da-ba7e",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "court_count",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Sportnet",
+            "url": "https://sportnet.vn/venues/san-cau-long-tada-cn2",
+            "fields": [
+              "address",
+              "court_count",
+              "phones",
+              "google_maps_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tai-loc-club-f7f8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8106136,
+          10.8250292
+        ]
+      },
+      "properties": {
+        "id": "tai-loc-club-f7f8",
+        "name": "TÀI LỘC CLUB",
+        "area": "Long Phước",
+        "address": "63 Đường Lò Lu, Long Phước, TP Hồ Chí Minh",
+        "phones": [
+          "+84933587117"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.app.goo.gl/8vwJWjEeMGfo5GA78",
+        "booking_url": "https://lool.vn/san/tai-loc-club-f7f8/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/tai-loc-club-f7f8",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Trang đặt sân có nhiều môn. Chưa xác định được số sân riêng dành cho cầu lông."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tan-liem-sport-4bfa",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6464444,
+          10.6878607
+        ]
+      },
+      "properties": {
+        "id": "tan-liem-sport-4bfa",
+        "name": "TÂN LIÊM SPORT",
+        "area": "Bình Hưng",
+        "address": "C5/141 ấp 56, xã Bình Hưng, TP. HCM",
+        "phones": [
+          "+84916932678"
+        ],
+        "court_count": null,
+        "court_count_status": "unknown",
+        "google_maps_url": "https://maps.app.goo.gl/9tta2wNPKuZL5oAP9",
+        "booking_url": "https://lool.vn/san/tan-liem-sport-4bfa/book",
+        "photo_url": null,
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "LOOL",
+            "url": "https://lool.vn/san/tan-liem-sport-4bfa",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "google_maps_url",
+              "phones",
+              "booking_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Trang đặt sân có nhiều môn. Chưa xác định được số sân riêng dành cho cầu lông."
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-dao-duy-anh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.6758775,
+          10.8051688
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-dao-duy-anh",
+        "name": "Sân cầu lông Đào Duy Anh",
+        "area": "Đức Nhuận",
+        "address": "21 Đào Duy Anh, phường Đức Nhuận, TP.HCM",
+        "phones": [
+          "+84906234442"
+        ],
+        "court_count": 6,
+        "court_count_status": "published",
+        "google_maps_url": "https://maps.app.goo.gl/DFX5vEnij8MgWCPp8",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1784279624/badminton/user-uploads/yei9djekey5ss7jn23xl.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-san-cau-long-dao-duy-anh",
+            "fields": [
+              "name",
+              "address",
+              "court_count",
+              "phones",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "Sportnet",
+            "url": "https://sportnet.vn/venues/san-cau-long-dao-duy-anh",
+            "fields": [
+              "address",
+              "coordinates",
+              "google_maps_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-cau-long-d36",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.645712,
+          10.801642
+        ]
+      },
+      "properties": {
+        "id": "san-cau-long-d36",
+        "name": "Sân cầu lông D36",
+        "area": "Bảy Hiền",
+        "address": "Hẻm 158 Hoàng Hoa Thám, phường Bảy Hiền, TP.HCM",
+        "phones": [
+          "+84988388992"
+        ],
+        "court_count": 14,
+        "court_count_status": "conflicting_sources",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=H%E1%BA%BBm%20158%20Ho%C3%A0ng%20Hoa%20Th%C3%A1m&query_place_id=ChIJa923TYApdTERV-lvFJZnWTE",
+        "booking_url": null,
+        "photo_url": "https://res.cloudinary.com/dzehhkd9m/image/upload/v1792426712/badminton/user-uploads/xuvmc5w6kqaja71tear1.jpg",
+        "checked_on": "2026-11-26",
+        "sources": [
+          {
+            "name": "Vmito",
+            "url": "https://vmito.com/vi/venues/san-cau-long-d36",
+            "fields": [
+              "name",
+              "address",
+              "coordinates",
+              "court_count",
+              "phones",
+              "google_maps_url",
+              "photo_url"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          },
+          {
+            "name": "SanBong.vn",
+            "url": "https://sanbong.vn/cau-long/san-cau-long-d36-ho-chi-minh",
+            "fields": [
+              "address"
+            ],
+            "published_or_updated_on": null,
+            "checked_on": "2026-11-26"
+          }
+        ],
+        "notes": "Hồ sơ Vmito lúc tra trực tiếp ghi 14 sân và số 0988 388 992. Bản được lập chỉ mục ghi 12 sân và một số khác. Hãy gọi để xác nhận trước khi đặt."
+      }
+    }
+  ]
+}

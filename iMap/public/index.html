@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d120f">
+<meta name="description" content="Bản đồ sân cầu lông TP.HCM và công cụ chọn sân thuận đường cho cả nhóm.">
+<title>Hẹn Sân Sài Gòn — Bản đồ sân cầu lông TP.HCM</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-shuffle.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/leaflet.js" defer></script>
+<script src="app.js" defer></script>
+<script src="community.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-logo" viewBox="0 0 24 24"><path d="m3.5 19.5 6-2 2 3.5a2 2 0 0 0 3-2.5l-2-3 7-9-2-2-9 7-3-2a2 2 0 0 0-2.6 3l3.6 2-3 5Z"/><path d="m10 11 4 4m-1-7 4 4m-1-7 3 3"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v3M16 4a3 3 0 0 1 0 6m2 4a4 4 0 0 1 4 4v3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-court" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18m-14-7v14m10-14v14"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a12 12 0 0 1-7-7l2-2-2-5Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+</svg>
+<header class="topbar">
+  <a class="identity" href="./"><span class="brand-icon"><svg><use href="#i-logo"/></svg></span><span>Hẹn Sân <strong>Sài Gòn</strong><small>Bản đồ cầu lông TP.HCM</small></span></a>
+  <nav class="segmented" aria-label="Chế độ xem">
+    <button id="view-map" aria-pressed="true"><svg><use href="#i-map"/></svg>Bản đồ</button>
+    <button id="view-list" aria-pressed="false"><svg><use href="#i-list"/></svg>Danh sách</button>
+  </nav>
+  <details class="export">
+    <summary><svg><use href="#i-download"/></svg><span>Tải dữ liệu</span><svg class="chevron"><use href="#i-chevron"/></svg></summary>
+    <div class="export-menu"><a href="san-cau-long-tphcm.csv" download>CSV · Bảng tính</a><a href="san-cau-long-tphcm.geojson" download>GeoJSON · Bản đồ và ứng dụng</a></div>
+  </details>
+</header>
+<main class="page">
+  <section class="intro">
+    <div><div class="location"><svg><use href="#i-pin"/></svg> THÀNH PHỐ HỒ CHÍ MINH</div><h1>Tìm sân, <em>hẹn hội.</em></h1><p>Khám phá sân cầu lông và chọn điểm hẹn thuận đường cho cả nhóm.</p></div>
+    <div class="date"><svg><use href="#i-calendar"/></svg><span>Tra cứu nguồn công khai<strong>26/11/2026</strong></span></div>
+  </section>
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" aria-label="Bộ lọc và danh sách sân">
+      <section class="group">
+        <div class="group-title"><span class="group-icon"><svg><use href="#i-users"/></svg></span><div><h2>Điểm xuất phát</h2><p>So sánh đường đi của cả nhóm</p></div></div>
+        <button id="open-clubs" class="club-launch"><svg><use href="#i-users"/></svg><span>Hội nhóm của tôi</span></button>
+        <p id="active-club" class="active-club" hidden></p>
+        <div id="origins"></div>
+        <button id="add-origin" class="add"><svg><use href="#i-plus"/></svg>Thêm điểm xuất phát</button>
+        <div id="pick-hint" class="pick-hint" hidden><span>Chọn vị trí trên bản đồ.</span><button id="cancel-pick">Hủy</button></div>
+        <div id="route-options" hidden><label for="distance-mode">Xếp hạng theo</label><select id="distance-mode"><option value="road">Đường bộ · ô tô</option><option value="air">Đường chim bay</option></select><p id="route-status" role="status"></p></div>
+      </section>
+      <section class="directory">
+        <div class="directory-head"><h2>Danh sách sân <span id="count" class="count">…</span></h2><button id="add-venue" class="secondary"><svg><use href="#i-plus"/></svg>Thêm sân</button></div>
+        <p id="coverage" class="coverage"></p>
+        <p id="venue-feedback" class="community-status" role="status"></p>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" placeholder="Tên sân, đường, khu vực…" aria-label="Tìm theo tên sân, đường hoặc khu vực"></label>
+        <div class="filters"><select id="area" aria-label="Khu vực"><option value="">Mọi khu vực</option></select><select id="sort" aria-label="Sắp xếp"><option value="default">Theo khu vực</option><option value="courts">Nhiều sân nhất</option><option value="group">Thuận đường cả nhóm</option></select></div>
+        <div id="results" class="results" aria-live="polite"><p class="empty">Đang tải danh sách sân…</p></div>
+      </section>
+    </aside>
+    <section class="map-panel" aria-label="Bản đồ sân cầu lông">
+      <div id="map"></div>
+      <div class="map-key"><span><i></i>Sân cầu lông</span><span><i class="origin-dot"></i>Điểm xuất phát</span></div>
+      <div class="map-controls"><button id="zoom-in" aria-label="Phóng to" title="Phóng to"><svg><use href="#i-plus"/></svg></button><button id="zoom-out" aria-label="Thu nhỏ" title="Thu nhỏ"><svg><use href="#i-minus"/></svg></button><button id="fit-map" aria-label="Hiện tất cả điểm" title="Hiện tất cả điểm"><svg><use href="#i-target"/></svg></button></div>
+      <div class="map-summary" id="map-summary" hidden></div>
+      <div id="tile-status" class="tile-status" hidden>Không tải được lớp nền. Các điểm vẫn hiển thị theo tọa độ.</div>
+    </section>
+  </div>
+  <footer><span><svg><use href="#i-info"/></svg>Ngày tra cứu là ngày đối chiếu nguồn trực tuyến. Hãy liên hệ sân để xác nhận trước khi đặt.</span><a href="https://lool.vn/san/cau-long-ho-chi-minh" target="_blank" rel="noopener">Xem thêm sân trên LOOL</a></footer>
+</main>
+<dialog id="origin-dialog">
+  <form id="origin-form">
+    <div class="dialog-head"><h2>Thêm điểm xuất phát</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <label>Tên thành viên<input required id="origin-name" maxlength="48" placeholder="Ví dụ: Minh"></label>
+    <label>Mốc gần bạn<select id="origin-landmark"><option value="">Chọn địa danh hoặc nhập tọa độ</option></select></label>
+    <label>Tọa độ hoặc liên kết Google Maps có tọa độ<input id="origin-coords" placeholder="10.7721, 106.6983"></label>
+    <p class="dialog-note">Bạn có thể chọn một mốc gần nhà. Tên và điểm xuất phát được lưu trong trình duyệt này. Chế độ đường bộ gửi tọa độ đến dịch vụ định tuyến.</p>
+    <p id="origin-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" id="pick-map"><svg><use href="#i-pin"/></svg>Ghim trên bản đồ</button><button class="primary" type="submit">Lưu điểm</button></div>
+  </form>
+</dialog>
+
+<dialog id="access-dialog" aria-labelledby="access-title">
+  <div class="community-dialog">
+    <div class="dialog-head"><h2 id="access-title">Đăng nhập để tiếp tục</h2><button type="button" class="icon-button" data-close="access-dialog" aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <p id="access-message"></p>
+    <p class="community-status" id="access-status" role="status"></p>
+    <div class="dialog-actions"><a id="sign-in" class="primary link-button" target="_top">Đăng nhập bằng ChatGPT</a></div>
+  </div>
+</dialog>
+<dialog id="admin-dialog" aria-labelledby="admin-title">
+  <form id="admin-form" class="community-dialog">
+    <div class="dialog-head"><h2 id="admin-title">Kích hoạt quản trị sân</h2><button type="button" class="icon-button" data-close="admin-dialog" aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <p class="community-note">Tài khoản ChatGPT đang đăng nhập sẽ có quyền đăng và chỉnh sửa các sân được thêm vào danh sách chung.</p>
+    <label>Mã kích hoạt<input name="code" type="password" required maxlength="32" autocomplete="off" spellcheck="false"></label>
+    <p id="admin-status" role="status" class="community-status"></p>
+    <div class="dialog-actions"><button class="primary" type="submit">Kích hoạt</button></div>
+  </form>
+</dialog>
+<dialog id="venue-dialog" aria-labelledby="venue-title">
+  <form id="venue-form" class="community-dialog">
+    <div class="dialog-head"><h2 id="venue-title">Thêm sân của tôi</h2><button type="button" class="icon-button" data-close="venue-dialog" aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <label id="venue-visibility" hidden>Hiển thị sân
+      <select name="visibility"><option value="personal">Chỉ mình tôi</option><option value="public">Danh sách chung</option></select>
+    </label>
+    <p class="community-note" id="venue-visibility-note">Sân bạn lưu xuất hiện trên bản đồ và trong danh sách khi bạn đăng nhập.</p>
+    <label>Tên sân<input name="name" required maxlength="100"></label>
+    <label>Địa chỉ<input name="address" required maxlength="200"></label>
+    <div class="field-row"><label>Khu vực<input name="area" maxlength="70" placeholder="Ví dụ: Bảy Hiền"></label><label>Số sân<input name="courts" type="number" min="1" max="100"></label></div>
+    <label>Điện thoại đặt sân<input name="phone" type="tel" maxlength="26"></label>
+    <label>Tọa độ sân<input name="coords" placeholder="10.8021, 106.6503" required></label>
+    <button type="button" id="pick-venue" class="secondary"><svg><use href="#i-pin"/></svg>Ghim sân trên bản đồ</button>
+    <details class="more-fields"><summary>Liên kết và ghi chú</summary>
+      <label>Google Maps<input name="maps" type="url" maxlength="500"></label>
+      <label>Link ảnh sân<input name="photo" type="url" maxlength="500"></label>
+      <label>Ghi chú<textarea name="notes" maxlength="300" rows="2"></textarea></label>
+    </details>
+    <p id="venue-error" role="status" class="community-status"></p>
+    <div class="dialog-actions"><button type="button" class="danger" id="delete-venue" hidden>Xóa sân</button><button id="save-venue" type="submit" class="primary">Lưu sân</button></div>
+  </form>
+</dialog>
+<dialog id="clubs-dialog" aria-labelledby="clubs-title">
+  <div class="community-dialog">
+    <div class="dialog-head"><h2 id="clubs-title">Hội nhóm của tôi</h2><button type="button" class="icon-button" data-close="clubs-dialog" aria-label="Đóng"><svg><use href="#i-close"/></svg></button></div>
+    <p id="clubs-status" class="community-status" role="status"></p>
+    <section id="join-panel" class="club-block" hidden>
+      <h3>Tham gia qua lời mời</h3>
+      <form id="join-form"><label>Tên hiển thị<input name="alias" required maxlength="48"></label><div class="button-row"><button type="submit" class="primary">Tham gia nhóm</button><button type="button" id="dismiss-invite" class="secondary">Bỏ qua</button></div></form>
+    </section>
+    <div class="field-row club-picker"><label>Nhóm<select id="club-select"><option value="">Điểm xuất phát cá nhân</option></select></label><button id="refresh-clubs" class="secondary">Làm mới</button></div>
+    <details id="create-panel" class="club-block"><summary>Tạo nhóm mới</summary>
+      <form id="create-form"><label>Tên nhóm<input name="name" required maxlength="62"></label><label>Tên hiển thị của bạn<input name="alias" required maxlength="48"></label><button class="primary" type="submit">Tạo nhóm</button></form>
+    </details>
+    <section id="club-detail" hidden>
+      <div class="club-block" id="invite-actions" hidden>
+        <button type="button" id="new-invite" class="secondary">Tạo link mời mới</button>
+        <div id="invite-output" hidden><label>Link mời<input id="invite-url" readonly></label><button type="button" class="secondary" id="copy-invite">Sao chép link</button></div>
+        <p class="community-note">Ai có link và đăng nhập đều có thể xin tham gia qua link. Link mới thay thế link cũ.</p>
+      </div>
+      <div class="club-block">
+        <h3>Thành viên <span id="member-total" class="count"></span></h3><ul id="club-members"></ul>
+        <form id="profile-form">
+          <label>Tên hiển thị<input name="name" required maxlength="48"></label>
+          <label>Điểm xuất phát<select id="club-landmark"><option value="">Chọn mốc hoặc nhập tọa độ</option></select></label>
+          <label>Tọa độ<input name="coords" placeholder="10.7725, 106.6980"></label>
+          <button type="button" id="pick-club-point" class="secondary"><svg><use href="#i-pin"/></svg>Ghim điểm xuất phát</button>
+          <p class="community-note">Chỉ thành viên nhóm này thấy điểm bạn lưu. Bạn có thể chọn một mốc gần nhà. Khoảng cách của nhóm được tính theo đường chim bay trong trình duyệt.</p>
+          <div class="button-row"><button class="primary" type="submit">Lưu và chia sẻ</button><button id="clear-club-point" type="button" class="secondary">Gỡ điểm đã chia sẻ</button></div>
+        </form>
+      </div>
+      <div class="club-block">
+        <h3>Bình luận trong nhóm</h3><div id="club-comments"></div>
+        <form id="comment-form"><label>Nội dung<textarea name="message" rows="2" maxlength="600" required></textarea></label><button class="primary" type="submit">Gửi bình luận</button></form>
+      </div>
+      <button id="exit-club" type="button" class="danger">Rời nhóm</button>
+    </section>
+  </div>
+</dialog>
+</body>
+</html>
