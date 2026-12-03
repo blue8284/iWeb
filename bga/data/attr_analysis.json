@@ -1,0 +1,6481 @@
+{
+  "schema_version": "1.1",
+  "run_date": "2026-11-27",
+  "generated_at": "2026-11-27T04:22:54+00:00",
+  "methodology": {
+    "perf_formula": "(table_size - rank) / (table_size - 1)",
+    "min_game_plays_for_game_level": 3,
+    "disclaimer": "Nhóm cố định 4 người chơi (~30 tựa game): hệ số tương quan phản ánh xu hướng mô tả mang tính tham khảo, không phải kết luận nhân quả tuyệt đối."
+  },
+  "data_audit": {
+    "fact_rows_total": 3913,
+    "tables_total": 1082,
+    "solo_tables_excluded": 13,
+    "oversized_tables_gt4": [
+      {
+        "table_id": "893141623",
+        "game": "7 Wonders",
+        "rows": 8
+      }
+    ],
+    "valid_multiplayer_rows": 3893,
+    "date_from": "2025-08-27",
+    "date_to": "2026-11-26",
+    "dim_games_total": 33,
+    "missing_from_dim_game": [
+      "6 nimmt!",
+      "Flip 7: With A Vengeance"
+    ],
+    "missing_attr_in_dim_game": [
+      {
+        "game": "Faraway",
+        "missing_attrs": [
+          "complexity",
+          "strategy",
+          "luck",
+          "interaction"
+        ]
+      },
+      {
+        "game": "Splendor",
+        "missing_attrs": [
+          "complexity",
+          "strategy",
+          "luck",
+          "interaction",
+          "avg_duration"
+        ]
+      },
+      {
+        "game": "Forest Shuffle : Smoky Mountains",
+        "missing_attrs": [
+          "complexity",
+          "strategy",
+          "luck",
+          "interaction",
+          "avg_duration"
+        ]
+      },
+      {
+        "game": "Point City",
+        "missing_attrs": [
+          "complexity",
+          "strategy",
+          "luck",
+          "interaction",
+          "avg_duration"
+        ]
+      },
+      {
+        "game": "Summy",
+        "missing_attrs": [
+          "complexity",
+          "strategy",
+          "luck",
+          "interaction",
+          "avg_duration"
+        ]
+      }
+    ]
+  },
+  "attributes": [
+    {
+      "key": "complexity",
+      "label": "Độ phức tạp",
+      "en": "Complexity",
+      "scale": "1-5"
+    },
+    {
+      "key": "strategy",
+      "label": "Chiến thuật",
+      "en": "Strategy",
+      "scale": "1-5"
+    },
+    {
+      "key": "luck",
+      "label": "May rủi",
+      "en": "Luck",
+      "scale": "0-5"
+    },
+    {
+      "key": "interaction",
+      "label": "Tương tác",
+      "en": "Interaction",
+      "scale": "0-5"
+    },
+    {
+      "key": "avg_duration",
+      "label": "Thời lượng TB",
+      "en": "Avg Duration (m)",
+      "scale": "minutes"
+    }
+  ],
+  "players": [
+    {
+      "username": "hoaiphan0109",
+      "display_name": "Hoài Phan",
+      "fav_color": "#F2B807",
+      "total_plays": 1040,
+      "distinct_games": 30,
+      "table_mix": {
+        "p2": 4,
+        "p3": 340,
+        "p4": 694
+      },
+      "baseline_perf_pct": 39.45,
+      "perf_std_pct": 37.12,
+      "baseline_win_pct": 18.27,
+      "baseline_last_pct": 39.23,
+      "match_correlations": {
+        "complexity": {
+          "n_obs": 1002,
+          "n_games": 26,
+          "spearman_rho": -0.1617,
+          "spearman_p": 0.0,
+          "pearson_r": -0.1639,
+          "pearson_p": 0.0,
+          "confidence": "good",
+          "signal": "negative"
+        },
+        "strategy": {
+          "n_obs": 1002,
+          "n_games": 26,
+          "spearman_rho": -0.1689,
+          "spearman_p": 0.0,
+          "pearson_r": -0.1762,
+          "pearson_p": 0.0,
+          "confidence": "good",
+          "signal": "negative"
+        },
+        "luck": {
+          "n_obs": 1002,
+          "n_games": 26,
+          "spearman_rho": 0.1386,
+          "spearman_p": 1.1e-05,
+          "pearson_r": 0.1478,
+          "pearson_p": 3e-06,
+          "confidence": "good",
+          "signal": "positive"
+        },
+        "interaction": {
+          "n_obs": 1002,
+          "n_games": 26,
+          "spearman_rho": 0.0878,
+          "spearman_p": 0.005427,
+          "pearson_r": 0.0967,
+          "pearson_p": 0.002171,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 1016,
+          "n_games": 27,
+          "spearman_rho": 0.0043,
+          "spearman_p": 0.892261,
+          "pearson_r": -0.0011,
+          "pearson_p": 0.972743,
+          "confidence": "good",
+          "signal": "neutral"
+        }
+      },
+      "game_correlations": {
+        "complexity": {
+          "n_obs": 22,
+          "n_games": 22,
+          "spearman_rho": -0.5264,
+          "spearman_p": 0.011842,
+          "pearson_r": -0.5444,
+          "pearson_p": 0.008802,
+          "confidence": "good",
+          "signal": "negative"
+        },
+        "strategy": {
+          "n_obs": 22,
+          "n_games": 22,
+          "spearman_rho": -0.7614,
+          "spearman_p": 3.9e-05,
+          "pearson_r": -0.7459,
+          "pearson_p": 6.8e-05,
+          "confidence": "good",
+          "signal": "negative"
+        },
+        "luck": {
+          "n_obs": 22,
+          "n_games": 22,
+          "spearman_rho": 0.5699,
+          "spearman_p": 0.005627,
+          "pearson_r": 0.5832,
+          "pearson_p": 0.004386,
+          "confidence": "good",
+          "signal": "positive"
+        },
+        "interaction": {
+          "n_obs": 22,
+          "n_games": 22,
+          "spearman_rho": 0.2402,
+          "spearman_p": 0.281621,
+          "pearson_r": 0.3006,
+          "pearson_p": 0.174112,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": -0.3215,
+          "spearman_p": 0.134713,
+          "pearson_r": -0.3796,
+          "pearson_p": 0.07405,
+          "confidence": "good",
+          "signal": "lean_negative"
+        }
+      },
+      "buckets": {
+        "complexity": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 700,
+            "distinct_games": 19,
+            "avg_perf_pct": 42.79,
+            "win_rate_pct": 22.0,
+            "last_rate_pct": 36.86,
+            "delta_vs_baseline_pct": 3.34
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 302,
+            "distinct_games": 7,
+            "avg_perf_pct": 32.26,
+            "win_rate_pct": 10.26,
+            "last_rate_pct": 43.71,
+            "delta_vs_baseline_pct": -7.19
+          }
+        },
+        "strategy": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 201,
+            "distinct_games": 8,
+            "avg_perf_pct": 48.01,
+            "win_rate_pct": 21.89,
+            "last_rate_pct": 29.35,
+            "delta_vs_baseline_pct": 8.56
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 552,
+            "distinct_games": 8,
+            "avg_perf_pct": 40.84,
+            "win_rate_pct": 21.92,
+            "last_rate_pct": 39.67,
+            "delta_vs_baseline_pct": 1.39
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 249,
+            "distinct_games": 10,
+            "avg_perf_pct": 30.12,
+            "win_rate_pct": 8.03,
+            "last_rate_pct": 44.98,
+            "delta_vs_baseline_pct": -9.33
+          }
+        },
+        "luck": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 534,
+            "distinct_games": 12,
+            "avg_perf_pct": 36.19,
+            "win_rate_pct": 15.17,
+            "last_rate_pct": 41.2,
+            "delta_vs_baseline_pct": -3.26
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 401,
+            "distinct_games": 12,
+            "avg_perf_pct": 42.48,
+            "win_rate_pct": 22.69,
+            "last_rate_pct": 38.15,
+            "delta_vs_baseline_pct": 3.03
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 67,
+            "distinct_games": 2,
+            "avg_perf_pct": 49.75,
+            "win_rate_pct": 19.4,
+            "last_rate_pct": 25.37,
+            "delta_vs_baseline_pct": 10.3
+          }
+        },
+        "interaction": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 835,
+            "distinct_games": 17,
+            "avg_perf_pct": 38.39,
+            "win_rate_pct": 18.44,
+            "last_rate_pct": 40.72,
+            "delta_vs_baseline_pct": -1.05
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 137,
+            "distinct_games": 7,
+            "avg_perf_pct": 42.58,
+            "win_rate_pct": 16.79,
+            "last_rate_pct": 32.12,
+            "delta_vs_baseline_pct": 3.13
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 30,
+            "distinct_games": 2,
+            "avg_perf_pct": 60.0,
+            "win_rate_pct": 26.67,
+            "last_rate_pct": 20.0,
+            "delta_vs_baseline_pct": 20.55
+          }
+        },
+        "avg_duration": {
+          "low": {
+            "label": "Nhanh (≤15p)",
+            "plays": 334,
+            "distinct_games": 6,
+            "avg_perf_pct": 41.0,
+            "win_rate_pct": 21.26,
+            "last_rate_pct": 38.32,
+            "delta_vs_baseline_pct": 1.55
+          },
+          "mid": {
+            "label": "Vừa (16–30p)",
+            "plays": 563,
+            "distinct_games": 15,
+            "avg_perf_pct": 39.85,
+            "win_rate_pct": 17.94,
+            "last_rate_pct": 38.9,
+            "delta_vs_baseline_pct": 0.4
+          },
+          "high": {
+            "label": "Dài (>30p)",
+            "plays": 119,
+            "distinct_games": 6,
+            "avg_perf_pct": 34.45,
+            "win_rate_pct": 12.61,
+            "last_rate_pct": 41.18,
+            "delta_vs_baseline_pct": -4.99
+          }
+        }
+      },
+      "per_game": [
+        {
+          "game": "7 Wonders",
+          "plays": 49,
+          "wins": 9,
+          "lasts": 20,
+          "avg_perf_pct": 38.29,
+          "win_rate_pct": 18.37,
+          "last_rate_pct": 40.82,
+          "avg_score": 48.06,
+          "last_played": "2026-09-16",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 7.0
+          }
+        },
+        {
+          "game": "Aquatica",
+          "plays": 4,
+          "wins": 0,
+          "lasts": 3,
+          "avg_perf_pct": 16.67,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 75.0,
+          "avg_score": 31.0,
+          "last_played": "2026-06-04",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Bunny Kingdom",
+          "plays": 60,
+          "wins": 11,
+          "lasts": 23,
+          "avg_perf_pct": 38.89,
+          "win_rate_pct": 18.33,
+          "last_rate_pct": 38.33,
+          "avg_score": 118.02,
+          "last_played": "2026-09-22",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 45.0
+          }
+        },
+        {
+          "game": "Castle Combo",
+          "plays": 56,
+          "wins": 6,
+          "lasts": 30,
+          "avg_perf_pct": 27.98,
+          "win_rate_pct": 10.71,
+          "last_rate_pct": 53.57,
+          "avg_score": 74.73,
+          "last_played": "2026-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Faraway",
+          "plays": 14,
+          "wins": 2,
+          "lasts": 6,
+          "avg_perf_pct": 38.1,
+          "win_rate_pct": 14.29,
+          "last_rate_pct": 42.86,
+          "avg_score": 68.14,
+          "last_played": "2026-11-25",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Flip 7",
+          "plays": 21,
+          "wins": 6,
+          "lasts": 5,
+          "avg_perf_pct": 52.38,
+          "win_rate_pct": 28.57,
+          "last_rate_pct": 23.81,
+          "avg_score": 143.62,
+          "last_played": "2025-11-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "FlipToons",
+          "plays": 4,
+          "wins": 0,
+          "lasts": 2,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 50.0,
+          "avg_score": 0.0,
+          "last_played": "2025-10-06",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Forest Shuffle",
+          "plays": 76,
+          "wins": 22,
+          "lasts": 30,
+          "avg_perf_pct": 45.39,
+          "win_rate_pct": 28.95,
+          "last_rate_pct": 39.47,
+          "avg_score": 174.97,
+          "last_played": "2026-11-17",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Dartmoor",
+          "plays": 87,
+          "wins": 24,
+          "lasts": 31,
+          "avg_perf_pct": 46.55,
+          "win_rate_pct": 27.59,
+          "last_rate_pct": 35.63,
+          "avg_score": 184.46,
+          "last_played": "2026-11-20",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Smoky Mountains",
+          "plays": 12,
+          "wins": 2,
+          "lasts": 7,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 16.67,
+          "last_rate_pct": 58.33,
+          "avg_score": 159.33,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Fromage",
+          "plays": 19,
+          "wins": 1,
+          "lasts": 10,
+          "avg_perf_pct": 22.81,
+          "win_rate_pct": 5.26,
+          "last_rate_pct": 52.63,
+          "avg_score": 62.53,
+          "last_played": "2026-07-17",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Gamme Logic",
+          "plays": 9,
+          "wins": 1,
+          "lasts": 4,
+          "avg_perf_pct": 29.63,
+          "win_rate_pct": 11.11,
+          "last_rate_pct": 44.44,
+          "avg_score": 12.33,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 5.0,
+            "luck": 0.0,
+            "interaction": 0.0,
+            "avg_duration": 5.0
+          }
+        },
+        {
+          "game": "Habitats",
+          "plays": 4,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 25.0,
+          "avg_score": 53.25,
+          "last_played": "2026-06-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 20.0
+          }
+        },
+        {
+          "game": "Harmonies",
+          "plays": 126,
+          "wins": 7,
+          "lasts": 60,
+          "avg_perf_pct": 28.04,
+          "win_rate_pct": 5.56,
+          "last_rate_pct": 47.62,
+          "avg_score": 94.6,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Lure",
+          "plays": 10,
+          "wins": 1,
+          "lasts": 4,
+          "avg_perf_pct": 43.33,
+          "win_rate_pct": 10.0,
+          "last_rate_pct": 40.0,
+          "avg_score": 29.8,
+          "last_played": "2025-09-18",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 4.0,
+            "interaction": 2.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "My Shelfie: The Dice Game",
+          "plays": 43,
+          "wins": 13,
+          "lasts": 12,
+          "avg_perf_pct": 50.78,
+          "win_rate_pct": 30.23,
+          "last_rate_pct": 27.91,
+          "avg_score": 58.6,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "Parks",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 0.0,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 100.0,
+          "avg_score": 27.0,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pergola",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 66.67,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 81.0,
+          "last_played": "2025-09-27",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 0.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pixies",
+          "plays": 57,
+          "wins": 12,
+          "lasts": 13,
+          "avg_perf_pct": 50.88,
+          "win_rate_pct": 21.05,
+          "last_rate_pct": 22.81,
+          "avg_score": 158.25,
+          "last_played": "2026-06-11",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 4.0,
+            "interaction": 3.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Point City",
+          "plays": 6,
+          "wins": 0,
+          "lasts": 2,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 33.33,
+          "avg_score": 33.83,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Point Salad",
+          "plays": 14,
+          "wins": 2,
+          "lasts": 6,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 14.29,
+          "last_rate_pct": 42.86,
+          "avg_score": 45.64,
+          "last_played": "2025-11-24",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Reforest",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 41.0,
+          "last_played": "2026-01-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 2.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Sea Salt & Paper",
+          "plays": 1,
+          "wins": 1,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 37.0,
+          "last_played": "2025-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Splendor",
+          "plays": 6,
+          "wins": 1,
+          "lasts": 3,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 16.67,
+          "last_rate_pct": 50.0,
+          "avg_score": 3.83,
+          "last_played": "2026-10-30",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Stella – Dixit Universe",
+          "plays": 29,
+          "wins": 8,
+          "lasts": 5,
+          "avg_perf_pct": 62.07,
+          "win_rate_pct": 27.59,
+          "last_rate_pct": 17.24,
+          "avg_score": 30.97,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "The Vale of Eternity",
+          "plays": 72,
+          "wins": 11,
+          "lasts": 28,
+          "avg_perf_pct": 37.04,
+          "win_rate_pct": 15.28,
+          "last_rate_pct": 38.89,
+          "avg_score": 50.24,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "The White Castle",
+          "plays": 9,
+          "wins": 0,
+          "lasts": 4,
+          "avg_perf_pct": 18.52,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 44.44,
+          "avg_score": 23.22,
+          "last_played": "2026-06-05",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Verso",
+          "plays": 9,
+          "wins": 3,
+          "lasts": 3,
+          "avg_perf_pct": 57.41,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 33.33,
+          "avg_score": 34.0,
+          "last_played": "2025-09-16",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 14.0
+          }
+        },
+        {
+          "game": "Wingspan",
+          "plays": 26,
+          "wins": 3,
+          "lasts": 10,
+          "avg_perf_pct": 38.46,
+          "win_rate_pct": 11.54,
+          "last_rate_pct": 38.46,
+          "avg_score": 69.85,
+          "last_played": "2026-09-11",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 35.0
+          }
+        },
+        {
+          "game": "YRO",
+          "plays": 214,
+          "wins": 44,
+          "lasts": 85,
+          "avg_perf_pct": 39.33,
+          "win_rate_pct": 20.56,
+          "last_rate_pct": 39.72,
+          "avg_score": 40.22,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 1.0,
+            "avg_duration": 6.0
+          }
+        }
+      ],
+      "outliers": {
+        "overperforming": [
+          {
+            "game": "Stella – Dixit Universe",
+            "plays": 29,
+            "actual_perf_pct": 62.1,
+            "expected_perf_pct": 45.6,
+            "residual_pct": 16.5,
+            "win_rate_pct": 27.6
+          },
+          {
+            "game": "Verso",
+            "plays": 9,
+            "actual_perf_pct": 57.4,
+            "expected_perf_pct": 44.1,
+            "residual_pct": 13.3,
+            "win_rate_pct": 33.3
+          },
+          {
+            "game": "My Shelfie: The Dice Game",
+            "plays": 43,
+            "actual_perf_pct": 50.8,
+            "expected_perf_pct": 41.7,
+            "residual_pct": 9.1,
+            "win_rate_pct": 30.2
+          }
+        ],
+        "underperforming": [
+          {
+            "game": "Aquatica",
+            "plays": 4,
+            "actual_perf_pct": 16.7,
+            "expected_perf_pct": 34.8,
+            "residual_pct": -18.2,
+            "win_rate_pct": 0.0
+          },
+          {
+            "game": "Castle Combo",
+            "plays": 56,
+            "actual_perf_pct": 28.0,
+            "expected_perf_pct": 40.7,
+            "residual_pct": -12.8,
+            "win_rate_pct": 10.7
+          },
+          {
+            "game": "The White Castle",
+            "plays": 9,
+            "actual_perf_pct": 18.5,
+            "expected_perf_pct": 31.1,
+            "residual_pct": -12.6,
+            "win_rate_pct": 0.0
+          }
+        ]
+      },
+      "insights": [
+        "Nhạy nhất với Chiến thuật: thứ hạng có xu hướng giảm khi chỉ số tăng (match-level ρ=-0.17, p=0.000, game-level ρ=-0.76).",
+        "Điểm sáng: nhóm Tương tác · Cao (4–5) đạt 60.0% perf (+20.6% vs TB 39.4%, 30 ván).",
+        "Dễ mất điểm: nhóm Chiến thuật · Cao (4–5) chỉ đạt 30.1% perf (-9.3% vs TB, 249 ván)."
+      ],
+      "windows": {
+        "all_time": {
+          "plays": 1040,
+          "games": 30,
+          "perf_pct": 39.45,
+          "perf_std_pct": 37.12,
+          "win_pct": 18.27,
+          "last_pct": 39.23
+        },
+        "last_90d": {
+          "plays": 260,
+          "games": 13,
+          "perf_pct": 39.04,
+          "perf_std_pct": 37.36,
+          "win_pct": 18.85,
+          "last_pct": 40.0
+        },
+        "last_30d": {
+          "plays": 86,
+          "games": 9,
+          "perf_pct": 28.29,
+          "perf_std_pct": 34.01,
+          "win_pct": 10.47,
+          "last_pct": 54.65
+        }
+      }
+    },
+    {
+      "username": "vannguyen123",
+      "display_name": "Thuỳ Vân",
+      "fav_color": "#BF1B1B",
+      "total_plays": 734,
+      "distinct_games": 27,
+      "table_mix": {
+        "p2": 0,
+        "p3": 38,
+        "p4": 694
+      },
+      "baseline_perf_pct": 55.34,
+      "perf_std_pct": 35.85,
+      "baseline_win_pct": 28.2,
+      "baseline_last_pct": 19.35,
+      "match_correlations": {
+        "complexity": {
+          "n_obs": 711,
+          "n_games": 24,
+          "spearman_rho": 0.078,
+          "spearman_p": 0.03761,
+          "pearson_r": 0.0775,
+          "pearson_p": 0.038921,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "strategy": {
+          "n_obs": 711,
+          "n_games": 24,
+          "spearman_rho": -0.0008,
+          "spearman_p": 0.982599,
+          "pearson_r": -0.0066,
+          "pearson_p": 0.860531,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "luck": {
+          "n_obs": 711,
+          "n_games": 24,
+          "spearman_rho": -0.0215,
+          "spearman_p": 0.567169,
+          "pearson_r": -0.0031,
+          "pearson_p": 0.933357,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "interaction": {
+          "n_obs": 711,
+          "n_games": 24,
+          "spearman_rho": 0.0677,
+          "spearman_p": 0.071286,
+          "pearson_r": 0.0739,
+          "pearson_p": 0.048836,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 725,
+          "n_games": 25,
+          "spearman_rho": 0.0742,
+          "spearman_p": 0.045673,
+          "pearson_r": 0.064,
+          "pearson_p": 0.085238,
+          "confidence": "good",
+          "signal": "neutral"
+        }
+      },
+      "game_correlations": {
+        "complexity": {
+          "n_obs": 19,
+          "n_games": 19,
+          "spearman_rho": 0.4072,
+          "spearman_p": 0.083558,
+          "pearson_r": 0.3877,
+          "pearson_p": 0.101028,
+          "confidence": "good",
+          "signal": "lean_positive"
+        },
+        "strategy": {
+          "n_obs": 19,
+          "n_games": 19,
+          "spearman_rho": -0.091,
+          "spearman_p": 0.710935,
+          "pearson_r": -0.2344,
+          "pearson_p": 0.334063,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "luck": {
+          "n_obs": 19,
+          "n_games": 19,
+          "spearman_rho": -0.2767,
+          "spearman_p": 0.251433,
+          "pearson_r": 0.0193,
+          "pearson_p": 0.937499,
+          "confidence": "good",
+          "signal": "lean_negative"
+        },
+        "interaction": {
+          "n_obs": 19,
+          "n_games": 19,
+          "spearman_rho": 0.2769,
+          "spearman_p": 0.25105,
+          "pearson_r": 0.3653,
+          "pearson_p": 0.124073,
+          "confidence": "good",
+          "signal": "lean_positive"
+        },
+        "avg_duration": {
+          "n_obs": 20,
+          "n_games": 20,
+          "spearman_rho": 0.2047,
+          "spearman_p": 0.386563,
+          "pearson_r": 0.2846,
+          "pearson_p": 0.223868,
+          "confidence": "good",
+          "signal": "neutral"
+        }
+      },
+      "buckets": {
+        "complexity": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 403,
+            "distinct_games": 17,
+            "avg_perf_pct": 53.06,
+            "win_rate_pct": 26.55,
+            "last_rate_pct": 21.84,
+            "delta_vs_baseline_pct": -2.28
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 308,
+            "distinct_games": 7,
+            "avg_perf_pct": 58.55,
+            "win_rate_pct": 30.84,
+            "last_rate_pct": 16.56,
+            "delta_vs_baseline_pct": 3.21
+          }
+        },
+        "strategy": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 198,
+            "distinct_games": 8,
+            "avg_perf_pct": 56.65,
+            "win_rate_pct": 27.78,
+            "last_rate_pct": 17.68,
+            "delta_vs_baseline_pct": 1.31
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 263,
+            "distinct_games": 6,
+            "avg_perf_pct": 53.42,
+            "win_rate_pct": 27.38,
+            "last_rate_pct": 20.91,
+            "delta_vs_baseline_pct": -1.91
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 250,
+            "distinct_games": 10,
+            "avg_perf_pct": 56.6,
+            "win_rate_pct": 30.0,
+            "last_rate_pct": 19.6,
+            "delta_vs_baseline_pct": 1.26
+          }
+        },
+        "luck": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 407,
+            "distinct_games": 12,
+            "avg_perf_pct": 56.8,
+            "win_rate_pct": 29.73,
+            "last_rate_pct": 19.16,
+            "delta_vs_baseline_pct": 1.46
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 235,
+            "distinct_games": 10,
+            "avg_perf_pct": 52.77,
+            "win_rate_pct": 25.96,
+            "last_rate_pct": 20.85,
+            "delta_vs_baseline_pct": -2.57
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 69,
+            "distinct_games": 2,
+            "avg_perf_pct": 56.52,
+            "win_rate_pct": 28.99,
+            "last_rate_pct": 17.39,
+            "delta_vs_baseline_pct": 1.19
+          }
+        },
+        "interaction": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 539,
+            "distinct_games": 15,
+            "avg_perf_pct": 55.23,
+            "win_rate_pct": 28.94,
+            "last_rate_pct": 19.67,
+            "delta_vs_baseline_pct": -0.11
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 140,
+            "distinct_games": 7,
+            "avg_perf_pct": 53.81,
+            "win_rate_pct": 23.57,
+            "last_rate_pct": 20.0,
+            "delta_vs_baseline_pct": -1.53
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 32,
+            "distinct_games": 2,
+            "avg_perf_pct": 66.15,
+            "win_rate_pct": 40.62,
+            "last_rate_pct": 15.62,
+            "delta_vs_baseline_pct": 10.81
+          }
+        },
+        "avg_duration": {
+          "low": {
+            "label": "Nhanh (≤15p)",
+            "plays": 200,
+            "distinct_games": 6,
+            "avg_perf_pct": 49.75,
+            "win_rate_pct": 23.5,
+            "last_rate_pct": 24.0,
+            "delta_vs_baseline_pct": -5.59
+          },
+          "mid": {
+            "label": "Vừa (16–30p)",
+            "plays": 404,
+            "distinct_games": 13,
+            "avg_perf_pct": 58.17,
+            "win_rate_pct": 32.43,
+            "last_rate_pct": 18.32,
+            "delta_vs_baseline_pct": 2.83
+          },
+          "high": {
+            "label": "Dài (>30p)",
+            "plays": 121,
+            "distinct_games": 6,
+            "avg_perf_pct": 55.92,
+            "win_rate_pct": 23.97,
+            "last_rate_pct": 14.88,
+            "delta_vs_baseline_pct": 0.59
+          }
+        }
+      },
+      "per_game": [
+        {
+          "game": "7 Wonders",
+          "plays": 50,
+          "wins": 14,
+          "lasts": 5,
+          "avg_perf_pct": 61.67,
+          "win_rate_pct": 28.0,
+          "last_rate_pct": 10.0,
+          "avg_score": 52.72,
+          "last_played": "2026-09-16",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 7.0
+          }
+        },
+        {
+          "game": "Aquatica",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 0.0,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 100.0,
+          "avg_score": 6.0,
+          "last_played": "2026-04-20",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Bunny Kingdom",
+          "plays": 60,
+          "wins": 16,
+          "lasts": 6,
+          "avg_perf_pct": 59.44,
+          "win_rate_pct": 26.67,
+          "last_rate_pct": 10.0,
+          "avg_score": 131.15,
+          "last_played": "2026-09-22",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 45.0
+          }
+        },
+        {
+          "game": "Castle Combo",
+          "plays": 57,
+          "wins": 21,
+          "lasts": 9,
+          "avg_perf_pct": 60.82,
+          "win_rate_pct": 36.84,
+          "last_rate_pct": 15.79,
+          "avg_score": 86.6,
+          "last_played": "2026-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Faraway",
+          "plays": 14,
+          "wins": 5,
+          "lasts": 1,
+          "avg_perf_pct": 57.14,
+          "win_rate_pct": 35.71,
+          "last_rate_pct": 7.14,
+          "avg_score": 76.29,
+          "last_played": "2026-11-25",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Flip 7",
+          "plays": 22,
+          "wins": 2,
+          "lasts": 6,
+          "avg_perf_pct": 44.7,
+          "win_rate_pct": 9.09,
+          "last_rate_pct": 27.27,
+          "avg_score": 144.59,
+          "last_played": "2025-11-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "FlipToons",
+          "plays": 4,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 25.0,
+          "avg_score": 0.0,
+          "last_played": "2025-10-06",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Fromage",
+          "plays": 19,
+          "wins": 7,
+          "lasts": 3,
+          "avg_perf_pct": 64.91,
+          "win_rate_pct": 36.84,
+          "last_rate_pct": 15.79,
+          "avg_score": 74.05,
+          "last_played": "2026-07-17",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Gamme Logic",
+          "plays": 11,
+          "wins": 0,
+          "lasts": 7,
+          "avg_perf_pct": 12.12,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 63.64,
+          "avg_score": 11.27,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 5.0,
+            "luck": 0.0,
+            "interaction": 0.0,
+            "avg_duration": 5.0
+          }
+        },
+        {
+          "game": "Habitats",
+          "plays": 3,
+          "wins": 0,
+          "lasts": 2,
+          "avg_perf_pct": 22.22,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 66.67,
+          "avg_score": 54.67,
+          "last_played": "2026-06-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 20.0
+          }
+        },
+        {
+          "game": "Harmonies",
+          "plays": 128,
+          "wins": 47,
+          "lasts": 24,
+          "avg_perf_pct": 58.33,
+          "win_rate_pct": 36.72,
+          "last_rate_pct": 18.75,
+          "avg_score": 103.19,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Lure",
+          "plays": 12,
+          "wins": 2,
+          "lasts": 3,
+          "avg_perf_pct": 40.28,
+          "win_rate_pct": 16.67,
+          "last_rate_pct": 25.0,
+          "avg_score": 28.33,
+          "last_played": "2025-09-26",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 4.0,
+            "interaction": 2.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "My Shelfie: The Dice Game",
+          "plays": 43,
+          "wins": 12,
+          "lasts": 10,
+          "avg_perf_pct": 51.55,
+          "win_rate_pct": 27.91,
+          "last_rate_pct": 23.26,
+          "avg_score": 58.58,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "Parks",
+          "plays": 3,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 38.89,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 33.33,
+          "avg_score": 45.0,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pergola",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 77.0,
+          "last_played": "2025-09-27",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 0.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pixies",
+          "plays": 57,
+          "wins": 18,
+          "lasts": 9,
+          "avg_perf_pct": 59.94,
+          "win_rate_pct": 31.58,
+          "last_rate_pct": 15.79,
+          "avg_score": 161.04,
+          "last_played": "2026-06-11",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 4.0,
+            "interaction": 3.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Point City",
+          "plays": 3,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 44.44,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 33.33,
+          "avg_score": 38.33,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Point Salad",
+          "plays": 15,
+          "wins": 4,
+          "lasts": 5,
+          "avg_perf_pct": 46.67,
+          "win_rate_pct": 26.67,
+          "last_rate_pct": 33.33,
+          "avg_score": 51.53,
+          "last_played": "2025-11-24",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Reforest",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 66.67,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 42.0,
+          "last_played": "2026-01-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 2.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Sea Salt & Paper",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 0.0,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 100.0,
+          "avg_score": 16.0,
+          "last_played": "2025-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Splendor",
+          "plays": 6,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 44.44,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 16.67,
+          "avg_score": 4.17,
+          "last_played": "2026-10-30",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Stella – Dixit Universe",
+          "plays": 29,
+          "wins": 13,
+          "lasts": 4,
+          "avg_perf_pct": 68.97,
+          "win_rate_pct": 44.83,
+          "last_rate_pct": 13.79,
+          "avg_score": 32.66,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "The Vale of Eternity",
+          "plays": 73,
+          "wins": 21,
+          "lasts": 11,
+          "avg_perf_pct": 60.96,
+          "win_rate_pct": 28.77,
+          "last_rate_pct": 15.07,
+          "avg_score": 59.53,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "The White Castle",
+          "plays": 9,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 62.96,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 36.22,
+          "last_played": "2026-06-05",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Verso",
+          "plays": 2,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 50.0,
+          "avg_score": 25.0,
+          "last_played": "2025-09-05",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 14.0
+          }
+        },
+        {
+          "game": "Wingspan",
+          "plays": 28,
+          "wins": 6,
+          "lasts": 8,
+          "avg_perf_pct": 42.86,
+          "win_rate_pct": 21.43,
+          "last_rate_pct": 28.57,
+          "avg_score": 73.61,
+          "last_played": "2026-09-11",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 35.0
+          }
+        },
+        {
+          "game": "YRO",
+          "plays": 82,
+          "wins": 19,
+          "lasts": 22,
+          "avg_perf_pct": 48.37,
+          "win_rate_pct": 23.17,
+          "last_rate_pct": 26.83,
+          "avg_score": 43.09,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 1.0,
+            "avg_duration": 6.0
+          }
+        }
+      ],
+      "outliers": {
+        "overperforming": [
+          {
+            "game": "Stella – Dixit Universe",
+            "plays": 29,
+            "actual_perf_pct": 69.0,
+            "expected_perf_pct": 56.4,
+            "residual_pct": 12.6,
+            "win_rate_pct": 44.8
+          },
+          {
+            "game": "Fromage",
+            "plays": 19,
+            "actual_perf_pct": 64.9,
+            "expected_perf_pct": 57.5,
+            "residual_pct": 7.4,
+            "win_rate_pct": 36.8
+          },
+          {
+            "game": "7 Wonders",
+            "plays": 50,
+            "actual_perf_pct": 61.7,
+            "expected_perf_pct": 55.5,
+            "residual_pct": 6.1,
+            "win_rate_pct": 28.0
+          }
+        ],
+        "underperforming": [
+          {
+            "game": "Gamme Logic",
+            "plays": 11,
+            "actual_perf_pct": 12.1,
+            "expected_perf_pct": 50.6,
+            "residual_pct": -38.5,
+            "win_rate_pct": 0.0
+          },
+          {
+            "game": "Habitats",
+            "plays": 3,
+            "actual_perf_pct": 22.2,
+            "expected_perf_pct": 53.9,
+            "residual_pct": -31.6,
+            "win_rate_pct": 0.0
+          },
+          {
+            "game": "FlipToons",
+            "plays": 4,
+            "actual_perf_pct": 33.3,
+            "expected_perf_pct": 55.4,
+            "residual_pct": -22.0,
+            "win_rate_pct": 0.0
+          }
+        ]
+      },
+      "insights": [
+        "Nhạy nhất với Độ phức tạp: thứ hạng có xu hướng tốt hơn khi chỉ số tăng (match-level ρ=+0.08, p=0.038, game-level ρ=+0.41).",
+        "Điểm sáng: nhóm Tương tác · Cao (4–5) đạt 66.2% perf (+10.8% vs TB 55.3%, 32 ván).",
+        "Dễ mất điểm: nhóm Thời lượng TB · Nhanh (≤15p) chỉ đạt 49.8% perf (-5.6% vs TB, 200 ván)."
+      ],
+      "windows": {
+        "all_time": {
+          "plays": 734,
+          "games": 27,
+          "perf_pct": 55.34,
+          "perf_std_pct": 35.85,
+          "win_pct": 28.2,
+          "last_pct": 19.35
+        },
+        "last_90d": {
+          "plays": 118,
+          "games": 10,
+          "perf_pct": 57.06,
+          "perf_std_pct": 35.01,
+          "win_pct": 28.81,
+          "last_pct": 16.1
+        },
+        "last_30d": {
+          "plays": 40,
+          "games": 6,
+          "perf_pct": 60.83,
+          "perf_std_pct": 34.87,
+          "win_pct": 35.0,
+          "last_pct": 12.5
+        }
+      }
+    },
+    {
+      "username": "tuanhuytruong13",
+      "display_name": "Tuấn Huy",
+      "fav_color": "#6CA907",
+      "total_plays": 1068,
+      "distinct_games": 31,
+      "table_mix": {
+        "p2": 7,
+        "p3": 365,
+        "p4": 694
+      },
+      "baseline_perf_pct": 60.66,
+      "perf_std_pct": 37.5,
+      "baseline_win_pct": 38.76,
+      "baseline_last_pct": 20.04,
+      "match_correlations": {
+        "complexity": {
+          "n_obs": 1027,
+          "n_games": 26,
+          "spearman_rho": 0.023,
+          "spearman_p": 0.461599,
+          "pearson_r": 0.0268,
+          "pearson_p": 0.390113,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "strategy": {
+          "n_obs": 1027,
+          "n_games": 26,
+          "spearman_rho": 0.0165,
+          "spearman_p": 0.597509,
+          "pearson_r": 0.0149,
+          "pearson_p": 0.632316,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "luck": {
+          "n_obs": 1027,
+          "n_games": 26,
+          "spearman_rho": -0.031,
+          "spearman_p": 0.320697,
+          "pearson_r": -0.0421,
+          "pearson_p": 0.177818,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "interaction": {
+          "n_obs": 1027,
+          "n_games": 26,
+          "spearman_rho": -0.0095,
+          "spearman_p": 0.760493,
+          "pearson_r": -0.0131,
+          "pearson_p": 0.674598,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 1041,
+          "n_games": 27,
+          "spearman_rho": 0.0398,
+          "spearman_p": 0.198985,
+          "pearson_r": 0.0613,
+          "pearson_p": 0.047958,
+          "confidence": "good",
+          "signal": "neutral"
+        }
+      },
+      "game_correlations": {
+        "complexity": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": 0.257,
+          "spearman_p": 0.236498,
+          "pearson_r": 0.1563,
+          "pearson_p": 0.476474,
+          "confidence": "good",
+          "signal": "lean_positive"
+        },
+        "strategy": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": 0.4835,
+          "spearman_p": 0.019416,
+          "pearson_r": 0.5353,
+          "pearson_p": 0.008485,
+          "confidence": "good",
+          "signal": "positive"
+        },
+        "luck": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": -0.3667,
+          "spearman_p": 0.085218,
+          "pearson_r": -0.4713,
+          "pearson_p": 0.023197,
+          "confidence": "good",
+          "signal": "lean_negative"
+        },
+        "interaction": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": 0.104,
+          "spearman_p": 0.636885,
+          "pearson_r": 0.1087,
+          "pearson_p": 0.621448,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 24,
+          "n_games": 24,
+          "spearman_rho": 0.4499,
+          "spearman_p": 0.027403,
+          "pearson_r": 0.4569,
+          "pearson_p": 0.024811,
+          "confidence": "good",
+          "signal": "positive"
+        }
+      },
+      "buckets": {
+        "complexity": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 717,
+            "distinct_games": 19,
+            "avg_perf_pct": 60.74,
+            "win_rate_pct": 39.33,
+            "last_rate_pct": 20.64,
+            "delta_vs_baseline_pct": 0.08
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 310,
+            "distinct_games": 7,
+            "avg_perf_pct": 61.93,
+            "win_rate_pct": 38.06,
+            "last_rate_pct": 16.13,
+            "delta_vs_baseline_pct": 1.27
+          }
+        },
+        "strategy": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 208,
+            "distinct_games": 8,
+            "avg_perf_pct": 61.22,
+            "win_rate_pct": 38.46,
+            "last_rate_pct": 20.19,
+            "delta_vs_baseline_pct": 0.56
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 562,
+            "distinct_games": 8,
+            "avg_perf_pct": 60.05,
+            "win_rate_pct": 38.43,
+            "last_rate_pct": 20.82,
+            "delta_vs_baseline_pct": -0.61
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 257,
+            "distinct_games": 10,
+            "avg_perf_pct": 63.29,
+            "win_rate_pct": 40.47,
+            "last_rate_pct": 15.18,
+            "delta_vs_baseline_pct": 2.64
+          }
+        },
+        "luck": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 548,
+            "distinct_games": 12,
+            "avg_perf_pct": 62.47,
+            "win_rate_pct": 39.6,
+            "last_rate_pct": 16.79,
+            "delta_vs_baseline_pct": 1.81
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 410,
+            "distinct_games": 12,
+            "avg_perf_pct": 59.84,
+            "win_rate_pct": 38.29,
+            "last_rate_pct": 21.71,
+            "delta_vs_baseline_pct": -0.82
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 69,
+            "distinct_games": 2,
+            "avg_perf_pct": 57.73,
+            "win_rate_pct": 37.68,
+            "last_rate_pct": 24.64,
+            "delta_vs_baseline_pct": -2.93
+          }
+        },
+        "interaction": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 855,
+            "distinct_games": 17,
+            "avg_perf_pct": 60.39,
+            "win_rate_pct": 38.6,
+            "last_rate_pct": 20.0,
+            "delta_vs_baseline_pct": -0.27
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 140,
+            "distinct_games": 7,
+            "avg_perf_pct": 67.26,
+            "win_rate_pct": 45.0,
+            "last_rate_pct": 12.86,
+            "delta_vs_baseline_pct": 6.61
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 32,
+            "distinct_games": 2,
+            "avg_perf_pct": 53.12,
+            "win_rate_pct": 21.88,
+            "last_rate_pct": 28.12,
+            "delta_vs_baseline_pct": -7.53
+          }
+        },
+        "avg_duration": {
+          "low": {
+            "label": "Nhanh (≤15p)",
+            "plays": 344,
+            "distinct_games": 6,
+            "avg_perf_pct": 62.59,
+            "win_rate_pct": 40.99,
+            "last_rate_pct": 18.31,
+            "delta_vs_baseline_pct": 1.93
+          },
+          "mid": {
+            "label": "Vừa (16–30p)",
+            "plays": 576,
+            "distinct_games": 15,
+            "avg_perf_pct": 56.77,
+            "win_rate_pct": 34.55,
+            "last_rate_pct": 22.92,
+            "delta_vs_baseline_pct": -3.89
+          },
+          "high": {
+            "label": "Dài (>30p)",
+            "plays": 121,
+            "distinct_games": 6,
+            "avg_perf_pct": 76.45,
+            "win_rate_pct": 53.72,
+            "last_rate_pct": 5.79,
+            "delta_vs_baseline_pct": 15.79
+          }
+        }
+      },
+      "per_game": [
+        {
+          "game": "7 Wonders",
+          "plays": 50,
+          "wins": 18,
+          "lasts": 9,
+          "avg_perf_pct": 61.62,
+          "win_rate_pct": 36.0,
+          "last_rate_pct": 18.0,
+          "avg_score": 53.86,
+          "last_played": "2026-09-16",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 7.0
+          }
+        },
+        {
+          "game": "Aquatica",
+          "plays": 4,
+          "wins": 3,
+          "lasts": 0,
+          "avg_perf_pct": 87.5,
+          "win_rate_pct": 75.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 75.5,
+          "last_played": "2026-06-04",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Bunny Kingdom",
+          "plays": 60,
+          "wins": 29,
+          "lasts": 5,
+          "avg_perf_pct": 72.78,
+          "win_rate_pct": 48.33,
+          "last_rate_pct": 8.33,
+          "avg_score": 144.1,
+          "last_played": "2026-09-22",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 45.0
+          }
+        },
+        {
+          "game": "Castle Combo",
+          "plays": 57,
+          "wins": 16,
+          "lasts": 4,
+          "avg_perf_pct": 63.16,
+          "win_rate_pct": 28.07,
+          "last_rate_pct": 7.02,
+          "avg_score": 87.35,
+          "last_played": "2026-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Faraway",
+          "plays": 14,
+          "wins": 5,
+          "lasts": 4,
+          "avg_perf_pct": 52.38,
+          "win_rate_pct": 35.71,
+          "last_rate_pct": 28.57,
+          "avg_score": 73.93,
+          "last_played": "2026-11-25",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Flip 7",
+          "plays": 22,
+          "wins": 7,
+          "lasts": 3,
+          "avg_perf_pct": 56.82,
+          "win_rate_pct": 31.82,
+          "last_rate_pct": 13.64,
+          "avg_score": 152.95,
+          "last_played": "2025-11-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "FlipToons",
+          "plays": 4,
+          "wins": 4,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 1.0,
+          "last_played": "2025-10-06",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Forest Shuffle",
+          "plays": 76,
+          "wins": 27,
+          "lasts": 22,
+          "avg_perf_pct": 54.61,
+          "win_rate_pct": 35.53,
+          "last_rate_pct": 28.95,
+          "avg_score": 183.78,
+          "last_played": "2026-11-17",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Dartmoor",
+          "plays": 87,
+          "wins": 32,
+          "lasts": 33,
+          "avg_perf_pct": 50.0,
+          "win_rate_pct": 36.78,
+          "last_rate_pct": 37.93,
+          "avg_score": 183.1,
+          "last_played": "2026-11-20",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Smoky Mountains",
+          "plays": 12,
+          "wins": 4,
+          "lasts": 5,
+          "avg_perf_pct": 50.0,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 41.67,
+          "avg_score": 177.58,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Fromage",
+          "plays": 19,
+          "wins": 7,
+          "lasts": 0,
+          "avg_perf_pct": 73.68,
+          "win_rate_pct": 36.84,
+          "last_rate_pct": 0.0,
+          "avg_score": 76.0,
+          "last_played": "2026-07-17",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Gamme Logic",
+          "plays": 12,
+          "wins": 10,
+          "lasts": 0,
+          "avg_perf_pct": 94.44,
+          "win_rate_pct": 83.33,
+          "last_rate_pct": 0.0,
+          "avg_score": 25.17,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 5.0,
+            "luck": 0.0,
+            "interaction": 0.0,
+            "avg_duration": 5.0
+          }
+        },
+        {
+          "game": "Habitats",
+          "plays": 4,
+          "wins": 1,
+          "lasts": 0,
+          "avg_perf_pct": 62.5,
+          "win_rate_pct": 25.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 60.75,
+          "last_played": "2026-06-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 20.0
+          }
+        },
+        {
+          "game": "Harmonies",
+          "plays": 130,
+          "wins": 34,
+          "lasts": 28,
+          "avg_perf_pct": 52.18,
+          "win_rate_pct": 26.15,
+          "last_rate_pct": 21.54,
+          "avg_score": 101.4,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Lure",
+          "plays": 12,
+          "wins": 5,
+          "lasts": 4,
+          "avg_perf_pct": 55.56,
+          "win_rate_pct": 41.67,
+          "last_rate_pct": 33.33,
+          "avg_score": 32.25,
+          "last_played": "2025-09-26",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 4.0,
+            "interaction": 2.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "My Shelfie: The Dice Game",
+          "plays": 44,
+          "wins": 12,
+          "lasts": 12,
+          "avg_perf_pct": 53.41,
+          "win_rate_pct": 27.27,
+          "last_rate_pct": 27.27,
+          "avg_score": 59.18,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "Parks",
+          "plays": 3,
+          "wins": 3,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 65.67,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pergola",
+          "plays": 1,
+          "wins": 1,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 94.0,
+          "last_played": "2025-09-27",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 0.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pixies",
+          "plays": 57,
+          "wins": 21,
+          "lasts": 13,
+          "avg_perf_pct": 58.19,
+          "win_rate_pct": 36.84,
+          "last_rate_pct": 22.81,
+          "avg_score": 159.14,
+          "last_played": "2026-06-11",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 4.0,
+            "interaction": 3.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Point City",
+          "plays": 6,
+          "wins": 2,
+          "lasts": 3,
+          "avg_perf_pct": 50.0,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 50.0,
+          "avg_score": 38.33,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Point Salad",
+          "plays": 18,
+          "wins": 11,
+          "lasts": 5,
+          "avg_perf_pct": 66.67,
+          "win_rate_pct": 61.11,
+          "last_rate_pct": 27.78,
+          "avg_score": 55.83,
+          "last_played": "2025-11-24",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Reforest",
+          "plays": 1,
+          "wins": 1,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 62.0,
+          "last_played": "2026-01-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 2.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Sea Salt & Paper",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 66.67,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 22.0,
+          "last_played": "2025-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Splendor",
+          "plays": 6,
+          "wins": 2,
+          "lasts": 2,
+          "avg_perf_pct": 50.0,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 33.33,
+          "avg_score": 4.0,
+          "last_played": "2026-10-30",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Stella – Dixit Universe",
+          "plays": 29,
+          "wins": 4,
+          "lasts": 9,
+          "avg_perf_pct": 48.28,
+          "win_rate_pct": 13.79,
+          "last_rate_pct": 31.03,
+          "avg_score": 27.79,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Summy",
+          "plays": 3,
+          "wins": 1,
+          "lasts": 2,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 66.67,
+          "avg_score": 142.67,
+          "last_played": "2026-11-19",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "The Vale of Eternity",
+          "plays": 73,
+          "wins": 34,
+          "lasts": 11,
+          "avg_perf_pct": 66.44,
+          "win_rate_pct": 46.58,
+          "last_rate_pct": 15.07,
+          "avg_score": 65.62,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "The White Castle",
+          "plays": 9,
+          "wins": 9,
+          "lasts": 0,
+          "avg_perf_pct": 100.0,
+          "win_rate_pct": 100.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 62.22,
+          "last_played": "2026-06-05",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Verso",
+          "plays": 9,
+          "wins": 3,
+          "lasts": 3,
+          "avg_perf_pct": 51.85,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 33.33,
+          "avg_score": 32.0,
+          "last_played": "2025-09-16",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 14.0
+          }
+        },
+        {
+          "game": "Wingspan",
+          "plays": 28,
+          "wins": 15,
+          "lasts": 2,
+          "avg_perf_pct": 74.4,
+          "win_rate_pct": 53.57,
+          "last_rate_pct": 7.14,
+          "avg_score": 83.57,
+          "last_played": "2026-09-11",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 35.0
+          }
+        },
+        {
+          "game": "YRO",
+          "plays": 217,
+          "wins": 93,
+          "lasts": 35,
+          "avg_perf_pct": 63.75,
+          "win_rate_pct": 42.86,
+          "last_rate_pct": 16.13,
+          "avg_score": 45.38,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 1.0,
+            "avg_duration": 6.0
+          }
+        }
+      ],
+      "outliers": {
+        "overperforming": [
+          {
+            "game": "Parks",
+            "plays": 3,
+            "actual_perf_pct": 100.0,
+            "expected_perf_pct": 61.9,
+            "residual_pct": 38.1,
+            "win_rate_pct": 100.0
+          },
+          {
+            "game": "FlipToons",
+            "plays": 4,
+            "actual_perf_pct": 100.0,
+            "expected_perf_pct": 62.1,
+            "residual_pct": 37.9,
+            "win_rate_pct": 100.0
+          },
+          {
+            "game": "The White Castle",
+            "plays": 9,
+            "actual_perf_pct": 100.0,
+            "expected_perf_pct": 68.1,
+            "residual_pct": 31.9,
+            "win_rate_pct": 100.0
+          }
+        ],
+        "underperforming": [
+          {
+            "game": "Summy",
+            "plays": 3,
+            "actual_perf_pct": 33.3,
+            "expected_perf_pct": 60.7,
+            "residual_pct": -27.3,
+            "win_rate_pct": 33.3
+          },
+          {
+            "game": "Harmonies",
+            "plays": 130,
+            "actual_perf_pct": 52.2,
+            "expected_perf_pct": 63.9,
+            "residual_pct": -11.7,
+            "win_rate_pct": 26.2
+          },
+          {
+            "game": "Splendor",
+            "plays": 6,
+            "actual_perf_pct": 50.0,
+            "expected_perf_pct": 60.7,
+            "residual_pct": -10.7,
+            "win_rate_pct": 33.3
+          }
+        ]
+      },
+      "insights": [
+        "Nhạy nhất với Thời lượng TB: thứ hạng có xu hướng tốt hơn khi chỉ số tăng (match-level ρ=+0.04, p=0.199, game-level ρ=+0.45).",
+        "Điểm sáng: nhóm Thời lượng TB · Dài (>30p) đạt 76.5% perf (+15.8% vs TB 60.7%, 121 ván).",
+        "Dễ mất điểm: nhóm Tương tác · Cao (4–5) chỉ đạt 53.1% perf (-7.5% vs TB, 32 ván)."
+      ],
+      "windows": {
+        "all_time": {
+          "plays": 1068,
+          "games": 31,
+          "perf_pct": 60.66,
+          "perf_std_pct": 37.5,
+          "win_pct": 38.76,
+          "last_pct": 20.04
+        },
+        "last_90d": {
+          "plays": 263,
+          "games": 14,
+          "perf_pct": 57.86,
+          "perf_std_pct": 39.24,
+          "win_pct": 39.16,
+          "last_pct": 23.57
+        },
+        "last_30d": {
+          "plays": 89,
+          "games": 10,
+          "perf_pct": 60.11,
+          "perf_std_pct": 36.52,
+          "win_pct": 38.2,
+          "last_pct": 19.1
+        }
+      }
+    },
+    {
+      "username": "blue8284",
+      "display_name": "Xuân Đài",
+      "fav_color": "#04D9D9",
+      "total_plays": 1051,
+      "distinct_games": 31,
+      "table_mix": {
+        "p2": 3,
+        "p3": 352,
+        "p4": 694
+      },
+      "baseline_perf_pct": 47.77,
+      "perf_std_pct": 38.12,
+      "baseline_win_pct": 25.02,
+      "baseline_last_pct": 30.64,
+      "match_correlations": {
+        "complexity": {
+          "n_obs": 1010,
+          "n_games": 26,
+          "spearman_rho": 0.0378,
+          "spearman_p": 0.230343,
+          "pearson_r": 0.0391,
+          "pearson_p": 0.214714,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "strategy": {
+          "n_obs": 1010,
+          "n_games": 26,
+          "spearman_rho": 0.1114,
+          "spearman_p": 0.00039,
+          "pearson_r": 0.1144,
+          "pearson_p": 0.000271,
+          "confidence": "good",
+          "signal": "positive"
+        },
+        "luck": {
+          "n_obs": 1010,
+          "n_games": 26,
+          "spearman_rho": -0.0597,
+          "spearman_p": 0.057832,
+          "pearson_r": -0.0698,
+          "pearson_p": 0.026557,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "interaction": {
+          "n_obs": 1010,
+          "n_games": 26,
+          "spearman_rho": -0.0935,
+          "spearman_p": 0.002923,
+          "pearson_r": -0.0995,
+          "pearson_p": 0.001552,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "avg_duration": {
+          "n_obs": 1024,
+          "n_games": 27,
+          "spearman_rho": -0.0804,
+          "spearman_p": 0.010088,
+          "pearson_r": -0.0995,
+          "pearson_p": 0.001434,
+          "confidence": "good",
+          "signal": "neutral"
+        }
+      },
+      "game_correlations": {
+        "complexity": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": -0.1594,
+          "spearman_p": 0.467508,
+          "pearson_r": -0.1769,
+          "pearson_p": 0.419463,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "strategy": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": 0.1057,
+          "spearman_p": 0.63124,
+          "pearson_r": 0.0645,
+          "pearson_p": 0.769976,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "luck": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": 0.0876,
+          "spearman_p": 0.690936,
+          "pearson_r": 0.1032,
+          "pearson_p": 0.639306,
+          "confidence": "good",
+          "signal": "neutral"
+        },
+        "interaction": {
+          "n_obs": 23,
+          "n_games": 23,
+          "spearman_rho": -0.6093,
+          "spearman_p": 0.002029,
+          "pearson_r": -0.5874,
+          "pearson_p": 0.003207,
+          "confidence": "good",
+          "signal": "negative"
+        },
+        "avg_duration": {
+          "n_obs": 24,
+          "n_games": 24,
+          "spearman_rho": -0.4699,
+          "spearman_p": 0.020504,
+          "pearson_r": -0.5301,
+          "pearson_p": 0.007717,
+          "confidence": "good",
+          "signal": "negative"
+        }
+      },
+      "buckets": {
+        "complexity": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 702,
+            "distinct_games": 19,
+            "avg_perf_pct": 46.63,
+            "win_rate_pct": 25.64,
+            "last_rate_pct": 33.9,
+            "delta_vs_baseline_pct": -1.14
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 308,
+            "distinct_games": 7,
+            "avg_perf_pct": 48.01,
+            "win_rate_pct": 21.43,
+            "last_rate_pct": 25.32,
+            "delta_vs_baseline_pct": 0.24
+          }
+        },
+        "strategy": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 200,
+            "distinct_games": 8,
+            "avg_perf_pct": 38.5,
+            "win_rate_pct": 15.5,
+            "last_rate_pct": 41.0,
+            "delta_vs_baseline_pct": -9.27
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 555,
+            "distinct_games": 8,
+            "avg_perf_pct": 48.69,
+            "win_rate_pct": 28.29,
+            "last_rate_pct": 31.53,
+            "delta_vs_baseline_pct": 0.92
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 255,
+            "distinct_games": 10,
+            "avg_perf_pct": 50.2,
+            "win_rate_pct": 22.75,
+            "last_rate_pct": 23.14,
+            "delta_vs_baseline_pct": 2.43
+          }
+        },
+        "luck": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 546,
+            "distinct_games": 12,
+            "avg_perf_pct": 47.38,
+            "win_rate_pct": 23.81,
+            "last_rate_pct": 29.85,
+            "delta_vs_baseline_pct": -0.38
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 398,
+            "distinct_games": 12,
+            "avg_perf_pct": 47.78,
+            "win_rate_pct": 26.63,
+            "last_rate_pct": 31.91,
+            "delta_vs_baseline_pct": 0.01
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 66,
+            "distinct_games": 2,
+            "avg_perf_pct": 39.9,
+            "win_rate_pct": 15.15,
+            "last_rate_pct": 39.39,
+            "delta_vs_baseline_pct": -7.87
+          }
+        },
+        "interaction": {
+          "low": {
+            "label": "Thấp (0–2)",
+            "plays": 841,
+            "distinct_games": 17,
+            "avg_perf_pct": 48.9,
+            "win_rate_pct": 26.16,
+            "last_rate_pct": 29.37,
+            "delta_vs_baseline_pct": 1.13
+          },
+          "mid": {
+            "label": "Trung bình (3)",
+            "plays": 137,
+            "distinct_games": 7,
+            "avg_perf_pct": 38.56,
+            "win_rate_pct": 15.33,
+            "last_rate_pct": 38.69,
+            "delta_vs_baseline_pct": -9.2
+          },
+          "high": {
+            "label": "Cao (4–5)",
+            "plays": 32,
+            "distinct_games": 2,
+            "avg_perf_pct": 34.9,
+            "win_rate_pct": 15.62,
+            "last_rate_pct": 50.0,
+            "delta_vs_baseline_pct": -12.87
+          }
+        },
+        "avg_duration": {
+          "low": {
+            "label": "Nhanh (≤15p)",
+            "plays": 337,
+            "distinct_games": 6,
+            "avg_perf_pct": 47.39,
+            "win_rate_pct": 25.52,
+            "last_rate_pct": 32.05,
+            "delta_vs_baseline_pct": -0.38
+          },
+          "mid": {
+            "label": "Vừa (16–30p)",
+            "plays": 566,
+            "distinct_games": 15,
+            "avg_perf_pct": 49.53,
+            "win_rate_pct": 26.33,
+            "last_rate_pct": 28.45,
+            "delta_vs_baseline_pct": 1.76
+          },
+          "high": {
+            "label": "Dài (>30p)",
+            "plays": 121,
+            "distinct_games": 6,
+            "avg_perf_pct": 35.12,
+            "win_rate_pct": 10.74,
+            "last_rate_pct": 41.32,
+            "delta_vs_baseline_pct": -12.64
+          }
+        }
+      },
+      "per_game": [
+        {
+          "game": "7 Wonders",
+          "plays": 50,
+          "wins": 9,
+          "lasts": 16,
+          "avg_perf_pct": 42.76,
+          "win_rate_pct": 18.0,
+          "last_rate_pct": 32.0,
+          "avg_score": 49.88,
+          "last_played": "2026-09-16",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 7.0
+          }
+        },
+        {
+          "game": "Aquatica",
+          "plays": 4,
+          "wins": 1,
+          "lasts": 0,
+          "avg_perf_pct": 58.33,
+          "win_rate_pct": 25.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 55.75,
+          "last_played": "2026-06-04",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Bunny Kingdom",
+          "plays": 60,
+          "wins": 5,
+          "lasts": 28,
+          "avg_perf_pct": 31.67,
+          "win_rate_pct": 8.33,
+          "last_rate_pct": 46.67,
+          "avg_score": 111.65,
+          "last_played": "2026-09-22",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 45.0
+          }
+        },
+        {
+          "game": "Castle Combo",
+          "plays": 57,
+          "wins": 15,
+          "lasts": 14,
+          "avg_perf_pct": 49.42,
+          "win_rate_pct": 26.32,
+          "last_rate_pct": 24.56,
+          "avg_score": 84.23,
+          "last_played": "2026-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Faraway",
+          "plays": 14,
+          "wins": 2,
+          "lasts": 3,
+          "avg_perf_pct": 52.38,
+          "win_rate_pct": 14.29,
+          "last_rate_pct": 21.43,
+          "avg_score": 72.93,
+          "last_played": "2026-11-25",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Flip 7",
+          "plays": 21,
+          "wins": 7,
+          "lasts": 8,
+          "avg_perf_pct": 46.03,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 38.1,
+          "avg_score": 117.71,
+          "last_played": "2025-11-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "FlipToons",
+          "plays": 4,
+          "wins": 0,
+          "lasts": 2,
+          "avg_perf_pct": 41.67,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 50.0,
+          "avg_score": 0.0,
+          "last_played": "2025-10-06",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Forest Shuffle",
+          "plays": 75,
+          "wins": 28,
+          "lasts": 26,
+          "avg_perf_pct": 52.67,
+          "win_rate_pct": 37.33,
+          "last_rate_pct": 34.67,
+          "avg_score": 176.76,
+          "last_played": "2026-11-17",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Dartmoor",
+          "plays": 87,
+          "wins": 32,
+          "lasts": 24,
+          "avg_perf_pct": 55.17,
+          "win_rate_pct": 36.78,
+          "last_rate_pct": 27.59,
+          "avg_score": 190.83,
+          "last_played": "2026-11-20",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Forest Shuffle : Smoky Mountains",
+          "plays": 12,
+          "wins": 6,
+          "lasts": 1,
+          "avg_perf_pct": 70.83,
+          "win_rate_pct": 50.0,
+          "last_rate_pct": 8.33,
+          "avg_score": 190.0,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Fromage",
+          "plays": 19,
+          "wins": 4,
+          "lasts": 6,
+          "avg_perf_pct": 42.11,
+          "win_rate_pct": 21.05,
+          "last_rate_pct": 31.58,
+          "avg_score": 67.68,
+          "last_played": "2026-07-17",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 40.0
+          }
+        },
+        {
+          "game": "Gamme Logic",
+          "plays": 12,
+          "wins": 1,
+          "lasts": 1,
+          "avg_perf_pct": 55.56,
+          "win_rate_pct": 8.33,
+          "last_rate_pct": 8.33,
+          "avg_score": 18.08,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 5.0,
+            "luck": 0.0,
+            "interaction": 0.0,
+            "avg_duration": 5.0
+          }
+        },
+        {
+          "game": "Habitats",
+          "plays": 4,
+          "wins": 3,
+          "lasts": 1,
+          "avg_perf_pct": 75.0,
+          "win_rate_pct": 75.0,
+          "last_rate_pct": 25.0,
+          "avg_score": 63.75,
+          "last_played": "2026-06-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 20.0
+          }
+        },
+        {
+          "game": "Harmonies",
+          "plays": 129,
+          "wins": 42,
+          "lasts": 19,
+          "avg_perf_pct": 61.5,
+          "win_rate_pct": 32.56,
+          "last_rate_pct": 14.73,
+          "avg_score": 104.28,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 1.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Lure",
+          "plays": 11,
+          "wins": 4,
+          "lasts": 2,
+          "avg_perf_pct": 63.64,
+          "win_rate_pct": 36.36,
+          "last_rate_pct": 18.18,
+          "avg_score": 33.18,
+          "last_played": "2025-09-26",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 4.0,
+            "interaction": 2.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "My Shelfie: The Dice Game",
+          "plays": 38,
+          "wins": 8,
+          "lasts": 11,
+          "avg_perf_pct": 45.61,
+          "win_rate_pct": 21.05,
+          "last_rate_pct": 28.95,
+          "avg_score": 54.76,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 1.0,
+            "avg_duration": 15.0
+          }
+        },
+        {
+          "game": "Parks",
+          "plays": 3,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 27.78,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 33.33,
+          "avg_score": 43.0,
+          "last_played": "2025-10-28",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pergola",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 0.0,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 100.0,
+          "avg_score": 58.0,
+          "last_played": "2025-09-27",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 0.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Pixies",
+          "plays": 55,
+          "wins": 6,
+          "lasts": 24,
+          "avg_perf_pct": 35.15,
+          "win_rate_pct": 10.91,
+          "last_rate_pct": 43.64,
+          "avg_score": 150.16,
+          "last_played": "2026-06-11",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 4.0,
+            "interaction": 3.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Point City",
+          "plays": 6,
+          "wins": 4,
+          "lasts": 1,
+          "avg_perf_pct": 77.78,
+          "win_rate_pct": 66.67,
+          "last_rate_pct": 16.67,
+          "avg_score": 38.5,
+          "last_played": "2026-11-23",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Point Salad",
+          "plays": 14,
+          "wins": 1,
+          "lasts": 2,
+          "avg_perf_pct": 48.81,
+          "win_rate_pct": 7.14,
+          "last_rate_pct": 14.29,
+          "avg_score": 51.14,
+          "last_played": "2025-11-24",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "Reforest",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 1,
+          "avg_perf_pct": 0.0,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 100.0,
+          "avg_score": 40.0,
+          "last_played": "2026-01-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 4.0,
+            "luck": 1.0,
+            "interaction": 2.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Sea Salt & Paper",
+          "plays": 1,
+          "wins": 0,
+          "lasts": 0,
+          "avg_perf_pct": 33.33,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 20.0,
+          "last_played": "2025-09-08",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Splendor",
+          "plays": 6,
+          "wins": 3,
+          "lasts": 0,
+          "avg_perf_pct": 72.22,
+          "win_rate_pct": 50.0,
+          "last_rate_pct": 0.0,
+          "avg_score": 5.33,
+          "last_played": "2026-10-30",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "Stella – Dixit Universe",
+          "plays": 29,
+          "wins": 5,
+          "lasts": 15,
+          "avg_perf_pct": 35.63,
+          "win_rate_pct": 17.24,
+          "last_rate_pct": 51.72,
+          "avg_score": 25.1,
+          "last_played": "2026-06-03",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 1.0,
+            "luck": 2.0,
+            "interaction": 4.0,
+            "avg_duration": 17.0
+          }
+        },
+        {
+          "game": "Summy",
+          "plays": 3,
+          "wins": 2,
+          "lasts": 1,
+          "avg_perf_pct": 66.67,
+          "win_rate_pct": 66.67,
+          "last_rate_pct": 33.33,
+          "avg_score": 151.0,
+          "last_played": "2026-11-19",
+          "attrs": {
+            "complexity": null,
+            "strategy": null,
+            "luck": null,
+            "interaction": null,
+            "avg_duration": null
+          }
+        },
+        {
+          "game": "The Vale of Eternity",
+          "plays": 72,
+          "wins": 7,
+          "lasts": 23,
+          "avg_perf_pct": 35.19,
+          "win_rate_pct": 9.72,
+          "last_rate_pct": 31.94,
+          "avg_score": 49.71,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 4.0,
+            "luck": 2.0,
+            "interaction": 2.0,
+            "avg_duration": 30.0
+          }
+        },
+        {
+          "game": "The White Castle",
+          "plays": 9,
+          "wins": 0,
+          "lasts": 5,
+          "avg_perf_pct": 18.52,
+          "win_rate_pct": 0.0,
+          "last_rate_pct": 55.56,
+          "avg_score": 23.22,
+          "last_played": "2026-06-05",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 5.0,
+            "luck": 1.0,
+            "interaction": 3.0,
+            "avg_duration": 60.0
+          }
+        },
+        {
+          "game": "Verso",
+          "plays": 9,
+          "wins": 3,
+          "lasts": 3,
+          "avg_perf_pct": 50.0,
+          "win_rate_pct": 33.33,
+          "last_rate_pct": 33.33,
+          "avg_score": 33.78,
+          "last_played": "2025-09-16",
+          "attrs": {
+            "complexity": 1.0,
+            "strategy": 2.0,
+            "luck": 3.0,
+            "interaction": 2.0,
+            "avg_duration": 14.0
+          }
+        },
+        {
+          "game": "Wingspan",
+          "plays": 28,
+          "wins": 4,
+          "lasts": 8,
+          "avg_perf_pct": 43.45,
+          "win_rate_pct": 14.29,
+          "last_rate_pct": 28.57,
+          "avg_score": 71.11,
+          "last_played": "2026-09-11",
+          "attrs": {
+            "complexity": 3.0,
+            "strategy": 3.0,
+            "luck": 3.0,
+            "interaction": 3.0,
+            "avg_duration": 35.0
+          }
+        },
+        {
+          "game": "YRO",
+          "plays": 217,
+          "wins": 61,
+          "lasts": 75,
+          "avg_perf_pct": 47.39,
+          "win_rate_pct": 28.11,
+          "last_rate_pct": 34.56,
+          "avg_score": 42.16,
+          "last_played": "2026-11-26",
+          "attrs": {
+            "complexity": 2.0,
+            "strategy": 3.0,
+            "luck": 2.0,
+            "interaction": 1.0,
+            "avg_duration": 6.0
+          }
+        }
+      ],
+      "outliers": {
+        "overperforming": [
+          {
+            "game": "Point City",
+            "plays": 6,
+            "actual_perf_pct": 77.8,
+            "expected_perf_pct": 47.8,
+            "residual_pct": 30.0,
+            "win_rate_pct": 66.7
+          },
+          {
+            "game": "Habitats",
+            "plays": 4,
+            "actual_perf_pct": 75.0,
+            "expected_perf_pct": 50.0,
+            "residual_pct": 25.0,
+            "win_rate_pct": 75.0
+          },
+          {
+            "game": "Splendor",
+            "plays": 6,
+            "actual_perf_pct": 72.2,
+            "expected_perf_pct": 47.8,
+            "residual_pct": 24.5,
+            "win_rate_pct": 50.0
+          }
+        ],
+        "underperforming": [
+          {
+            "game": "The White Castle",
+            "plays": 9,
+            "actual_perf_pct": 18.5,
+            "expected_perf_pct": 42.4,
+            "residual_pct": -23.9,
+            "win_rate_pct": 0.0
+          },
+          {
+            "game": "Parks",
+            "plays": 3,
+            "actual_perf_pct": 27.8,
+            "expected_perf_pct": 44.5,
+            "residual_pct": -16.7,
+            "win_rate_pct": 0.0
+          },
+          {
+            "game": "Bunny Kingdom",
+            "plays": 60,
+            "actual_perf_pct": 31.7,
+            "expected_perf_pct": 47.3,
+            "residual_pct": -15.6,
+            "win_rate_pct": 8.3
+          }
+        ]
+      },
+      "insights": [
+        "Nhạy nhất với Chiến thuật: thứ hạng có xu hướng tốt hơn khi chỉ số tăng (match-level ρ=+0.11, p=0.000, game-level ρ=+0.11).",
+        "Điểm sáng: nhóm Chiến thuật · Cao (4–5) đạt 50.2% perf (+2.4% vs TB 47.8%, 255 ván).",
+        "Dễ mất điểm: nhóm Tương tác · Cao (4–5) chỉ đạt 34.9% perf (-12.9% vs TB, 32 ván)."
+      ],
+      "windows": {
+        "all_time": {
+          "plays": 1051,
+          "games": 31,
+          "perf_pct": 47.77,
+          "perf_std_pct": 38.12,
+          "win_pct": 25.02,
+          "last_pct": 30.64
+        },
+        "last_90d": {
+          "plays": 263,
+          "games": 14,
+          "perf_pct": 50.57,
+          "perf_std_pct": 39.47,
+          "win_pct": 29.66,
+          "last_pct": 30.42
+        },
+        "last_30d": {
+          "plays": 89,
+          "games": 10,
+          "perf_pct": 58.24,
+          "perf_std_pct": 38.96,
+          "win_pct": 37.08,
+          "last_pct": 24.72
+        }
+      }
+    }
+  ],
+  "windows": {
+    "all_time": {
+      "blue8284": {
+        "username": "blue8284",
+        "display_name": "Xuân Đài",
+        "fav_color": "#04D9D9",
+        "total_plays": 1051,
+        "distinct_games": 31,
+        "table_mix": {
+          "p2": 3,
+          "p3": 352,
+          "p4": 694
+        },
+        "baseline_perf_pct": 47.77,
+        "perf_std_pct": 38.12,
+        "baseline_win_pct": 25.02,
+        "baseline_last_pct": 30.64,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 1010,
+            "n_games": 26,
+            "spearman_rho": 0.0378,
+            "spearman_p": 0.230343,
+            "pearson_r": 0.0391,
+            "pearson_p": 0.214714,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 1010,
+            "n_games": 26,
+            "spearman_rho": 0.1114,
+            "spearman_p": 0.00039,
+            "pearson_r": 0.1144,
+            "pearson_p": 0.000271,
+            "confidence": "good",
+            "signal": "positive"
+          },
+          "luck": {
+            "n_obs": 1010,
+            "n_games": 26,
+            "spearman_rho": -0.0597,
+            "spearman_p": 0.057832,
+            "pearson_r": -0.0698,
+            "pearson_p": 0.026557,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 1010,
+            "n_games": 26,
+            "spearman_rho": -0.0935,
+            "spearman_p": 0.002923,
+            "pearson_r": -0.0995,
+            "pearson_p": 0.001552,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 1024,
+            "n_games": 27,
+            "spearman_rho": -0.0804,
+            "spearman_p": 0.010088,
+            "pearson_r": -0.0995,
+            "pearson_p": 0.001434,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": -0.1594,
+            "spearman_p": 0.467508,
+            "pearson_r": -0.1769,
+            "pearson_p": 0.419463,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": 0.1057,
+            "spearman_p": 0.63124,
+            "pearson_r": 0.0645,
+            "pearson_p": 0.769976,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": 0.0876,
+            "spearman_p": 0.690936,
+            "pearson_r": 0.1032,
+            "pearson_p": 0.639306,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": -0.6093,
+            "spearman_p": 0.002029,
+            "pearson_r": -0.5874,
+            "pearson_p": 0.003207,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "avg_duration": {
+            "n_obs": 24,
+            "n_games": 24,
+            "spearman_rho": -0.4699,
+            "spearman_p": 0.020504,
+            "pearson_r": -0.5301,
+            "pearson_p": 0.007717,
+            "confidence": "good",
+            "signal": "negative"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 702,
+              "distinct_games": 19,
+              "avg_perf_pct": 46.63,
+              "win_rate_pct": 25.64,
+              "last_rate_pct": 33.9,
+              "delta_vs_baseline_pct": -1.14
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 308,
+              "distinct_games": 7,
+              "avg_perf_pct": 48.01,
+              "win_rate_pct": 21.43,
+              "last_rate_pct": 25.32,
+              "delta_vs_baseline_pct": 0.24
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 200,
+              "distinct_games": 8,
+              "avg_perf_pct": 38.5,
+              "win_rate_pct": 15.5,
+              "last_rate_pct": 41.0,
+              "delta_vs_baseline_pct": -9.27
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 555,
+              "distinct_games": 8,
+              "avg_perf_pct": 48.69,
+              "win_rate_pct": 28.29,
+              "last_rate_pct": 31.53,
+              "delta_vs_baseline_pct": 0.92
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 255,
+              "distinct_games": 10,
+              "avg_perf_pct": 50.2,
+              "win_rate_pct": 22.75,
+              "last_rate_pct": 23.14,
+              "delta_vs_baseline_pct": 2.43
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 546,
+              "distinct_games": 12,
+              "avg_perf_pct": 47.38,
+              "win_rate_pct": 23.81,
+              "last_rate_pct": 29.85,
+              "delta_vs_baseline_pct": -0.38
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 398,
+              "distinct_games": 12,
+              "avg_perf_pct": 47.78,
+              "win_rate_pct": 26.63,
+              "last_rate_pct": 31.91,
+              "delta_vs_baseline_pct": 0.01
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 66,
+              "distinct_games": 2,
+              "avg_perf_pct": 39.9,
+              "win_rate_pct": 15.15,
+              "last_rate_pct": 39.39,
+              "delta_vs_baseline_pct": -7.87
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 841,
+              "distinct_games": 17,
+              "avg_perf_pct": 48.9,
+              "win_rate_pct": 26.16,
+              "last_rate_pct": 29.37,
+              "delta_vs_baseline_pct": 1.13
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 137,
+              "distinct_games": 7,
+              "avg_perf_pct": 38.56,
+              "win_rate_pct": 15.33,
+              "last_rate_pct": 38.69,
+              "delta_vs_baseline_pct": -9.2
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 32,
+              "distinct_games": 2,
+              "avg_perf_pct": 34.9,
+              "win_rate_pct": 15.62,
+              "last_rate_pct": 50.0,
+              "delta_vs_baseline_pct": -12.87
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 337,
+              "distinct_games": 6,
+              "avg_perf_pct": 47.39,
+              "win_rate_pct": 25.52,
+              "last_rate_pct": 32.05,
+              "delta_vs_baseline_pct": -0.38
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 566,
+              "distinct_games": 15,
+              "avg_perf_pct": 49.53,
+              "win_rate_pct": 26.33,
+              "last_rate_pct": 28.45,
+              "delta_vs_baseline_pct": 1.76
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 121,
+              "distinct_games": 6,
+              "avg_perf_pct": 35.12,
+              "win_rate_pct": 10.74,
+              "last_rate_pct": 41.32,
+              "delta_vs_baseline_pct": -12.64
+            }
+          }
+        }
+      },
+      "hoaiphan0109": {
+        "username": "hoaiphan0109",
+        "display_name": "Hoài Phan",
+        "fav_color": "#F2B807",
+        "total_plays": 1040,
+        "distinct_games": 30,
+        "table_mix": {
+          "p2": 4,
+          "p3": 340,
+          "p4": 694
+        },
+        "baseline_perf_pct": 39.45,
+        "perf_std_pct": 37.12,
+        "baseline_win_pct": 18.27,
+        "baseline_last_pct": 39.23,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 1002,
+            "n_games": 26,
+            "spearman_rho": -0.1617,
+            "spearman_p": 0.0,
+            "pearson_r": -0.1639,
+            "pearson_p": 0.0,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "strategy": {
+            "n_obs": 1002,
+            "n_games": 26,
+            "spearman_rho": -0.1689,
+            "spearman_p": 0.0,
+            "pearson_r": -0.1762,
+            "pearson_p": 0.0,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "luck": {
+            "n_obs": 1002,
+            "n_games": 26,
+            "spearman_rho": 0.1386,
+            "spearman_p": 1.1e-05,
+            "pearson_r": 0.1478,
+            "pearson_p": 3e-06,
+            "confidence": "good",
+            "signal": "positive"
+          },
+          "interaction": {
+            "n_obs": 1002,
+            "n_games": 26,
+            "spearman_rho": 0.0878,
+            "spearman_p": 0.005427,
+            "pearson_r": 0.0967,
+            "pearson_p": 0.002171,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 1016,
+            "n_games": 27,
+            "spearman_rho": 0.0043,
+            "spearman_p": 0.892261,
+            "pearson_r": -0.0011,
+            "pearson_p": 0.972743,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 22,
+            "n_games": 22,
+            "spearman_rho": -0.5264,
+            "spearman_p": 0.011842,
+            "pearson_r": -0.5444,
+            "pearson_p": 0.008802,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "strategy": {
+            "n_obs": 22,
+            "n_games": 22,
+            "spearman_rho": -0.7614,
+            "spearman_p": 3.9e-05,
+            "pearson_r": -0.7459,
+            "pearson_p": 6.8e-05,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "luck": {
+            "n_obs": 22,
+            "n_games": 22,
+            "spearman_rho": 0.5699,
+            "spearman_p": 0.005627,
+            "pearson_r": 0.5832,
+            "pearson_p": 0.004386,
+            "confidence": "good",
+            "signal": "positive"
+          },
+          "interaction": {
+            "n_obs": 22,
+            "n_games": 22,
+            "spearman_rho": 0.2402,
+            "spearman_p": 0.281621,
+            "pearson_r": 0.3006,
+            "pearson_p": 0.174112,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": -0.3215,
+            "spearman_p": 0.134713,
+            "pearson_r": -0.3796,
+            "pearson_p": 0.07405,
+            "confidence": "good",
+            "signal": "lean_negative"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 700,
+              "distinct_games": 19,
+              "avg_perf_pct": 42.79,
+              "win_rate_pct": 22.0,
+              "last_rate_pct": 36.86,
+              "delta_vs_baseline_pct": 3.34
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 302,
+              "distinct_games": 7,
+              "avg_perf_pct": 32.26,
+              "win_rate_pct": 10.26,
+              "last_rate_pct": 43.71,
+              "delta_vs_baseline_pct": -7.19
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 201,
+              "distinct_games": 8,
+              "avg_perf_pct": 48.01,
+              "win_rate_pct": 21.89,
+              "last_rate_pct": 29.35,
+              "delta_vs_baseline_pct": 8.56
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 552,
+              "distinct_games": 8,
+              "avg_perf_pct": 40.84,
+              "win_rate_pct": 21.92,
+              "last_rate_pct": 39.67,
+              "delta_vs_baseline_pct": 1.39
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 249,
+              "distinct_games": 10,
+              "avg_perf_pct": 30.12,
+              "win_rate_pct": 8.03,
+              "last_rate_pct": 44.98,
+              "delta_vs_baseline_pct": -9.33
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 534,
+              "distinct_games": 12,
+              "avg_perf_pct": 36.19,
+              "win_rate_pct": 15.17,
+              "last_rate_pct": 41.2,
+              "delta_vs_baseline_pct": -3.26
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 401,
+              "distinct_games": 12,
+              "avg_perf_pct": 42.48,
+              "win_rate_pct": 22.69,
+              "last_rate_pct": 38.15,
+              "delta_vs_baseline_pct": 3.03
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 67,
+              "distinct_games": 2,
+              "avg_perf_pct": 49.75,
+              "win_rate_pct": 19.4,
+              "last_rate_pct": 25.37,
+              "delta_vs_baseline_pct": 10.3
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 835,
+              "distinct_games": 17,
+              "avg_perf_pct": 38.39,
+              "win_rate_pct": 18.44,
+              "last_rate_pct": 40.72,
+              "delta_vs_baseline_pct": -1.05
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 137,
+              "distinct_games": 7,
+              "avg_perf_pct": 42.58,
+              "win_rate_pct": 16.79,
+              "last_rate_pct": 32.12,
+              "delta_vs_baseline_pct": 3.13
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 30,
+              "distinct_games": 2,
+              "avg_perf_pct": 60.0,
+              "win_rate_pct": 26.67,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": 20.55
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 334,
+              "distinct_games": 6,
+              "avg_perf_pct": 41.0,
+              "win_rate_pct": 21.26,
+              "last_rate_pct": 38.32,
+              "delta_vs_baseline_pct": 1.55
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 563,
+              "distinct_games": 15,
+              "avg_perf_pct": 39.85,
+              "win_rate_pct": 17.94,
+              "last_rate_pct": 38.9,
+              "delta_vs_baseline_pct": 0.4
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 119,
+              "distinct_games": 6,
+              "avg_perf_pct": 34.45,
+              "win_rate_pct": 12.61,
+              "last_rate_pct": 41.18,
+              "delta_vs_baseline_pct": -4.99
+            }
+          }
+        }
+      },
+      "tuanhuytruong13": {
+        "username": "tuanhuytruong13",
+        "display_name": "Tuấn Huy",
+        "fav_color": "#6CA907",
+        "total_plays": 1068,
+        "distinct_games": 31,
+        "table_mix": {
+          "p2": 7,
+          "p3": 365,
+          "p4": 694
+        },
+        "baseline_perf_pct": 60.66,
+        "perf_std_pct": 37.5,
+        "baseline_win_pct": 38.76,
+        "baseline_last_pct": 20.04,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 1027,
+            "n_games": 26,
+            "spearman_rho": 0.023,
+            "spearman_p": 0.461599,
+            "pearson_r": 0.0268,
+            "pearson_p": 0.390113,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 1027,
+            "n_games": 26,
+            "spearman_rho": 0.0165,
+            "spearman_p": 0.597509,
+            "pearson_r": 0.0149,
+            "pearson_p": 0.632316,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 1027,
+            "n_games": 26,
+            "spearman_rho": -0.031,
+            "spearman_p": 0.320697,
+            "pearson_r": -0.0421,
+            "pearson_p": 0.177818,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 1027,
+            "n_games": 26,
+            "spearman_rho": -0.0095,
+            "spearman_p": 0.760493,
+            "pearson_r": -0.0131,
+            "pearson_p": 0.674598,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 1041,
+            "n_games": 27,
+            "spearman_rho": 0.0398,
+            "spearman_p": 0.198985,
+            "pearson_r": 0.0613,
+            "pearson_p": 0.047958,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": 0.257,
+            "spearman_p": 0.236498,
+            "pearson_r": 0.1563,
+            "pearson_p": 0.476474,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": 0.4835,
+            "spearman_p": 0.019416,
+            "pearson_r": 0.5353,
+            "pearson_p": 0.008485,
+            "confidence": "good",
+            "signal": "positive"
+          },
+          "luck": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": -0.3667,
+            "spearman_p": 0.085218,
+            "pearson_r": -0.4713,
+            "pearson_p": 0.023197,
+            "confidence": "good",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 23,
+            "n_games": 23,
+            "spearman_rho": 0.104,
+            "spearman_p": 0.636885,
+            "pearson_r": 0.1087,
+            "pearson_p": 0.621448,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 24,
+            "n_games": 24,
+            "spearman_rho": 0.4499,
+            "spearman_p": 0.027403,
+            "pearson_r": 0.4569,
+            "pearson_p": 0.024811,
+            "confidence": "good",
+            "signal": "positive"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 717,
+              "distinct_games": 19,
+              "avg_perf_pct": 60.74,
+              "win_rate_pct": 39.33,
+              "last_rate_pct": 20.64,
+              "delta_vs_baseline_pct": 0.08
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 310,
+              "distinct_games": 7,
+              "avg_perf_pct": 61.93,
+              "win_rate_pct": 38.06,
+              "last_rate_pct": 16.13,
+              "delta_vs_baseline_pct": 1.27
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 208,
+              "distinct_games": 8,
+              "avg_perf_pct": 61.22,
+              "win_rate_pct": 38.46,
+              "last_rate_pct": 20.19,
+              "delta_vs_baseline_pct": 0.56
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 562,
+              "distinct_games": 8,
+              "avg_perf_pct": 60.05,
+              "win_rate_pct": 38.43,
+              "last_rate_pct": 20.82,
+              "delta_vs_baseline_pct": -0.61
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 257,
+              "distinct_games": 10,
+              "avg_perf_pct": 63.29,
+              "win_rate_pct": 40.47,
+              "last_rate_pct": 15.18,
+              "delta_vs_baseline_pct": 2.64
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 548,
+              "distinct_games": 12,
+              "avg_perf_pct": 62.47,
+              "win_rate_pct": 39.6,
+              "last_rate_pct": 16.79,
+              "delta_vs_baseline_pct": 1.81
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 410,
+              "distinct_games": 12,
+              "avg_perf_pct": 59.84,
+              "win_rate_pct": 38.29,
+              "last_rate_pct": 21.71,
+              "delta_vs_baseline_pct": -0.82
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 69,
+              "distinct_games": 2,
+              "avg_perf_pct": 57.73,
+              "win_rate_pct": 37.68,
+              "last_rate_pct": 24.64,
+              "delta_vs_baseline_pct": -2.93
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 855,
+              "distinct_games": 17,
+              "avg_perf_pct": 60.39,
+              "win_rate_pct": 38.6,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": -0.27
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 140,
+              "distinct_games": 7,
+              "avg_perf_pct": 67.26,
+              "win_rate_pct": 45.0,
+              "last_rate_pct": 12.86,
+              "delta_vs_baseline_pct": 6.61
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 32,
+              "distinct_games": 2,
+              "avg_perf_pct": 53.12,
+              "win_rate_pct": 21.88,
+              "last_rate_pct": 28.12,
+              "delta_vs_baseline_pct": -7.53
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 344,
+              "distinct_games": 6,
+              "avg_perf_pct": 62.59,
+              "win_rate_pct": 40.99,
+              "last_rate_pct": 18.31,
+              "delta_vs_baseline_pct": 1.93
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 576,
+              "distinct_games": 15,
+              "avg_perf_pct": 56.77,
+              "win_rate_pct": 34.55,
+              "last_rate_pct": 22.92,
+              "delta_vs_baseline_pct": -3.89
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 121,
+              "distinct_games": 6,
+              "avg_perf_pct": 76.45,
+              "win_rate_pct": 53.72,
+              "last_rate_pct": 5.79,
+              "delta_vs_baseline_pct": 15.79
+            }
+          }
+        }
+      },
+      "vannguyen123": {
+        "username": "vannguyen123",
+        "display_name": "Thuỳ Vân",
+        "fav_color": "#BF1B1B",
+        "total_plays": 734,
+        "distinct_games": 27,
+        "table_mix": {
+          "p2": 0,
+          "p3": 38,
+          "p4": 694
+        },
+        "baseline_perf_pct": 55.34,
+        "perf_std_pct": 35.85,
+        "baseline_win_pct": 28.2,
+        "baseline_last_pct": 19.35,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 711,
+            "n_games": 24,
+            "spearman_rho": 0.078,
+            "spearman_p": 0.03761,
+            "pearson_r": 0.0775,
+            "pearson_p": 0.038921,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 711,
+            "n_games": 24,
+            "spearman_rho": -0.0008,
+            "spearman_p": 0.982599,
+            "pearson_r": -0.0066,
+            "pearson_p": 0.860531,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 711,
+            "n_games": 24,
+            "spearman_rho": -0.0215,
+            "spearman_p": 0.567169,
+            "pearson_r": -0.0031,
+            "pearson_p": 0.933357,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 711,
+            "n_games": 24,
+            "spearman_rho": 0.0677,
+            "spearman_p": 0.071286,
+            "pearson_r": 0.0739,
+            "pearson_p": 0.048836,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 725,
+            "n_games": 25,
+            "spearman_rho": 0.0742,
+            "spearman_p": 0.045673,
+            "pearson_r": 0.064,
+            "pearson_p": 0.085238,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 19,
+            "n_games": 19,
+            "spearman_rho": 0.4072,
+            "spearman_p": 0.083558,
+            "pearson_r": 0.3877,
+            "pearson_p": 0.101028,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 19,
+            "n_games": 19,
+            "spearman_rho": -0.091,
+            "spearman_p": 0.710935,
+            "pearson_r": -0.2344,
+            "pearson_p": 0.334063,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 19,
+            "n_games": 19,
+            "spearman_rho": -0.2767,
+            "spearman_p": 0.251433,
+            "pearson_r": 0.0193,
+            "pearson_p": 0.937499,
+            "confidence": "good",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 19,
+            "n_games": 19,
+            "spearman_rho": 0.2769,
+            "spearman_p": 0.25105,
+            "pearson_r": 0.3653,
+            "pearson_p": 0.124073,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 20,
+            "n_games": 20,
+            "spearman_rho": 0.2047,
+            "spearman_p": 0.386563,
+            "pearson_r": 0.2846,
+            "pearson_p": 0.223868,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 403,
+              "distinct_games": 17,
+              "avg_perf_pct": 53.06,
+              "win_rate_pct": 26.55,
+              "last_rate_pct": 21.84,
+              "delta_vs_baseline_pct": -2.28
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 308,
+              "distinct_games": 7,
+              "avg_perf_pct": 58.55,
+              "win_rate_pct": 30.84,
+              "last_rate_pct": 16.56,
+              "delta_vs_baseline_pct": 3.21
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 198,
+              "distinct_games": 8,
+              "avg_perf_pct": 56.65,
+              "win_rate_pct": 27.78,
+              "last_rate_pct": 17.68,
+              "delta_vs_baseline_pct": 1.31
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 263,
+              "distinct_games": 6,
+              "avg_perf_pct": 53.42,
+              "win_rate_pct": 27.38,
+              "last_rate_pct": 20.91,
+              "delta_vs_baseline_pct": -1.91
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 250,
+              "distinct_games": 10,
+              "avg_perf_pct": 56.6,
+              "win_rate_pct": 30.0,
+              "last_rate_pct": 19.6,
+              "delta_vs_baseline_pct": 1.26
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 407,
+              "distinct_games": 12,
+              "avg_perf_pct": 56.8,
+              "win_rate_pct": 29.73,
+              "last_rate_pct": 19.16,
+              "delta_vs_baseline_pct": 1.46
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 235,
+              "distinct_games": 10,
+              "avg_perf_pct": 52.77,
+              "win_rate_pct": 25.96,
+              "last_rate_pct": 20.85,
+              "delta_vs_baseline_pct": -2.57
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 69,
+              "distinct_games": 2,
+              "avg_perf_pct": 56.52,
+              "win_rate_pct": 28.99,
+              "last_rate_pct": 17.39,
+              "delta_vs_baseline_pct": 1.19
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 539,
+              "distinct_games": 15,
+              "avg_perf_pct": 55.23,
+              "win_rate_pct": 28.94,
+              "last_rate_pct": 19.67,
+              "delta_vs_baseline_pct": -0.11
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 140,
+              "distinct_games": 7,
+              "avg_perf_pct": 53.81,
+              "win_rate_pct": 23.57,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": -1.53
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 32,
+              "distinct_games": 2,
+              "avg_perf_pct": 66.15,
+              "win_rate_pct": 40.62,
+              "last_rate_pct": 15.62,
+              "delta_vs_baseline_pct": 10.81
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 200,
+              "distinct_games": 6,
+              "avg_perf_pct": 49.75,
+              "win_rate_pct": 23.5,
+              "last_rate_pct": 24.0,
+              "delta_vs_baseline_pct": -5.59
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 404,
+              "distinct_games": 13,
+              "avg_perf_pct": 58.17,
+              "win_rate_pct": 32.43,
+              "last_rate_pct": 18.32,
+              "delta_vs_baseline_pct": 2.83
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 121,
+              "distinct_games": 6,
+              "avg_perf_pct": 55.92,
+              "win_rate_pct": 23.97,
+              "last_rate_pct": 14.88,
+              "delta_vs_baseline_pct": 0.59
+            }
+          }
+        }
+      }
+    },
+    "last_90d": {
+      "blue8284": {
+        "username": "blue8284",
+        "display_name": "Xuân Đài",
+        "fav_color": "#04D9D9",
+        "total_plays": 263,
+        "distinct_games": 14,
+        "table_mix": {
+          "p2": 3,
+          "p3": 142,
+          "p4": 118
+        },
+        "baseline_perf_pct": 50.57,
+        "perf_std_pct": 39.47,
+        "baseline_win_pct": 29.66,
+        "baseline_last_pct": 30.42,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": 0.0508,
+            "spearman_p": 0.451794,
+            "pearson_r": 0.0498,
+            "pearson_p": 0.460004,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": 0.1227,
+            "spearman_p": 0.067967,
+            "pearson_r": 0.1369,
+            "pearson_p": 0.041552,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "luck": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.1259,
+            "spearman_p": 0.061125,
+            "pearson_r": -0.1271,
+            "pearson_p": 0.058605,
+            "confidence": "good",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.0532,
+            "spearman_p": 0.430208,
+            "pearson_r": -0.0603,
+            "pearson_p": 0.37143,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 236,
+            "n_games": 10,
+            "spearman_rho": -0.0239,
+            "spearman_p": 0.714804,
+            "pearson_r": -0.0621,
+            "pearson_p": 0.341913,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": 0.1443,
+            "spearman_p": 0.757509,
+            "pearson_r": 0.3398,
+            "pearson_p": 0.455812,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": 0.5123,
+            "spearman_p": 0.239805,
+            "pearson_r": 0.7716,
+            "pearson_p": 0.042136,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "luck": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.4629,
+            "spearman_p": 0.295559,
+            "pearson_r": -0.6428,
+            "pearson_p": 0.119452,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.1443,
+            "spearman_p": 0.757509,
+            "pearson_r": 0.0011,
+            "pearson_p": 0.998165,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 8,
+            "n_games": 8,
+            "spearman_rho": -0.4566,
+            "spearman_p": 0.255411,
+            "pearson_r": -0.5712,
+            "pearson_p": 0.139175,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 5,
+              "avg_perf_pct": 46.97,
+              "win_rate_pct": 28.34,
+              "last_rate_pct": 36.36,
+              "delta_vs_baseline_pct": -3.6
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 4,
+              "avg_perf_pct": 52.38,
+              "win_rate_pct": 22.86,
+              "last_rate_pct": 17.14,
+              "delta_vs_baseline_pct": 1.81
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 5,
+              "distinct_games": 1,
+              "avg_perf_pct": 13.33,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 80.0,
+              "delta_vs_baseline_pct": -37.24
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 187,
+              "distinct_games": 6,
+              "avg_perf_pct": 47.5,
+              "win_rate_pct": 28.34,
+              "last_rate_pct": 35.29,
+              "delta_vs_baseline_pct": -3.07
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 30,
+              "distinct_games": 2,
+              "avg_perf_pct": 55.56,
+              "win_rate_pct": 26.67,
+              "last_rate_pct": 13.33,
+              "delta_vs_baseline_pct": 4.99
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 4,
+              "avg_perf_pct": 48.93,
+              "win_rate_pct": 27.81,
+              "last_rate_pct": 31.02,
+              "delta_vs_baseline_pct": -1.64
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 5,
+              "avg_perf_pct": 41.9,
+              "win_rate_pct": 25.71,
+              "last_rate_pct": 45.71,
+              "delta_vs_baseline_pct": -8.67
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 221,
+              "distinct_games": 8,
+              "avg_perf_pct": 48.04,
+              "win_rate_pct": 27.6,
+              "last_rate_pct": 33.03,
+              "delta_vs_baseline_pct": -2.53
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 1,
+              "distinct_games": 1,
+              "avg_perf_pct": 0.0,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 100.0,
+              "delta_vs_baseline_pct": -50.57
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 157,
+              "distinct_games": 2,
+              "avg_perf_pct": 47.66,
+              "win_rate_pct": 28.03,
+              "last_rate_pct": 34.39,
+              "delta_vs_baseline_pct": -2.91
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 73,
+              "distinct_games": 6,
+              "avg_perf_pct": 52.05,
+              "win_rate_pct": 26.03,
+              "last_rate_pct": 24.66,
+              "delta_vs_baseline_pct": 1.48
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 6,
+              "distinct_games": 2,
+              "avg_perf_pct": 11.11,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 83.33,
+              "delta_vs_baseline_pct": -39.46
+            }
+          }
+        }
+      },
+      "hoaiphan0109": {
+        "username": "hoaiphan0109",
+        "display_name": "Hoài Phan",
+        "fav_color": "#F2B807",
+        "total_plays": 260,
+        "distinct_games": 13,
+        "table_mix": {
+          "p2": 0,
+          "p3": 142,
+          "p4": 118
+        },
+        "baseline_perf_pct": 39.04,
+        "perf_std_pct": 37.36,
+        "baseline_win_pct": 18.85,
+        "baseline_last_pct": 40.0,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.1515,
+            "spearman_p": 0.023955,
+            "pearson_r": -0.1608,
+            "pearson_p": 0.016511,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "strategy": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.1391,
+            "spearman_p": 0.038379,
+            "pearson_r": -0.1385,
+            "pearson_p": 0.039218,
+            "confidence": "good",
+            "signal": "negative"
+          },
+          "luck": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": 0.1612,
+            "spearman_p": 0.01621,
+            "pearson_r": 0.1707,
+            "pearson_p": 0.010819,
+            "confidence": "good",
+            "signal": "positive"
+          },
+          "interaction": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": 0.0622,
+            "spearman_p": 0.356672,
+            "pearson_r": 0.0616,
+            "pearson_p": 0.360943,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 236,
+            "n_games": 10,
+            "spearman_rho": 0.0151,
+            "spearman_p": 0.817568,
+            "pearson_r": 0.0235,
+            "pearson_p": 0.718929,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.5774,
+            "spearman_p": 0.174688,
+            "pearson_r": -0.7148,
+            "pearson_p": 0.071035,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "strategy": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.5714,
+            "spearman_p": 0.180248,
+            "pearson_r": -0.56,
+            "pearson_p": 0.191116,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "luck": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": 0.7329,
+            "spearman_p": 0.06093,
+            "pearson_r": 0.662,
+            "pearson_p": 0.105213,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "interaction": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": 0.433,
+            "spearman_p": 0.331827,
+            "pearson_r": 0.2111,
+            "pearson_p": 0.649595,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 8,
+            "n_games": 8,
+            "spearman_rho": 0.1142,
+            "spearman_p": 0.787815,
+            "pearson_r": 0.0666,
+            "pearson_p": 0.875538,
+            "confidence": "moderate",
+            "signal": "neutral"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 5,
+              "avg_perf_pct": 42.34,
+              "win_rate_pct": 22.99,
+              "last_rate_pct": 36.36,
+              "delta_vs_baseline_pct": 3.3
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 4,
+              "avg_perf_pct": 25.71,
+              "win_rate_pct": 2.86,
+              "last_rate_pct": 51.43,
+              "delta_vs_baseline_pct": -13.32
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 5,
+              "distinct_games": 1,
+              "avg_perf_pct": 40.0,
+              "win_rate_pct": 20.0,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": 0.96
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 187,
+              "distinct_games": 6,
+              "avg_perf_pct": 42.34,
+              "win_rate_pct": 22.99,
+              "last_rate_pct": 36.36,
+              "delta_vs_baseline_pct": 3.3
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 30,
+              "distinct_games": 2,
+              "avg_perf_pct": 23.33,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 56.67,
+              "delta_vs_baseline_pct": -15.71
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 4,
+              "avg_perf_pct": 37.17,
+              "win_rate_pct": 17.65,
+              "last_rate_pct": 42.25,
+              "delta_vs_baseline_pct": -1.87
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 5,
+              "avg_perf_pct": 53.33,
+              "win_rate_pct": 31.43,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": 14.29
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 221,
+              "distinct_games": 8,
+              "avg_perf_pct": 39.74,
+              "win_rate_pct": 19.91,
+              "last_rate_pct": 38.91,
+              "delta_vs_baseline_pct": 0.71
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 1,
+              "distinct_games": 1,
+              "avg_perf_pct": 33.33,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": -5.71
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 157,
+              "distinct_games": 2,
+              "avg_perf_pct": 39.81,
+              "win_rate_pct": 21.02,
+              "last_rate_pct": 39.49,
+              "delta_vs_baseline_pct": 0.77
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 73,
+              "distinct_games": 6,
+              "avg_perf_pct": 39.27,
+              "win_rate_pct": 16.44,
+              "last_rate_pct": 39.73,
+              "delta_vs_baseline_pct": 0.23
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 6,
+              "distinct_games": 2,
+              "avg_perf_pct": 38.89,
+              "win_rate_pct": 16.67,
+              "last_rate_pct": 16.67,
+              "delta_vs_baseline_pct": -0.15
+            }
+          }
+        }
+      },
+      "tuanhuytruong13": {
+        "username": "tuanhuytruong13",
+        "display_name": "Tuấn Huy",
+        "fav_color": "#6CA907",
+        "total_plays": 263,
+        "distinct_games": 14,
+        "table_mix": {
+          "p2": 3,
+          "p3": 142,
+          "p4": 118
+        },
+        "baseline_perf_pct": 57.86,
+        "perf_std_pct": 39.24,
+        "baseline_win_pct": 39.16,
+        "baseline_last_pct": 23.57,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.0388,
+            "spearman_p": 0.565438,
+            "pearson_r": -0.0359,
+            "pearson_p": 0.595104,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.0461,
+            "spearman_p": 0.494168,
+            "pearson_r": -0.0637,
+            "pearson_p": 0.344731,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": 0.0192,
+            "spearman_p": 0.775589,
+            "pearson_r": 0.0101,
+            "pearson_p": 0.881154,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 222,
+            "n_games": 9,
+            "spearman_rho": -0.0238,
+            "spearman_p": 0.7246,
+            "pearson_r": -0.0299,
+            "pearson_p": 0.657765,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 236,
+            "n_games": 10,
+            "spearman_rho": -0.0662,
+            "spearman_p": 0.311497,
+            "pearson_r": -0.044,
+            "pearson_p": 0.501231,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.1443,
+            "spearman_p": 0.757509,
+            "pearson_r": -0.1779,
+            "pearson_p": 0.702735,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.0394,
+            "spearman_p": 0.933155,
+            "pearson_r": -0.1424,
+            "pearson_p": 0.760654,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": 0.1929,
+            "spearman_p": 0.678615,
+            "pearson_r": 0.1927,
+            "pearson_p": 0.678982,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 7,
+            "n_games": 7,
+            "spearman_rho": -0.1443,
+            "spearman_p": 0.757509,
+            "pearson_r": -0.1428,
+            "pearson_p": 0.760014,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 8,
+            "n_games": 8,
+            "spearman_rho": 0.5073,
+            "spearman_p": 0.199359,
+            "pearson_r": 0.4201,
+            "pearson_p": 0.300035,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 5,
+              "avg_perf_pct": 59.98,
+              "win_rate_pct": 40.64,
+              "last_rate_pct": 20.32,
+              "delta_vs_baseline_pct": 2.12
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 4,
+              "avg_perf_pct": 56.19,
+              "win_rate_pct": 37.14,
+              "last_rate_pct": 22.86,
+              "delta_vs_baseline_pct": -1.67
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 5,
+              "distinct_games": 1,
+              "avg_perf_pct": 66.67,
+              "win_rate_pct": 40.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 8.81
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 187,
+              "distinct_games": 6,
+              "avg_perf_pct": 59.63,
+              "win_rate_pct": 40.64,
+              "last_rate_pct": 21.39,
+              "delta_vs_baseline_pct": 1.77
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 30,
+              "distinct_games": 2,
+              "avg_perf_pct": 56.67,
+              "win_rate_pct": 36.67,
+              "last_rate_pct": 20.0,
+              "delta_vs_baseline_pct": -1.19
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 187,
+              "distinct_games": 4,
+              "avg_perf_pct": 60.34,
+              "win_rate_pct": 40.11,
+              "last_rate_pct": 18.72,
+              "delta_vs_baseline_pct": 2.48
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 5,
+              "avg_perf_pct": 54.29,
+              "win_rate_pct": 40.0,
+              "last_rate_pct": 31.43,
+              "delta_vs_baseline_pct": -3.57
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 221,
+              "distinct_games": 8,
+              "avg_perf_pct": 59.2,
+              "win_rate_pct": 39.82,
+              "last_rate_pct": 20.81,
+              "delta_vs_baseline_pct": 1.34
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 1,
+              "distinct_games": 1,
+              "avg_perf_pct": 100.0,
+              "win_rate_pct": 100.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 42.14
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 157,
+              "distinct_games": 2,
+              "avg_perf_pct": 61.04,
+              "win_rate_pct": 40.76,
+              "last_rate_pct": 18.47,
+              "delta_vs_baseline_pct": 3.18
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 73,
+              "distinct_games": 6,
+              "avg_perf_pct": 53.42,
+              "win_rate_pct": 36.99,
+              "last_rate_pct": 28.77,
+              "delta_vs_baseline_pct": -4.43
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 6,
+              "distinct_games": 2,
+              "avg_perf_pct": 72.22,
+              "win_rate_pct": 50.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 14.36
+            }
+          }
+        }
+      },
+      "vannguyen123": {
+        "username": "vannguyen123",
+        "display_name": "Thuỳ Vân",
+        "fav_color": "#BF1B1B",
+        "total_plays": 118,
+        "distinct_games": 10,
+        "table_mix": {
+          "p2": 0,
+          "p3": 0,
+          "p4": 118
+        },
+        "baseline_perf_pct": 57.06,
+        "perf_std_pct": 35.01,
+        "baseline_win_pct": 28.81,
+        "baseline_last_pct": 16.1,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 95,
+            "n_games": 7,
+            "spearman_rho": 0.1541,
+            "spearman_p": 0.135984,
+            "pearson_r": 0.1605,
+            "pearson_p": 0.120138,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 95,
+            "n_games": 7,
+            "spearman_rho": 0.0358,
+            "spearman_p": 0.730576,
+            "pearson_r": 0.0266,
+            "pearson_p": 0.798361,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 95,
+            "n_games": 7,
+            "spearman_rho": 0.0305,
+            "spearman_p": 0.768867,
+            "pearson_r": 0.0329,
+            "pearson_p": 0.751725,
+            "confidence": "good",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 95,
+            "n_games": 7,
+            "spearman_rho": 0.157,
+            "spearman_p": 0.128553,
+            "pearson_r": 0.1517,
+            "pearson_p": 0.142309,
+            "confidence": "good",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 109,
+            "n_games": 8,
+            "spearman_rho": 0.1708,
+            "spearman_p": 0.075793,
+            "pearson_r": 0.1798,
+            "pearson_p": 0.061434,
+            "confidence": "good",
+            "signal": "lean_positive"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.0,
+            "spearman_p": 1.0,
+            "pearson_r": 0.1682,
+            "pearson_p": 0.786882,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.4104,
+            "spearman_p": 0.492536,
+            "pearson_r": -0.4229,
+            "pearson_p": 0.478016,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "luck": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.6708,
+            "spearman_p": 0.21517,
+            "pearson_r": 0.6247,
+            "pearson_p": 0.259936,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "interaction": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.2887,
+            "spearman_p": 0.637618,
+            "pearson_r": 0.5464,
+            "pearson_p": 0.340715,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 6,
+            "n_games": 6,
+            "spearman_rho": 0.6957,
+            "spearman_p": 0.124789,
+            "pearson_r": 0.5009,
+            "pearson_p": 0.311522,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 60,
+              "distinct_games": 3,
+              "avg_perf_pct": 53.89,
+              "win_rate_pct": 26.67,
+              "last_rate_pct": 21.67,
+              "delta_vs_baseline_pct": -3.17
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 35,
+              "distinct_games": 4,
+              "avg_perf_pct": 65.71,
+              "win_rate_pct": 37.14,
+              "last_rate_pct": 8.57,
+              "delta_vs_baseline_pct": 8.65
+            }
+          },
+          "strategy": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 5,
+              "distinct_games": 1,
+              "avg_perf_pct": 80.0,
+              "win_rate_pct": 40.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 22.94
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 60,
+              "distinct_games": 4,
+              "avg_perf_pct": 53.33,
+              "win_rate_pct": 26.67,
+              "last_rate_pct": 21.67,
+              "delta_vs_baseline_pct": -3.73
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 30,
+              "distinct_games": 2,
+              "avg_perf_pct": 64.44,
+              "win_rate_pct": 36.67,
+              "last_rate_pct": 10.0,
+              "delta_vs_baseline_pct": 7.38
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 88,
+              "distinct_games": 4,
+              "avg_perf_pct": 57.58,
+              "win_rate_pct": 30.68,
+              "last_rate_pct": 17.05,
+              "delta_vs_baseline_pct": 0.51
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 7,
+              "distinct_games": 3,
+              "avg_perf_pct": 66.67,
+              "win_rate_pct": 28.57,
+              "last_rate_pct": 14.29,
+              "delta_vs_baseline_pct": 9.6
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 94,
+              "distinct_games": 6,
+              "avg_perf_pct": 58.16,
+              "win_rate_pct": 30.85,
+              "last_rate_pct": 17.02,
+              "delta_vs_baseline_pct": 1.09
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 1,
+              "distinct_games": 1,
+              "avg_perf_pct": 66.67,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 9.6
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 58,
+              "distinct_games": 2,
+              "avg_perf_pct": 54.02,
+              "win_rate_pct": 27.59,
+              "last_rate_pct": 20.69,
+              "delta_vs_baseline_pct": -3.04
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 45,
+              "distinct_games": 4,
+              "avg_perf_pct": 60.74,
+              "win_rate_pct": 35.56,
+              "last_rate_pct": 11.11,
+              "delta_vs_baseline_pct": 3.68
+            },
+            "high": {
+              "label": "Dài (>30p)",
+              "plays": 6,
+              "distinct_games": 2,
+              "avg_perf_pct": 77.78,
+              "win_rate_pct": 33.33,
+              "last_rate_pct": 0.0,
+              "delta_vs_baseline_pct": 20.72
+            }
+          }
+        }
+      }
+    },
+    "last_30d": {
+      "blue8284": {
+        "username": "blue8284",
+        "display_name": "Xuân Đài",
+        "fav_color": "#04D9D9",
+        "total_plays": 89,
+        "distinct_games": 10,
+        "table_mix": {
+          "p2": 3,
+          "p3": 46,
+          "p4": 40
+        },
+        "baseline_perf_pct": 58.24,
+        "perf_std_pct": 38.96,
+        "baseline_win_pct": 37.08,
+        "baseline_last_pct": 24.72,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.0281,
+            "spearman_p": 0.822922,
+            "pearson_r": 0.0198,
+            "pearson_p": 0.874525,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.044,
+            "spearman_p": 0.725814,
+            "pearson_r": 0.0649,
+            "pearson_p": 0.604868,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.18,
+            "spearman_p": 0.148001,
+            "pearson_r": -0.1702,
+            "pearson_p": 0.171974,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.2147,
+            "spearman_p": 0.083426,
+            "pearson_r": -0.209,
+            "pearson_p": 0.092162,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "avg_duration": {
+            "n_obs": 71,
+            "n_games": 6,
+            "spearman_rho": -0.0683,
+            "spearman_p": 0.57127,
+            "pearson_r": -0.079,
+            "pearson_p": 0.512516,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.2887,
+            "spearman_p": 0.637618,
+            "pearson_r": 0.2205,
+            "pearson_p": 0.72153,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.4472,
+            "spearman_p": 0.450185,
+            "pearson_r": 0.4261,
+            "pearson_p": 0.474364,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "luck": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.7379,
+            "spearman_p": 0.154619,
+            "pearson_r": -0.6448,
+            "pearson_p": 0.240137,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "interaction": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.866,
+            "spearman_p": 0.057669,
+            "pearson_r": -0.7644,
+            "pearson_p": 0.132309,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "avg_duration": {
+            "n_obs": 6,
+            "n_games": 6,
+            "spearman_rho": -0.3719,
+            "spearman_p": 0.46791,
+            "pearson_r": -0.3399,
+            "pearson_p": 0.50985,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 52.88,
+              "win_rate_pct": 32.69,
+              "last_rate_pct": 30.77,
+              "delta_vs_baseline_pct": -5.36
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 54.76,
+              "win_rate_pct": 21.43,
+              "last_rate_pct": 21.43,
+              "delta_vs_baseline_pct": -3.48
+            }
+          },
+          "strategy": {
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 52.88,
+              "win_rate_pct": 32.69,
+              "last_rate_pct": 30.77,
+              "delta_vs_baseline_pct": -5.36
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 54.76,
+              "win_rate_pct": 21.43,
+              "last_rate_pct": 21.43,
+              "delta_vs_baseline_pct": -3.48
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 58,
+              "distinct_games": 3,
+              "avg_perf_pct": 55.46,
+              "win_rate_pct": 32.76,
+              "last_rate_pct": 25.86,
+              "delta_vs_baseline_pct": -2.78
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 8,
+              "distinct_games": 2,
+              "avg_perf_pct": 37.5,
+              "win_rate_pct": 12.5,
+              "last_rate_pct": 50.0,
+              "delta_vs_baseline_pct": -20.74
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 66,
+              "distinct_games": 5,
+              "avg_perf_pct": 53.28,
+              "win_rate_pct": 30.3,
+              "last_rate_pct": 28.79,
+              "delta_vs_baseline_pct": -4.96
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 44,
+              "distinct_games": 1,
+              "avg_perf_pct": 55.68,
+              "win_rate_pct": 36.36,
+              "last_rate_pct": 27.27,
+              "delta_vs_baseline_pct": -2.56
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 27,
+              "distinct_games": 5,
+              "avg_perf_pct": 53.09,
+              "win_rate_pct": 22.22,
+              "last_rate_pct": 25.93,
+              "delta_vs_baseline_pct": -5.15
+            }
+          }
+        }
+      },
+      "hoaiphan0109": {
+        "username": "hoaiphan0109",
+        "display_name": "Hoài Phan",
+        "fav_color": "#F2B807",
+        "total_plays": 86,
+        "distinct_games": 9,
+        "table_mix": {
+          "p2": 0,
+          "p3": 46,
+          "p4": 40
+        },
+        "baseline_perf_pct": 28.29,
+        "perf_std_pct": 34.01,
+        "baseline_win_pct": 10.47,
+        "baseline_last_pct": 54.65,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.0277,
+            "spearman_p": 0.825057,
+            "pearson_r": -0.0691,
+            "pearson_p": 0.581629,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "strategy": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.0216,
+            "spearman_p": 0.863348,
+            "pearson_r": -0.0495,
+            "pearson_p": 0.692897,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "luck": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.0859,
+            "spearman_p": 0.492763,
+            "pearson_r": 0.1149,
+            "pearson_p": 0.358175,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.0893,
+            "spearman_p": 0.475733,
+            "pearson_r": 0.0821,
+            "pearson_p": 0.512025,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "avg_duration": {
+            "n_obs": 71,
+            "n_games": 6,
+            "spearman_rho": 0.059,
+            "spearman_p": 0.624804,
+            "pearson_r": 0.0344,
+            "pearson_p": 0.775653,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.866,
+            "spearman_p": 0.057669,
+            "pearson_r": -0.5592,
+            "pearson_p": 0.327062,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "strategy": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.7826,
+            "spearman_p": 0.117614,
+            "pearson_r": -0.441,
+            "pearson_p": 0.457218,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "luck": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.7906,
+            "spearman_p": 0.111367,
+            "pearson_r": 0.5675,
+            "pearson_p": 0.318357,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "interaction": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.2887,
+            "spearman_p": 0.637618,
+            "pearson_r": 0.3076,
+            "pearson_p": 0.614567,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 6,
+            "n_games": 6,
+            "spearman_rho": -0.0338,
+            "spearman_p": 0.94931,
+            "pearson_r": 0.1673,
+            "pearson_p": 0.751409,
+            "confidence": "moderate",
+            "signal": "neutral"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 29.81,
+              "win_rate_pct": 15.38,
+              "last_rate_pct": 55.77,
+              "delta_vs_baseline_pct": 1.51
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 23.81,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 50.0,
+              "delta_vs_baseline_pct": -4.49
+            }
+          },
+          "strategy": {
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 29.81,
+              "win_rate_pct": 15.38,
+              "last_rate_pct": 55.77,
+              "delta_vs_baseline_pct": 1.51
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 23.81,
+              "win_rate_pct": 0.0,
+              "last_rate_pct": 50.0,
+              "delta_vs_baseline_pct": -4.49
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 58,
+              "distinct_games": 3,
+              "avg_perf_pct": 26.44,
+              "win_rate_pct": 10.34,
+              "last_rate_pct": 56.9,
+              "delta_vs_baseline_pct": -1.86
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 8,
+              "distinct_games": 2,
+              "avg_perf_pct": 43.75,
+              "win_rate_pct": 25.0,
+              "last_rate_pct": 37.5,
+              "delta_vs_baseline_pct": 15.46
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 66,
+              "distinct_games": 5,
+              "avg_perf_pct": 28.54,
+              "win_rate_pct": 12.12,
+              "last_rate_pct": 54.55,
+              "delta_vs_baseline_pct": 0.24
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 44,
+              "distinct_games": 1,
+              "avg_perf_pct": 27.27,
+              "win_rate_pct": 13.64,
+              "last_rate_pct": 59.09,
+              "delta_vs_baseline_pct": -1.02
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 27,
+              "distinct_games": 5,
+              "avg_perf_pct": 29.01,
+              "win_rate_pct": 7.41,
+              "last_rate_pct": 48.15,
+              "delta_vs_baseline_pct": 0.72
+            }
+          }
+        }
+      },
+      "tuanhuytruong13": {
+        "username": "tuanhuytruong13",
+        "display_name": "Tuấn Huy",
+        "fav_color": "#6CA907",
+        "total_plays": 89,
+        "distinct_games": 10,
+        "table_mix": {
+          "p2": 3,
+          "p3": 46,
+          "p4": 40
+        },
+        "baseline_perf_pct": 60.11,
+        "perf_std_pct": 36.52,
+        "baseline_win_pct": 38.2,
+        "baseline_last_pct": 19.1,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.177,
+            "spearman_p": 0.155036,
+            "pearson_r": -0.1836,
+            "pearson_p": 0.139974,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "strategy": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": -0.1882,
+            "spearman_p": 0.130259,
+            "pearson_r": -0.2109,
+            "pearson_p": 0.08913,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "luck": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.2704,
+            "spearman_p": 0.02813,
+            "pearson_r": 0.2672,
+            "pearson_p": 0.030077,
+            "confidence": "moderate",
+            "signal": "positive"
+          },
+          "interaction": {
+            "n_obs": 66,
+            "n_games": 5,
+            "spearman_rho": 0.1779,
+            "spearman_p": 0.152904,
+            "pearson_r": 0.1666,
+            "pearson_p": 0.181288,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 71,
+            "n_games": 6,
+            "spearman_rho": -0.0314,
+            "spearman_p": 0.794957,
+            "pearson_r": -0.0213,
+            "pearson_p": 0.859825,
+            "confidence": "good",
+            "signal": "neutral"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.5774,
+            "spearman_p": 0.308068,
+            "pearson_r": -0.6187,
+            "pearson_p": 0.265896,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "strategy": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": -0.6708,
+            "spearman_p": 0.21517,
+            "pearson_r": -0.7137,
+            "pearson_p": 0.175805,
+            "confidence": "moderate",
+            "signal": "lean_negative"
+          },
+          "luck": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.9487,
+            "spearman_p": 0.013847,
+            "pearson_r": 0.8336,
+            "pearson_p": 0.079422,
+            "confidence": "moderate",
+            "signal": "positive"
+          },
+          "interaction": {
+            "n_obs": 5,
+            "n_games": 5,
+            "spearman_rho": 0.866,
+            "spearman_p": 0.057669,
+            "pearson_r": 0.6547,
+            "pearson_p": 0.230585,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 6,
+            "n_games": 6,
+            "spearman_rho": 0.3719,
+            "spearman_p": 0.46791,
+            "pearson_r": 0.2107,
+            "pearson_p": 0.68864,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 67.63,
+              "win_rate_pct": 44.23,
+              "last_rate_pct": 7.69,
+              "delta_vs_baseline_pct": 7.52
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 52.38,
+              "win_rate_pct": 28.57,
+              "last_rate_pct": 21.43,
+              "delta_vs_baseline_pct": -7.73
+            }
+          },
+          "strategy": {
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 52,
+              "distinct_games": 3,
+              "avg_perf_pct": 67.63,
+              "win_rate_pct": 44.23,
+              "last_rate_pct": 7.69,
+              "delta_vs_baseline_pct": 7.52
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 52.38,
+              "win_rate_pct": 28.57,
+              "last_rate_pct": 21.43,
+              "delta_vs_baseline_pct": -7.73
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 58,
+              "distinct_games": 3,
+              "avg_perf_pct": 62.07,
+              "win_rate_pct": 36.21,
+              "last_rate_pct": 10.34,
+              "delta_vs_baseline_pct": 1.96
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 8,
+              "distinct_games": 2,
+              "avg_perf_pct": 81.25,
+              "win_rate_pct": 75.0,
+              "last_rate_pct": 12.5,
+              "delta_vs_baseline_pct": 21.14
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 66,
+              "distinct_games": 5,
+              "avg_perf_pct": 64.39,
+              "win_rate_pct": 40.91,
+              "last_rate_pct": 10.61,
+              "delta_vs_baseline_pct": 4.28
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 44,
+              "distinct_games": 1,
+              "avg_perf_pct": 65.15,
+              "win_rate_pct": 38.64,
+              "last_rate_pct": 6.82,
+              "delta_vs_baseline_pct": 5.04
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 27,
+              "distinct_games": 5,
+              "avg_perf_pct": 58.64,
+              "win_rate_pct": 40.74,
+              "last_rate_pct": 22.22,
+              "delta_vs_baseline_pct": -1.47
+            }
+          }
+        }
+      },
+      "vannguyen123": {
+        "username": "vannguyen123",
+        "display_name": "Thuỳ Vân",
+        "fav_color": "#BF1B1B",
+        "total_plays": 40,
+        "distinct_games": 6,
+        "table_mix": {
+          "p2": 0,
+          "p3": 0,
+          "p4": 40
+        },
+        "baseline_perf_pct": 60.83,
+        "perf_std_pct": 34.87,
+        "baseline_win_pct": 35.0,
+        "baseline_last_pct": 12.5,
+        "match_correlations": {
+          "complexity": {
+            "n_obs": 31,
+            "n_games": 3,
+            "spearman_rho": 0.1976,
+            "spearman_p": 0.286576,
+            "pearson_r": 0.1955,
+            "pearson_p": 0.292017,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 31,
+            "n_games": 3,
+            "spearman_rho": 0.144,
+            "spearman_p": 0.439744,
+            "pearson_r": 0.1276,
+            "pearson_p": 0.493869,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "luck": {
+            "n_obs": 31,
+            "n_games": 3,
+            "spearman_rho": -0.0364,
+            "spearman_p": 0.845806,
+            "pearson_r": -0.0391,
+            "pearson_p": 0.834402,
+            "confidence": "moderate",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 31,
+            "n_games": 3,
+            "spearman_rho": 0.2426,
+            "spearman_p": 0.188526,
+            "pearson_r": 0.2356,
+            "pearson_p": 0.202062,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 36,
+            "n_games": 4,
+            "spearman_rho": 0.2154,
+            "spearman_p": 0.207154,
+            "pearson_r": 0.2209,
+            "pearson_p": 0.195422,
+            "confidence": "moderate",
+            "signal": "lean_positive"
+          }
+        },
+        "game_correlations": {
+          "complexity": {
+            "n_obs": 3,
+            "n_games": 3,
+            "spearman_rho": 0.866,
+            "spearman_p": 0.333333,
+            "pearson_r": 0.7287,
+            "pearson_p": 0.480226,
+            "confidence": "low",
+            "signal": "lean_positive"
+          },
+          "strategy": {
+            "n_obs": 3,
+            "n_games": 3,
+            "spearman_rho": 0.5,
+            "spearman_p": 0.666667,
+            "pearson_r": 0.2887,
+            "pearson_p": 0.813559,
+            "confidence": "low",
+            "signal": "lean_positive"
+          },
+          "luck": {
+            "n_obs": 3,
+            "n_games": 3,
+            "spearman_rho": 0.0,
+            "spearman_p": 1.0,
+            "pearson_r": 0.2287,
+            "pearson_p": 0.853108,
+            "confidence": "low",
+            "signal": "neutral"
+          },
+          "interaction": {
+            "n_obs": 3,
+            "n_games": 3,
+            "spearman_rho": 0.866,
+            "spearman_p": 0.333333,
+            "pearson_r": 0.9574,
+            "pearson_p": 0.186441,
+            "confidence": "low",
+            "signal": "lean_positive"
+          },
+          "avg_duration": {
+            "n_obs": 4,
+            "n_games": 4,
+            "spearman_rho": 0.9487,
+            "spearman_p": 0.051317,
+            "pearson_r": 0.8207,
+            "pearson_p": 0.179347,
+            "confidence": "low",
+            "signal": "lean_positive"
+          }
+        },
+        "buckets": {
+          "complexity": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 17,
+              "distinct_games": 1,
+              "avg_perf_pct": 54.9,
+              "win_rate_pct": 29.41,
+              "last_rate_pct": 17.65,
+              "delta_vs_baseline_pct": -5.93
+            },
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 69.05,
+              "win_rate_pct": 50.0,
+              "last_rate_pct": 7.14,
+              "delta_vs_baseline_pct": 8.21
+            }
+          },
+          "strategy": {
+            "mid": {
+              "label": "Trung bình (3)",
+              "plays": 17,
+              "distinct_games": 1,
+              "avg_perf_pct": 54.9,
+              "win_rate_pct": 29.41,
+              "last_rate_pct": 17.65,
+              "delta_vs_baseline_pct": -5.93
+            },
+            "high": {
+              "label": "Cao (4–5)",
+              "plays": 14,
+              "distinct_games": 2,
+              "avg_perf_pct": 69.05,
+              "win_rate_pct": 50.0,
+              "last_rate_pct": 7.14,
+              "delta_vs_baseline_pct": 8.21
+            }
+          },
+          "luck": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 31,
+              "distinct_games": 3,
+              "avg_perf_pct": 61.29,
+              "win_rate_pct": 38.71,
+              "last_rate_pct": 12.9,
+              "delta_vs_baseline_pct": 0.46
+            }
+          },
+          "interaction": {
+            "low": {
+              "label": "Thấp (0–2)",
+              "plays": 31,
+              "distinct_games": 3,
+              "avg_perf_pct": 61.29,
+              "win_rate_pct": 38.71,
+              "last_rate_pct": 12.9,
+              "delta_vs_baseline_pct": 0.46
+            }
+          },
+          "avg_duration": {
+            "low": {
+              "label": "Nhanh (≤15p)",
+              "plays": 17,
+              "distinct_games": 1,
+              "avg_perf_pct": 54.9,
+              "win_rate_pct": 29.41,
+              "last_rate_pct": 17.65,
+              "delta_vs_baseline_pct": -5.93
+            },
+            "mid": {
+              "label": "Vừa (16–30p)",
+              "plays": 19,
+              "distinct_games": 3,
+              "avg_perf_pct": 68.42,
+              "win_rate_pct": 47.37,
+              "last_rate_pct": 5.26,
+              "delta_vs_baseline_pct": 7.59
+            }
+          }
+        }
+      }
+    }
+  },
+  "snapshot_count": 1
+}

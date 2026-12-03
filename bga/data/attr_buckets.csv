@@ -1,0 +1,57 @@
+run_date,generated_at,username,display_name,attribute,attribute_label,bucket_key,bucket_label,plays,distinct_games,avg_perf_pct,win_rate_pct,last_rate_pct,delta_vs_baseline_pct
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,complexity,Độ phức tạp,low,Thấp (0–2),700,19,42.79,22.0,36.86,3.34
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,complexity,Độ phức tạp,mid,Trung bình (3),302,7,32.26,10.26,43.71,-7.19
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,strategy,Chiến thuật,low,Thấp (0–2),201,8,48.01,21.89,29.35,8.56
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,strategy,Chiến thuật,mid,Trung bình (3),552,8,40.84,21.92,39.67,1.39
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,strategy,Chiến thuật,high,Cao (4–5),249,10,30.12,8.03,44.98,-9.33
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,luck,May rủi,low,Thấp (0–2),534,12,36.19,15.17,41.2,-3.26
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,luck,May rủi,mid,Trung bình (3),401,12,42.48,22.69,38.15,3.03
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,luck,May rủi,high,Cao (4–5),67,2,49.75,19.4,25.37,10.3
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,interaction,Tương tác,low,Thấp (0–2),835,17,38.39,18.44,40.72,-1.05
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,interaction,Tương tác,mid,Trung bình (3),137,7,42.58,16.79,32.12,3.13
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,interaction,Tương tác,high,Cao (4–5),30,2,60.0,26.67,20.0,20.55
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,avg_duration,Thời lượng TB,low,Nhanh (≤15p),334,6,41.0,21.26,38.32,1.55
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,avg_duration,Thời lượng TB,mid,Vừa (16–30p),563,15,39.85,17.94,38.9,0.4
+2026-11-27,2026-11-27T04:22:54+00:00,hoaiphan0109,Hoài Phan,avg_duration,Thời lượng TB,high,Dài (>30p),119,6,34.45,12.61,41.18,-4.99
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,complexity,Độ phức tạp,low,Thấp (0–2),403,17,53.06,26.55,21.84,-2.28
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,complexity,Độ phức tạp,mid,Trung bình (3),308,7,58.55,30.84,16.56,3.21
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,strategy,Chiến thuật,low,Thấp (0–2),198,8,56.65,27.78,17.68,1.31
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,strategy,Chiến thuật,mid,Trung bình (3),263,6,53.42,27.38,20.91,-1.91
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,strategy,Chiến thuật,high,Cao (4–5),250,10,56.6,30.0,19.6,1.26
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,luck,May rủi,low,Thấp (0–2),407,12,56.8,29.73,19.16,1.46
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,luck,May rủi,mid,Trung bình (3),235,10,52.77,25.96,20.85,-2.57
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,luck,May rủi,high,Cao (4–5),69,2,56.52,28.99,17.39,1.19
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,interaction,Tương tác,low,Thấp (0–2),539,15,55.23,28.94,19.67,-0.11
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,interaction,Tương tác,mid,Trung bình (3),140,7,53.81,23.57,20.0,-1.53
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,interaction,Tương tác,high,Cao (4–5),32,2,66.15,40.62,15.62,10.81
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,avg_duration,Thời lượng TB,low,Nhanh (≤15p),200,6,49.75,23.5,24.0,-5.59
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,avg_duration,Thời lượng TB,mid,Vừa (16–30p),404,13,58.17,32.43,18.32,2.83
+2026-11-27,2026-11-27T04:22:54+00:00,vannguyen123,Thuỳ Vân,avg_duration,Thời lượng TB,high,Dài (>30p),121,6,55.92,23.97,14.88,0.59
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,complexity,Độ phức tạp,low,Thấp (0–2),717,19,60.74,39.33,20.64,0.08
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,complexity,Độ phức tạp,mid,Trung bình (3),310,7,61.93,38.06,16.13,1.27
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,strategy,Chiến thuật,low,Thấp (0–2),208,8,61.22,38.46,20.19,0.56
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,strategy,Chiến thuật,mid,Trung bình (3),562,8,60.05,38.43,20.82,-0.61
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,strategy,Chiến thuật,high,Cao (4–5),257,10,63.29,40.47,15.18,2.64
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,luck,May rủi,low,Thấp (0–2),548,12,62.47,39.6,16.79,1.81
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,luck,May rủi,mid,Trung bình (3),410,12,59.84,38.29,21.71,-0.82
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,luck,May rủi,high,Cao (4–5),69,2,57.73,37.68,24.64,-2.93
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,interaction,Tương tác,low,Thấp (0–2),855,17,60.39,38.6,20.0,-0.27
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,interaction,Tương tác,mid,Trung bình (3),140,7,67.26,45.0,12.86,6.61
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,interaction,Tương tác,high,Cao (4–5),32,2,53.12,21.88,28.12,-7.53
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,avg_duration,Thời lượng TB,low,Nhanh (≤15p),344,6,62.59,40.99,18.31,1.93
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,avg_duration,Thời lượng TB,mid,Vừa (16–30p),576,15,56.77,34.55,22.92,-3.89
+2026-11-27,2026-11-27T04:22:54+00:00,tuanhuytruong13,Tuấn Huy,avg_duration,Thời lượng TB,high,Dài (>30p),121,6,76.45,53.72,5.79,15.79
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,complexity,Độ phức tạp,low,Thấp (0–2),702,19,46.63,25.64,33.9,-1.14
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,complexity,Độ phức tạp,mid,Trung bình (3),308,7,48.01,21.43,25.32,0.24
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,strategy,Chiến thuật,low,Thấp (0–2),200,8,38.5,15.5,41.0,-9.27
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,strategy,Chiến thuật,mid,Trung bình (3),555,8,48.69,28.29,31.53,0.92
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,strategy,Chiến thuật,high,Cao (4–5),255,10,50.2,22.75,23.14,2.43
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,luck,May rủi,low,Thấp (0–2),546,12,47.38,23.81,29.85,-0.38
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,luck,May rủi,mid,Trung bình (3),398,12,47.78,26.63,31.91,0.01
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,luck,May rủi,high,Cao (4–5),66,2,39.9,15.15,39.39,-7.87
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,interaction,Tương tác,low,Thấp (0–2),841,17,48.9,26.16,29.37,1.13
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,interaction,Tương tác,mid,Trung bình (3),137,7,38.56,15.33,38.69,-9.2
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,interaction,Tương tác,high,Cao (4–5),32,2,34.9,15.62,50.0,-12.87
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,avg_duration,Thời lượng TB,low,Nhanh (≤15p),337,6,47.39,25.52,32.05,-0.38
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,avg_duration,Thời lượng TB,mid,Vừa (16–30p),566,15,49.53,26.33,28.45,1.76
+2026-11-27,2026-11-27T04:22:54+00:00,blue8284,Xuân Đài,avg_duration,Thời lượng TB,high,Dài (>30p),121,6,35.12,10.74,41.32,-12.64

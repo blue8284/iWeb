@@ -1,20 +1,7 @@
 {
   "new_arrivals": {
     "7d": [],
-    "30d": [
-      {
-        "imdb_id": "tt36461715",
-        "title": "Bol Bol Rani",
-        "year": 2026,
-        "added_at": "2026-11-02"
-      },
-      {
-        "imdb_id": "tt31969655",
-        "title": "The Paradise",
-        "year": 2026,
-        "added_at": "2026-11-02"
-      }
-    ],
+    "30d": [],
     "90d": [
       {
         "imdb_id": "tt36461715",
@@ -51,22 +38,10 @@
         "title": "Baby Do Die Do",
         "year": 2026,
         "added_at": "2026-09-23"
-      },
-      {
-        "imdb_id": "tt32275943",
-        "title": "Alpha",
-        "year": 2026,
-        "added_at": "2026-08-29"
       }
     ]
   },
   "top_downloads": [
-    {
-      "title": "Obsession",
-      "year": 2025,
-      "total_dl": 597,
-      "imdb_id": "tt39330776"
-    },
     {
       "title": "Ip Man: Kung Fu Legend",
       "year": 2026,
@@ -74,9 +49,15 @@
       "imdb_id": "tt38682795"
     },
     {
+      "title": "Obsession",
+      "year": 2025,
+      "total_dl": 514,
+      "imdb_id": "tt39330776"
+    },
+    {
       "title": "Citizen Vigilante",
       "year": 2026,
-      "total_dl": 378,
+      "total_dl": 379,
       "imdb_id": "tt35309713"
     },
     {
@@ -84,12 +65,6 @@
       "year": 2026,
       "total_dl": 328,
       "imdb_id": "tt34584846"
-    },
-    {
-      "title": "Mortal Kombat II",
-      "year": 2026,
-      "total_dl": 247,
-      "imdb_id": "tt17490712"
     },
     {
       "title": "Project Hail Mary",
@@ -104,28 +79,34 @@
       "imdb_id": "tt37287335"
     },
     {
+      "title": "Mortal Kombat II",
+      "year": 2026,
+      "total_dl": 211,
+      "imdb_id": "tt17490712"
+    },
+    {
       "title": "Supergirl",
       "year": 2026,
       "total_dl": 208,
       "imdb_id": "tt8814476"
     },
     {
-      "title": "Deep Water",
-      "year": 2026,
-      "total_dl": 174,
-      "imdb_id": "tt29516222"
-    },
-    {
       "title": "Backrooms",
       "year": 2026,
-      "total_dl": 169,
+      "total_dl": 172,
       "imdb_id": "tt26657236"
     },
     {
       "title": "The Furious",
       "year": 2026,
-      "total_dl": 151,
+      "total_dl": 152,
       "imdb_id": "tt33311069"
+    },
+    {
+      "title": "Deep Water",
+      "year": 2026,
+      "total_dl": 131,
+      "imdb_id": "tt29516222"
     },
     {
       "title": "Alpha",
@@ -142,7 +123,7 @@
     {
       "title": "Beauty in Rope Hell",
       "year": 1983,
-      "total_dl": 119,
+      "total_dl": 121,
       "imdb_id": "tt0285498"
     },
     {
@@ -150,12 +131,6 @@
       "year": 2026,
       "total_dl": 111,
       "imdb_id": "tt36647890"
-    },
-    {
-      "title": "Mission: Impossible - The Final Reckoning",
-      "year": 2025,
-      "total_dl": 107,
-      "imdb_id": "tt9603208"
     },
     {
       "title": "Masters of the Universe",
@@ -192,12 +167,6 @@
       "year": 2026,
       "total_dl": 93,
       "imdb_id": "tt32321803"
-    },
-    {
-      "title": "Passenger",
-      "year": 2026,
-      "total_dl": 92,
-      "imdb_id": "tt33763941"
     },
     {
       "title": "Evil Dead Burn",
@@ -238,20 +207,20 @@
     {
       "title": "Enola Holmes 3",
       "year": 2026,
-      "total_dl": 79,
+      "total_dl": 80,
       "imdb_id": "tt32278481"
+    },
+    {
+      "title": "Mission: Impossible - The Final Reckoning",
+      "year": 2025,
+      "total_dl": 76,
+      "imdb_id": "tt9603208"
     },
     {
       "title": "Razor",
       "year": 2026,
-      "total_dl": 74,
+      "total_dl": 75,
       "imdb_id": "tt39286108"
-    },
-    {
-      "title": "Exit Protocol",
-      "year": 2025,
-      "total_dl": 72,
-      "imdb_id": "tt32421438"
     },
     {
       "title": "Mercy",
@@ -270,6 +239,12 @@
       "year": 2025,
       "total_dl": 69,
       "imdb_id": "tt34956443"
+    },
+    {
+      "title": "Passenger",
+      "year": 2026,
+      "total_dl": 67,
+      "imdb_id": "tt33763941"
     },
     {
       "title": "Final Destination: Bloodlines",
@@ -304,7 +279,7 @@
     {
       "title": "The Bay",
       "year": 2026,
-      "total_dl": 59,
+      "total_dl": 60,
       "imdb_id": "tt30217600"
     },
     {
@@ -312,6 +287,12 @@
       "year": 2025,
       "total_dl": 59,
       "imdb_id": "tt34509472"
+    },
+    {
+      "title": "Blast",
+      "year": 2026,
+      "total_dl": 59,
+      "imdb_id": "tt39537343"
     },
     {
       "title": "Malcolm in the Middle: Life's Still Unfair",
@@ -330,12 +311,6 @@
       "year": 2026,
       "total_dl": 58,
       "imdb_id": "tt14173636"
-    },
-    {
-      "title": "Blast",
-      "year": 2026,
-      "total_dl": 58,
-      "imdb_id": "tt39537343"
     },
     {
       "title": "Beast",
@@ -360,6 +335,12 @@
       "year": 2025,
       "total_dl": 50,
       "imdb_id": "tt35444710"
+    },
+    {
+      "title": "A Working Man",
+      "year": 2025,
+      "total_dl": 49,
+      "imdb_id": "tt9150192"
     }
   ],
   "top_rated": [

@@ -179,3 +179,111 @@ test('computePlayerStreaks tracks streaks independently per (player, game) and e
     assert.equal(result.spotlight.last.game, 'Harmonies');
     assert.equal(result.spotlight.last.value, 2);
 });
+
+test('computePlayerStreaks exposes allTime spotlight, date spans, isOngoing, and leaderboards', () => {
+    const history = dataModule.enrichTableRows([
+        // Alice wins 3 Harmonies in Oct, then loses 1 Harmonies in Nov -> all-time win = 3 (not ongoing)
+        makeRow({ tableId: 301, game: 'Harmonies', dateTime: '2026-10-01 18:00', rank: 1, name: 'alice', score: 100, isWin: true, isFallen: false }),
+        makeRow({ tableId: 301, game: 'Harmonies', dateTime: '2026-10-01 18:00', rank: 2, name: 'bob', score: 80, isWin: false, isFallen: true }),
+
+        makeRow({ tableId: 302, game: 'Harmonies', dateTime: '2026-10-05 18:00', rank: 1, name: 'alice', score: 102, isWin: true, isFallen: false }),
+        makeRow({ tableId: 302, game: 'Harmonies', dateTime: '2026-10-05 18:00', rank: 2, name: 'bob', score: 78, isWin: false, isFallen: true }),
+
+        makeRow({ tableId: 303, game: 'Harmonies', dateTime: '2026-10-10 18:00', rank: 1, name: 'alice', score: 105, isWin: true, isFallen: false }),
+        makeRow({ tableId: 303, game: 'Harmonies', dateTime: '2026-10-10 18:00', rank: 2, name: 'bob', score: 75, isWin: false, isFallen: true }),
+
+        // Nov: Bob wins Harmonies -> breaks Alice win=3 & breaks Bob's 3-game last/notWin streak!
+        makeRow({ tableId: 304, game: 'Harmonies', dateTime: '2026-11-12 19:00', rank: 1, name: 'bob', score: 110, isWin: true, isFallen: false }),
+        makeRow({ tableId: 304, game: 'Harmonies', dateTime: '2026-11-12 19:00', rank: 2, name: 'alice', score: 90, isWin: false, isFallen: true }),
+
+        // Nov: Carol loses 2 in YRO -> ongoing all-time notWin=2 & last=2
+        makeRow({ tableId: 305, game: 'YRO', dateTime: '2026-11-14 20:00', rank: 1, name: 'bob', score: 60, isWin: true, isFallen: false }),
+        makeRow({ tableId: 305, game: 'YRO', dateTime: '2026-11-14 20:00', rank: 2, name: 'carol', score: 40, isWin: false, isFallen: true }),
+
+        makeRow({ tableId: 306, game: 'YRO', dateTime: '2026-11-15 20:00', rank: 1, name: 'bob', score: 62, isWin: true, isFallen: false }),
+        makeRow({ tableId: 306, game: 'YRO', dateTime: '2026-11-15 20:00', rank: 2, name: 'carol', score: 42, isWin: false, isFallen: true }),
+    ]);
+
+    const tmRows = history.filter(r => r['end date'] >= '2026-11-01');
+    const result = dataModule.computePlayerStreaks(history, tmRows);
+
+    // All-time win record spotlight: Alice 3 (Oct 01 -> Oct 10, no longer ongoing)
+    assert.equal(result.allTime.spotlight.win.leader.username, 'alice');
+    assert.equal(result.allTime.spotlight.win.value, 3);
+    assert.equal(result.allTime.spotlight.win.game, 'Harmonies');
+    assert.equal(result.allTime.spotlight.win.startDate, '2026-10-01');
+    assert.equal(result.allTime.spotlight.win.endDate, '2026-10-10');
+    assert.equal(result.allTime.spotlight.win.isOngoing, false);
+
+    // All-time last record spotlight: Bob 3 (Oct 01 -> Oct 10)
+    assert.equal(result.allTime.spotlight.last.leader.username, 'bob');
+    assert.equal(result.allTime.spotlight.last.value, 3);
+    assert.equal(result.allTime.spotlight.last.isOngoing, false);
+
+    // Leaderboard includes Alice (Harmonies: 3) and Bob (YRO: 2, ongoing)
+    const winBoard = result.allTime.leaderboards.win;
+    assert.equal(winBoard[0].username, 'alice');
+    assert.equal(winBoard[0].value, 3);
+    assert.equal(winBoard[1].username, 'bob');
+    assert.equal(winBoard[1].value, 2);
+    assert.equal(winBoard[1].game, 'YRO');
+    assert.equal(winBoard[1].isOngoing, true);
+
+    const lastBoard = result.allTime.leaderboards.last;
+    assert.equal(lastBoard[0].username, 'bob');
+    assert.equal(lastBoard[0].value, 3);
+    const carolLast = lastBoard.find(x => x.username === 'carol');
+    assert.equal(carolLast.value, 2);
+    assert.equal(carolLast.isOngoing, true);
+    assert.equal(carolLast.startDate, '2026-11-14');
+    assert.equal(carolLast.endDate, '2026-11-15');
+});
+
+test('allTime.leaderboards returns top 10 individual streaks including repeat player+game runs', () => {
+    const raw = [];
+    let tableId = 500;
+    const addMatch = (game, dayOffset, winner, loser) => {
+        const day = String(1 + dayOffset).padStart(2, '0');
+        const dateTime = `2026-10-${day} 19:00`;
+        tableId++;
+        raw.push(makeRow({ tableId, game, dateTime, rank: 1, name: winner, score: 100, isWin: true, isFallen: false }));
+        raw.push(makeRow({ tableId, game, dateTime, rank: 2, name: loser, score: 60, isWin: false, isFallen: true }));
+    };
+
+    // Alice has TWO separate win streaks in Harmonies: 4 wins, then 1 loss, then 3 wins (ongoing)
+    let d = 0;
+    for (let i = 0; i < 4; i++) addMatch('Harmonies', d++, 'alice', 'bob');
+    addMatch('Harmonies', d++, 'bob', 'alice'); // breaks Alice's 4-win streak
+    for (let i = 0; i < 3; i++) addMatch('Harmonies', d++, 'alice', 'bob');
+
+    // Add 9 more 1-win / 2-win streaks across other games so total win runs > 10
+    const extraGames = ['YRO', 'Castle Combo', 'Faraway', 'Splendor', '7 Wonders', 'Wingspan', 'Pixies', 'Lure', 'Fromage'];
+    extraGames.forEach((game, idx) => {
+        const len = idx === 0 ? 2 : 1;
+        for (let i = 0; i < len; i++) addMatch(game, d++, 'carol', 'dave');
+    });
+
+    const history = dataModule.enrichTableRows(raw);
+    const result = dataModule.computePlayerStreaks(history, history);
+    const winBoard = result.allTime.leaderboards.win;
+
+    assert.equal(winBoard.length, 10);
+    // #1: Alice Harmonies 4 (ended), #2: Alice Harmonies 3 (ongoing), #3: Carol YRO 2 (ongoing)
+    assert.equal(winBoard[0].username, 'alice');
+    assert.equal(winBoard[0].game, 'Harmonies');
+    assert.equal(winBoard[0].value, 4);
+    assert.equal(winBoard[0].isOngoing, false);
+
+    assert.equal(winBoard[1].username, 'alice');
+    assert.equal(winBoard[1].game, 'Harmonies');
+    assert.equal(winBoard[1].value, 3);
+    assert.equal(winBoard[1].isOngoing, true);
+
+    assert.equal(winBoard[2].username, 'carol');
+    assert.equal(winBoard[2].game, 'YRO');
+    assert.equal(winBoard[2].value, 2);
+
+    // Every entry in notWin/last boards is also capped at <= 10
+    assert.ok(result.allTime.leaderboards.notWin.length <= 10);
+    assert.ok(result.allTime.leaderboards.last.length <= 10);
+});

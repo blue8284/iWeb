@@ -461,42 +461,114 @@ const dataModule = {
             let curWin = 0;
             let curNotWin = 0;
             let curLast = 0;
+            let winStart = '';
+            let winEnd = '';
+            let winEndSortKey = 0;
+            let notWinStart = '';
+            let notWinEnd = '';
+            let notWinEndSortKey = 0;
+            let lastStart = '';
+            let lastEnd = '';
+            let lastEndSortKey = 0;
+
             let bestWin = 0;
             let bestNotWin = 0;
             let bestLast = 0;
+            let bestWinSpan = { value: 0, startDate: '', endDate: '', isOngoing: false };
+            let bestNotWinSpan = { value: 0, startDate: '', endDate: '', isOngoing: false };
+            let bestLastSpan = { value: 0, startDate: '', endDate: '', isOngoing: false };
+
+            const winRuns = [];
+            const notWinRuns = [];
+            const lastRuns = [];
+            const flushRun = (runs, value, startDate, endDate, endSortKey, isOngoing) => {
+                if (value > 0) {
+                    runs.push({ value, startDate, endDate, isOngoing, endSortKey });
+                }
+            };
+
             let wins = 0;
             let lasts = 0;
             let totalScore = 0;
             let lastPlayedSortKey = 0;
+            let lastPlayedDate = '';
 
             sortedRows.forEach(r => {
                 const isWin = r.is_win_bool !== undefined ? Boolean(r.is_win_bool) : r['is win'] === '1';
                 const isLast = r.is_last_bool !== undefined
                     ? Boolean(r.is_last_bool)
                     : ((r.table_size || 0) >= 2 && !isWin && r['is fallen'] === '1');
+                const rowDate = r['end date'] || '';
+                const rowSortKey = r.sort_key || 0;
 
                 if (isWin) {
                     wins++;
+                    flushRun(notWinRuns, curNotWin, notWinStart, notWinEnd, notWinEndSortKey, false);
+                    flushRun(lastRuns, curLast, lastStart, lastEnd, lastEndSortKey, false);
+                    if (curWin === 0) winStart = rowDate;
                     curWin++;
+                    winEnd = rowDate;
+                    winEndSortKey = rowSortKey;
                     curNotWin = 0;
                     curLast = 0;
+                    notWinStart = '';
+                    notWinEnd = '';
+                    notWinEndSortKey = 0;
+                    lastStart = '';
+                    lastEnd = '';
+                    lastEndSortKey = 0;
                 } else {
+                    flushRun(winRuns, curWin, winStart, winEnd, winEndSortKey, false);
                     curWin = 0;
+                    winStart = '';
+                    winEnd = '';
+                    winEndSortKey = 0;
+                    if (curNotWin === 0) notWinStart = rowDate;
                     curNotWin++;
+                    notWinEnd = rowDate;
+                    notWinEndSortKey = rowSortKey;
                     if (isLast) {
                         lasts++;
+                        if (curLast === 0) lastStart = rowDate;
                         curLast++;
+                        lastEnd = rowDate;
+                        lastEndSortKey = rowSortKey;
                     } else {
+                        flushRun(lastRuns, curLast, lastStart, lastEnd, lastEndSortKey, false);
                         curLast = 0;
+                        lastStart = '';
+                        lastEnd = '';
+                        lastEndSortKey = 0;
                     }
                 }
 
-                if (curWin > bestWin) bestWin = curWin;
-                if (curNotWin > bestNotWin) bestNotWin = curNotWin;
-                if (curLast > bestLast) bestLast = curLast;
+                if (curWin >= bestWin && curWin > 0) {
+                    bestWin = curWin;
+                    bestWinSpan = { value: curWin, startDate: winStart, endDate: rowDate, isOngoing: false };
+                }
+                if (curNotWin >= bestNotWin && curNotWin > 0) {
+                    bestNotWin = curNotWin;
+                    bestNotWinSpan = { value: curNotWin, startDate: notWinStart, endDate: rowDate, isOngoing: false };
+                }
+                if (curLast >= bestLast && curLast > 0) {
+                    bestLast = curLast;
+                    bestLastSpan = { value: curLast, startDate: lastStart, endDate: rowDate, isOngoing: false };
+                }
+
                 totalScore += Number(r.score) || 0;
-                if ((r.sort_key || 0) > lastPlayedSortKey) lastPlayedSortKey = r.sort_key || 0;
+                if (rowSortKey >= lastPlayedSortKey) {
+                    lastPlayedSortKey = rowSortKey;
+                    if (rowDate) lastPlayedDate = rowDate;
+                }
             });
+
+            if (bestWin > 0 && curWin === bestWin) bestWinSpan.isOngoing = true;
+            if (bestNotWin > 0 && curNotWin === bestNotWin) bestNotWinSpan.isOngoing = true;
+            if (bestLast > 0 && curLast === bestLast) bestLastSpan.isOngoing = true;
+
+            flushRun(winRuns, curWin, winStart, winEnd, winEndSortKey, true);
+            flushRun(notWinRuns, curNotWin, notWinStart, notWinEnd, notWinEndSortKey, true);
+            flushRun(lastRuns, curLast, lastStart, lastEnd, lastEndSortKey, true);
 
             const games = sortedRows.length;
             return {
@@ -511,7 +583,14 @@ const dataModule = {
                 bestWin,
                 bestNotWin,
                 bestLast,
-                lastPlayedSortKey
+                bestWinSpan,
+                bestNotWinSpan,
+                bestLastSpan,
+                winRuns,
+                notWinRuns,
+                lastRuns,
+                lastPlayedSortKey,
+                lastPlayedDate
             };
         };
 
@@ -579,18 +658,27 @@ const dataModule = {
                     allTimeBestWin: hScan.bestWin,
                     allTimeBestNotWin: hScan.bestNotWin,
                     allTimeBestLast: hScan.bestLast,
+                    allTimeBestWinSpan: hScan.bestWinSpan,
+                    allTimeBestNotWinSpan: hScan.bestNotWinSpan,
+                    allTimeBestLastSpan: hScan.bestLastSpan,
+                    winRuns: hScan.winRuns,
+                    notWinRuns: hScan.notWinRuns,
+                    lastRuns: hScan.lastRuns,
                     periodBestWin: pScan.bestWin,
                     periodBestNotWin: pScan.bestNotWin,
                     periodBestLast: pScan.bestLast,
                     periodGames: pScan.games,
-                    lastPlayedSortKey: hScan.lastPlayedSortKey
+                    lastPlayedSortKey: hScan.lastPlayedSortKey,
+                    lastPlayedDate: hScan.lastPlayedDate
                 };
                 perGame.push(entry);
                 allGameEntries.push(entry);
             });
 
-            const pickPlayerPeak = (primaryKey, tieBreakKey) => {
-                if (perGame.length === 0) return { value: 0, game: '', ties: [] };
+            const pickPlayerPeak = (primaryKey, tieBreakKey, spanKey = null) => {
+                if (perGame.length === 0) {
+                    return { value: 0, game: '', ties: [], startDate: '', endDate: '', isOngoing: false };
+                }
                 const sorted = [...perGame].sort((a, b) =>
                     (b[primaryKey] - a[primaryKey]) ||
                     (b[tieBreakKey] - a[tieBreakKey]) ||
@@ -599,10 +687,14 @@ const dataModule = {
                 );
                 const top = sorted[0];
                 const val = top[primaryKey];
+                const span = spanKey && top[spanKey] ? top[spanKey] : {};
                 return {
                     value: val,
                     game: val > 0 ? top.game : '',
-                    ties: val > 0 ? sorted.filter(e => e[primaryKey] === val).map(e => e.game) : []
+                    ties: val > 0 ? sorted.filter(e => e[primaryKey] === val).map(e => e.game) : [],
+                    startDate: val > 0 ? (span.startDate || '') : '',
+                    endDate: val > 0 ? (span.endDate || '') : '',
+                    isOngoing: val > 0 ? Boolean(span.isOngoing) : false
                 };
             };
 
@@ -610,9 +702,9 @@ const dataModule = {
             const curNotWinPeak = pickPlayerPeak('curNotWin', 'periodBestNotWin');
             const curLastPeak = pickPlayerPeak('curLast', 'periodBestLast');
 
-            const allBestWinPeak = pickPlayerPeak('allTimeBestWin', 'curWin');
-            const allBestNotWinPeak = pickPlayerPeak('allTimeBestNotWin', 'curNotWin');
-            const allBestLastPeak = pickPlayerPeak('allTimeBestLast', 'curLast');
+            const allBestWinPeak = pickPlayerPeak('allTimeBestWin', 'curWin', 'allTimeBestWinSpan');
+            const allBestNotWinPeak = pickPlayerPeak('allTimeBestNotWin', 'curNotWin', 'allTimeBestNotWinSpan');
+            const allBestLastPeak = pickPlayerPeak('allTimeBestLast', 'curLast', 'allTimeBestLastSpan');
 
             const periodWinPeak = pickPlayerPeak('periodBestWin', 'curWin');
             const periodNotWinPeak = pickPlayerPeak('periodBestNotWin', 'curNotWin');
@@ -649,10 +741,22 @@ const dataModule = {
                 allTimeBest: {
                     win: allBestWinPeak.value,
                     winGame: allBestWinPeak.game,
+                    winTies: allBestWinPeak.ties,
+                    winStart: allBestWinPeak.startDate,
+                    winEnd: allBestWinPeak.endDate,
+                    winOngoing: allBestWinPeak.isOngoing,
                     notWin: allBestNotWinPeak.value,
                     notWinGame: allBestNotWinPeak.game,
+                    notWinTies: allBestNotWinPeak.ties,
+                    notWinStart: allBestNotWinPeak.startDate,
+                    notWinEnd: allBestNotWinPeak.endDate,
+                    notWinOngoing: allBestNotWinPeak.isOngoing,
                     last: allBestLastPeak.value,
-                    lastGame: allBestLastPeak.game
+                    lastGame: allBestLastPeak.game,
+                    lastTies: allBestLastPeak.ties,
+                    lastStart: allBestLastPeak.startDate,
+                    lastEnd: allBestLastPeak.endDate,
+                    lastOngoing: allBestLastPeak.isOngoing
                 },
                 period: {
                     games: periodTotals.games,
@@ -726,6 +830,85 @@ const dataModule = {
             };
         };
 
+        // Pick all-time record holder per streak metric across all (player, game) pairs
+        const pickAllTimeSpotlight = (allKey, curKey, spanKey) => {
+            const active = allGameEntries.filter(e => e[allKey] > 0);
+            if (active.length === 0) return null;
+
+            const ordered = [...active].sort((a, b) =>
+                (b[allKey] - a[allKey]) ||
+                (b[curKey] - a[curKey]) ||
+                (b.lastPlayedSortKey - a.lastPlayedSortKey) ||
+                a.game.localeCompare(b.game)
+            );
+            const top = ordered[0];
+            const val = top[allKey];
+            const topSpan = top[spanKey] || {};
+            const ties = ordered
+                .slice(1)
+                .filter(e => e[allKey] === val)
+                .map(e => {
+                    const s = e[spanKey] || {};
+                    return {
+                        username: e.username,
+                        display_name: e.display_name,
+                        fav_color: e.fav_color,
+                        game: e.game,
+                        startDate: s.startDate || '',
+                        endDate: s.endDate || '',
+                        isOngoing: Boolean(s.isOngoing)
+                    };
+                });
+
+            return {
+                value: val,
+                game: top.game,
+                startDate: topSpan.startDate || '',
+                endDate: topSpan.endDate || '',
+                isOngoing: Boolean(topSpan.isOngoing),
+                leader: {
+                    username: top.username,
+                    display_name: top.display_name,
+                    fav_color: top.fav_color
+                },
+                ties
+            };
+        };
+
+        // Build Top 10 all-time individual streak leaderboard across all (player, game) histories
+        const buildAllTimeLeaderboard = (metricKey, limit = 10) => {
+            const runsKey = `${metricKey}Runs`;
+            const entries = [];
+            allGameEntries.forEach(entry => {
+                const runs = entry[runsKey] || [];
+                runs.forEach(run => {
+                    if (run.value > 0) {
+                        entries.push({
+                            username: entry.username,
+                            display_name: entry.display_name,
+                            fav_color: entry.fav_color,
+                            game: entry.game,
+                            value: run.value,
+                            startDate: run.startDate,
+                            endDate: run.endDate,
+                            isOngoing: Boolean(run.isOngoing),
+                            endSortKey: run.endSortKey || 0
+                        });
+                    }
+                });
+            });
+
+            return entries
+                .sort((a, b) =>
+                    (b.value - a.value) ||
+                    (Number(b.isOngoing) - Number(a.isOngoing)) ||
+                    (b.endSortKey - a.endSortKey) ||
+                    a.display_name.localeCompare(b.display_name) ||
+                    a.game.localeCompare(b.game)
+                )
+                .slice(0, limit);
+        };
+
         // Table size distribution for periodRows
         const tables = new Map();
         periodRows.forEach((r, idx) => {
@@ -747,6 +930,18 @@ const dataModule = {
                 win: pickSpotlight('curWin', 'periodBestWin'),
                 notWin: pickSpotlight('curNotWin', 'periodBestNotWin'),
                 last: pickSpotlight('curLast', 'periodBestLast')
+            },
+            allTime: {
+                spotlight: {
+                    win: pickAllTimeSpotlight('allTimeBestWin', 'curWin', 'allTimeBestWinSpan'),
+                    notWin: pickAllTimeSpotlight('allTimeBestNotWin', 'curNotWin', 'allTimeBestNotWinSpan'),
+                    last: pickAllTimeSpotlight('allTimeBestLast', 'curLast', 'allTimeBestLastSpan')
+                },
+                leaderboards: {
+                    win: buildAllTimeLeaderboard('win'),
+                    notWin: buildAllTimeLeaderboard('notWin'),
+                    last: buildAllTimeLeaderboard('last')
+                }
             },
             summary: {
                 totalTables: tables.size,

@@ -120,6 +120,8 @@ const app = {
                     if (this.modules.attributes?.elements?.radarCharts?.length) {
                         this.modules.attributes.elements.radarCharts.forEach(c => { if (c) c.resize(); });
                     }
+                    if (this.modules.attributes?.elements?.corrChart) this.modules.attributes.elements.corrChart.resize();
+                    if (this.modules.attributes?.elements?.bucketChart) this.modules.attributes.elements.bucketChart.resize();
                     if (this.modules.metagame?.elements?.chart) this.modules.metagame.elements.chart.resize();
                 }, 60);
             });

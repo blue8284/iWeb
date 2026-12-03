@@ -7,6 +7,7 @@ const arenaModule = {
         quickControls: null,
         statsContainer: null,
         chartCanvas: null,
+        hallOfFame: null,
         chart: null
     },
 
@@ -21,6 +22,7 @@ const arenaModule = {
         this.elements.quickControls = document.getElementById('arenaQuickControls');
         this.elements.statsContainer = document.getElementById('arenaStats');
         this.elements.chartCanvas = document.getElementById('arenaChart');
+        this.elements.hallOfFame = document.getElementById('arenaHallOfFame');
     },
 
     async render() {
@@ -45,6 +47,9 @@ const arenaModule = {
         if (this.elements.statsContainer) {
             this.elements.statsContainer.innerHTML = '';
         }
+        if (this.elements.hallOfFame) {
+            this.elements.hallOfFame.innerHTML = '';
+        }
 
         // Remove stale empty state on chart container before re-rendering
         const chartParent = this.elements.chartCanvas?.parentElement;
@@ -55,6 +60,7 @@ const arenaModule = {
         if (periodData.length === 0) {
             if (allHistoryRows.length > 0) {
                 this.renderBentoHighlightRow(streakModel, filters, { emptyPeriod: true });
+                this.renderAllTimeHallOfFame(streakModel);
             }
             this.showNoData(filters);
             return;
@@ -63,10 +69,26 @@ const arenaModule = {
         this.renderBentoHighlightRow(streakModel, filters, { emptyPeriod: false });
         this.renderPlayerBentoGrid(streakModel, periodData);
         this.renderChart(periodData);
+        this.renderAllTimeHallOfFame(streakModel);
 
         requestAnimationFrame(() => {
-            animateStaggered('#arenaStats .bento-panel, #arenaStats .player-bento-card', 'animate-fade-in-up', 0.06);
+            animateStaggered('#arenaStats .bento-panel, #arenaStats .player-bento-card, #arenaHallOfFame .hof-card', 'animate-fade-in-up', 0.06);
         });
+    },
+
+    formatShortDate(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+        const [y, m, d] = dateStr.split('-');
+        return `${d}/${m}/${y.slice(2)}`;
+    },
+
+    formatDateSpan(startDate, endDate) {
+        const s = this.formatShortDate(startDate);
+        const e = this.formatShortDate(endDate);
+        if (!s && !e) return '';
+        if (s === e || !s) return e || s;
+        if (!e) return s;
+        return `${s} – ${e}`;
     },
 
     // ── Quick Date Preset Bar ─────────────────────────────────
@@ -175,49 +197,53 @@ const arenaModule = {
         header.className = 'bento-panel-header';
         header.innerHTML = `
             <div class="bento-title-group">
-                <span class="bento-kicker">STREAK RADAR</span>
-                <h3 class="bento-heading">Chuỗi phong độ theo game</h3>
+                <span class="bento-kicker">ALL-TIME RECORDS &amp; LIVE FORM</span>
+                <h3 class="bento-heading">Kỷ lục mọi thời đại &amp; Phong độ hiện tại</h3>
             </div>
-            <span class="bento-meta-note">Tính riêng từng game · Xuyên lịch sử · 2–4 người</span>
+            <span class="bento-meta-note">Tính riêng từng game · Xuyên lịch sử · Bàn 2–4P</span>
         `;
         spotlightPanel.appendChild(header);
 
         const spotGrid = document.createElement('div');
         spotGrid.className = 'spotlight-grid';
 
+        const meta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : { preset: 'TM', label: 'Period' };
+        const periodShortLabel = meta.preset && meta.preset !== 'custom' ? meta.preset : meta.label;
+
         const spotDefs = [
             {
                 key: 'win',
                 tone: 'win',
-                title: 'Chuỗi thắng',
-                activeTag: 'Đang thắng liên tiếp',
-                recordTag: 'Kỷ lục thắng trong kỳ',
-                emptyText: 'Chưa có chuỗi thắng',
-                data: streakModel.spotlight.win
+                title: 'Thắng liên tiếp',
+                tooltip: 'Chuỗi thắng hạng #1 liên tiếp trong cùng một game',
+                emptyText: 'Chưa có kỷ lục thắng',
+                recordData: streakModel.allTime?.spotlight?.win || null,
+                liveData: streakModel.spotlight.win
             },
             {
                 key: 'notWin',
                 tone: 'notwin',
-                title: 'Chuỗi không nhất',
-                activeTag: 'Đang khát thắng',
-                recordTag: 'Dài nhất trong kỳ',
+                title: 'Không thắng',
+                tooltip: 'Chuỗi không về nhất (hạng ≥ 2) liên tiếp trong cùng một game',
                 emptyText: 'Chưa có chuỗi',
-                data: streakModel.spotlight.notWin
+                recordData: streakModel.allTime?.spotlight?.notWin || null,
+                liveData: streakModel.spotlight.notWin
             },
             {
                 key: 'last',
                 tone: 'last',
-                title: 'Chuỗi chót',
-                activeTag: 'Đang đội sổ liên tiếp',
-                recordTag: 'Kỷ lục chót trong kỳ',
+                title: 'Về chót',
+                tooltip: 'Chuỗi về hạng cuối liên tiếp (bàn 2–4 người, loại trừ solo)',
                 emptyText: 'Chưa có chuỗi chót',
-                data: streakModel.spotlight.last
+                recordData: streakModel.allTime?.spotlight?.last || null,
+                liveData: streakModel.spotlight.last
             }
         ];
 
         spotDefs.forEach(def => {
             const card = document.createElement('div');
             card.className = `spotlight-card tone-${def.tone}`;
+            card.title = def.tooltip;
 
             const top = document.createElement('div');
             top.className = 'spotlight-top';
@@ -227,21 +253,21 @@ const arenaModule = {
             `;
             card.appendChild(top);
 
-            if (!def.data || def.data.value === 0) {
+            const rec = def.recordData;
+            const live = def.liveData;
+
+            if (!rec || rec.value === 0) {
                 const emptyBody = document.createElement('div');
                 emptyBody.className = 'spotlight-empty';
                 emptyBody.textContent = def.emptyText;
                 card.appendChild(emptyBody);
             } else {
-                const item = def.data;
-                const modeLabel = item.mode === 'current' ? def.activeTag : def.recordTag;
-
                 const metricRow = document.createElement('div');
                 metricRow.className = 'spotlight-metric-row';
 
                 const valEl = document.createElement('span');
                 valEl.className = 'spotlight-value';
-                valEl.textContent = `${item.value}`;
+                valEl.textContent = `${rec.value}`;
 
                 const unitEl = document.createElement('span');
                 unitEl.className = 'spotlight-unit';
@@ -253,14 +279,21 @@ const arenaModule = {
 
                 const subTag = document.createElement('div');
                 subTag.className = 'spotlight-subtag';
-                subTag.textContent = modeLabel;
+                const spanText = this.formatDateSpan(rec.startDate, rec.endDate);
+                if (rec.isOngoing) {
+                    subTag.textContent = '🏆 Kỷ lục · 🔥 Đang nối dài';
+                } else if (spanText) {
+                    subTag.textContent = `🏆 Kỷ lục · ${spanText}`;
+                } else {
+                    subTag.textContent = '🏆 Kỷ lục mọi thời đại';
+                }
                 card.appendChild(subTag);
 
-                if (item.game) {
+                if (rec.game) {
                     const gameTag = document.createElement('div');
                     gameTag.className = 'spotlight-game-tag';
-                    gameTag.textContent = `🎲 ${item.game}`;
-                    gameTag.title = item.game;
+                    gameTag.textContent = `🎲 ${rec.game}`;
+                    gameTag.title = rec.game;
                     card.appendChild(gameTag);
                 }
 
@@ -269,38 +302,54 @@ const arenaModule = {
                 holder.className = 'spotlight-player-pill';
                 const holderDot = document.createElement('span');
                 holderDot.className = 'chip-dot';
-                holderDot.style.background = item.leader.fav_color;
+                holderDot.style.background = rec.leader.fav_color;
                 const holderName = document.createElement('span');
                 holderName.className = 'holder-name';
-                holderName.textContent = item.leader.display_name;
+                holderName.textContent = rec.leader.display_name;
                 holder.appendChild(holderDot);
                 holder.appendChild(holderName);
                 holder.addEventListener('click', () => {
                     if (window.playerProfileModule) {
-                        window.playerProfileModule.open(item.leader.username);
+                        window.playerProfileModule.open(rec.leader.username);
                     }
                 });
                 card.appendChild(holder);
 
-                if (item.ties && item.ties.length > 0) {
+                if (rec.ties && rec.ties.length > 0) {
                     const tiesEl = document.createElement('div');
                     tiesEl.className = 'spotlight-ties';
-                    const firstTie = item.ties[0];
-                    const extra = item.ties.length > 1 ? ` (+${item.ties.length - 1})` : '';
-                    tiesEl.textContent = `Đồng hạng: ${firstTie.display_name} · ${firstTie.game}${extra}`;
-                    tiesEl.title = item.ties.map(t => `${t.display_name} (${t.game})`).join(', ');
+                    const firstTie = rec.ties[0];
+                    const extra = rec.ties.length > 1 ? ` (+${rec.ties.length - 1})` : '';
+                    tiesEl.textContent = `Đồng kỷ lục: ${firstTie.display_name} · ${firstTie.game}${extra}`;
+                    tiesEl.title = rec.ties.map(t => `${t.display_name} (${t.game})`).join(', ');
                     card.appendChild(tiesEl);
                 }
 
                 const footer = document.createElement('div');
-                footer.className = 'spotlight-footer';
-                if (item.recordValue > 0 && item.recordHolder) {
-                    const recGamePart = item.recordGame ? ` · ${item.recordGame}` : '';
-                    footer.textContent = `Kỷ lục kỳ: ${item.recordHolder.display_name}${recGamePart} (${item.recordValue})`;
-                    footer.title = footer.textContent;
+                footer.className = 'spotlight-footer spotlight-footer-stack';
+
+                const curLine = document.createElement('div');
+                curLine.className = 'spotlight-foot-line';
+                if (live && live.mode === 'current' && live.value > 0) {
+                    const curGamePart = live.game ? ` · ${live.game}` : '';
+                    curLine.innerHTML = `<span class="foot-tag">Đang chạy</span> <strong>${live.leader.display_name}</strong>${curGamePart} (${live.value})`;
+                    curLine.title = `Đang chạy: ${live.leader.display_name}${curGamePart} (${live.value} ván)`;
                 } else {
-                    footer.textContent = `Chưa ghi nhận trong kỳ`;
+                    curLine.innerHTML = `<span class="foot-tag">Đang chạy</span> Chưa có (0)`;
                 }
+
+                const periodLine = document.createElement('div');
+                periodLine.className = 'spotlight-foot-line';
+                if (live && live.recordValue > 0 && live.recordHolder) {
+                    const recGamePart = live.recordGame ? ` · ${live.recordGame}` : '';
+                    periodLine.innerHTML = `<span class="foot-tag">Đỉnh ${periodShortLabel}</span> <strong>${live.recordHolder.display_name}</strong>${recGamePart} (${live.recordValue})`;
+                    periodLine.title = `Đỉnh ${periodShortLabel}: ${live.recordHolder.display_name}${recGamePart} (${live.recordValue} ván)`;
+                } else {
+                    periodLine.innerHTML = `<span class="foot-tag">Đỉnh ${periodShortLabel}</span> Chưa ghi nhận`;
+                }
+
+                footer.appendChild(curLine);
+                footer.appendChild(periodLine);
                 card.appendChild(footer);
             }
 
@@ -314,7 +363,6 @@ const arenaModule = {
         const pulsePanel = document.createElement('section');
         pulsePanel.className = 'bento-panel bento-pulse';
 
-        const meta = filtersModule.getPresetMeta ? filtersModule.getPresetMeta() : { label: 'Period' };
         const pulseHeader = document.createElement('div');
         pulseHeader.className = 'bento-panel-header';
         pulseHeader.innerHTML = `
@@ -445,8 +493,8 @@ const arenaModule = {
         const sectionHeader = document.createElement('div');
         sectionHeader.className = 'arena-section-head';
         sectionHeader.innerHTML = `
-            <h3>🏆 Bảng xếp hạng &amp; Chuỗi từng thành viên</h3>
-            <span class="section-sub-note">Hiển thị chuỗi dài nhất theo từng game (hiện tại xuyên tháng · kỷ lục trong kỳ)</span>
+            <h3>🏆 Bảng xếp hạng &amp; Phong độ thành viên</h3>
+            <span class="section-sub-note">Số lớn: Đang chạy đến ván gần nhất · Dưới: Đỉnh kỳ &amp; Kỷ lục cá nhân (theo từng game)</span>
         `;
         this.elements.statsContainer.appendChild(sectionHeader);
 
@@ -524,29 +572,47 @@ const arenaModule = {
             const streakCells = [
                 {
                     label: 'Thắng',
+                    tooltip: 'Chuỗi thắng hạng #1 liên tiếp',
                     cur: player.current.win,
                     curGame: player.current.winGame,
                     curTies: player.current.winTies || [],
-                    best: player.period.bestWin,
-                    bestGame: player.period.bestWinGame,
+                    periodBest: player.period.bestWin,
+                    periodGame: player.period.bestWinGame,
+                    allBest: player.allTimeBest.win,
+                    allGame: player.allTimeBest.winGame,
+                    allStart: player.allTimeBest.winStart,
+                    allEnd: player.allTimeBest.winEnd,
+                    allOngoing: player.allTimeBest.winOngoing,
                     activeClass: player.current.win >= 2 ? 'is-hot' : (player.current.win === 1 ? 'is-warm' : '')
                 },
                 {
-                    label: 'K.Nhất',
+                    label: 'K.Thắng',
+                    tooltip: 'Chuỗi không thắng (hạng ≥ 2 liên tiếp)',
                     cur: player.current.notWin,
                     curGame: player.current.notWinGame,
                     curTies: player.current.notWinTies || [],
-                    best: player.period.bestNotWin,
-                    bestGame: player.period.bestNotWinGame,
+                    periodBest: player.period.bestNotWin,
+                    periodGame: player.period.bestNotWinGame,
+                    allBest: player.allTimeBest.notWin,
+                    allGame: player.allTimeBest.notWinGame,
+                    allStart: player.allTimeBest.notWinStart,
+                    allEnd: player.allTimeBest.notWinEnd,
+                    allOngoing: player.allTimeBest.notWinOngoing,
                     activeClass: player.current.notWin >= 3 ? 'is-cold' : ''
                 },
                 {
-                    label: 'Chót',
+                    label: 'Về chót',
+                    tooltip: 'Chuỗi về hạng cuối liên tiếp (bàn 2–4P)',
                     cur: player.current.last,
                     curGame: player.current.lastGame,
                     curTies: player.current.lastTies || [],
-                    best: player.period.bestLast,
-                    bestGame: player.period.bestLastGame,
+                    periodBest: player.period.bestLast,
+                    periodGame: player.period.bestLastGame,
+                    allBest: player.allTimeBest.last,
+                    allGame: player.allTimeBest.lastGame,
+                    allStart: player.allTimeBest.lastStart,
+                    allEnd: player.allTimeBest.lastEnd,
+                    allOngoing: player.allTimeBest.lastOngoing,
                     activeClass: player.current.last >= 2 ? 'is-danger' : (player.current.last === 1 ? 'is-warn' : '')
                 }
             ];
@@ -554,6 +620,7 @@ const arenaModule = {
             streakCells.forEach(cell => {
                 const cellEl = document.createElement('div');
                 cellEl.className = `streak-pill ${cell.activeClass}`.trim();
+                cellEl.title = cell.tooltip;
 
                 const labelEl = document.createElement('span');
                 labelEl.className = 'streak-pill-label';
@@ -573,19 +640,28 @@ const arenaModule = {
                     gameEl.textContent = '—';
                 }
 
-                const bestEl = document.createElement('span');
-                bestEl.className = 'streak-pill-best';
-                if (cell.best > 0 && cell.bestGame) {
-                    bestEl.textContent = `Max ${cell.best} · ${cell.bestGame}`;
-                    bestEl.title = `Kỷ lục trong kỳ: ${cell.best} ván (${cell.bestGame})`;
+                const periodEl = document.createElement('span');
+                periodEl.className = 'streak-pill-best';
+                periodEl.textContent = `Kỳ: ${cell.periodBest}`;
+                periodEl.title = cell.periodBest > 0 && cell.periodGame
+                    ? `Đỉnh trong kỳ: ${cell.periodBest} ván (${cell.periodGame})`
+                    : `Đỉnh trong kỳ: ${cell.periodBest}`;
+
+                const allEl = document.createElement('span');
+                allEl.className = 'streak-pill-record';
+                if (cell.allBest > 0 && cell.allGame) {
+                    allEl.textContent = `KL: ${cell.allBest} · ${cell.allGame}`;
+                    const spanStr = this.formatDateSpan(cell.allStart, cell.allEnd);
+                    allEl.title = `Kỷ lục cá nhân: ${cell.allBest} ván (${cell.allGame})${spanStr ? ` · ${spanStr}` : ''}${cell.allOngoing ? ' · Đang nối dài' : ''}`;
                 } else {
-                    bestEl.textContent = `Max: ${cell.best}`;
+                    allEl.textContent = `KL: ${cell.allBest}`;
                 }
 
                 cellEl.appendChild(labelEl);
                 cellEl.appendChild(curEl);
                 cellEl.appendChild(gameEl);
-                cellEl.appendChild(bestEl);
+                cellEl.appendChild(periodEl);
+                cellEl.appendChild(allEl);
                 trio.appendChild(cellEl);
             });
             card.appendChild(trio);
@@ -772,6 +848,139 @@ const arenaModule = {
         });
 
         return { labels: dates, datasets };
+    },
+
+    // ── Bottom Section: All-Time Records Hall of Fame ────────
+
+    renderAllTimeHallOfFame(streakModel) {
+        const container = this.elements.hallOfFame;
+        if (!container || !streakModel?.allTime?.leaderboards) return;
+
+        container.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'arena-section-head hof-section-head';
+        header.innerHTML = `
+            <h3>🏛️ Bảng Vàng Vinh Danh Kỷ Lục (All-Time Hall of Fame)</h3>
+            <span class="section-sub-note">Top 10 chuỗi dài nhất mọi thời đại · Tính riêng từng game · Toàn lịch sử</span>
+        `;
+        container.appendChild(header);
+
+        const boards = [
+            {
+                key: 'win',
+                tone: 'win',
+                title: 'Top 10 Chuỗi Thắng dài nhất',
+                subtitle: 'Chuỗi hạng #1 liên tiếp',
+                entries: streakModel.allTime.leaderboards.win || []
+            },
+            {
+                key: 'notWin',
+                tone: 'notwin',
+                title: 'Top 10 Chuỗi Không thắng dài nhất',
+                subtitle: 'Chuỗi hạng ≥ 2 liên tiếp',
+                entries: streakModel.allTime.leaderboards.notWin || []
+            },
+            {
+                key: 'last',
+                tone: 'last',
+                title: 'Top 10 Chuỗi Về chót dài nhất',
+                subtitle: 'Chuỗi hạng cuối (bàn 2–4P)',
+                entries: streakModel.allTime.leaderboards.last || []
+            }
+        ];
+
+        const grid = document.createElement('div');
+        grid.className = 'hof-grid';
+
+        boards.forEach(board => {
+            const card = document.createElement('section');
+            card.className = `hof-card tone-${board.tone}`;
+
+            const cardHead = document.createElement('div');
+            cardHead.className = 'hof-card-head';
+            cardHead.innerHTML = `
+                <div class="hof-card-title-row">
+                    <span class="spotlight-icon-box">${this.getStreakSvg(board.key)}</span>
+                    <div>
+                        <h4 class="hof-card-title">${board.title}</h4>
+                        <span class="hof-card-sub">${board.subtitle}</span>
+                    </div>
+                </div>
+            `;
+            card.appendChild(cardHead);
+
+            if (board.entries.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'hof-empty';
+                empty.textContent = 'Chưa có dữ liệu kỷ lục.';
+                card.appendChild(empty);
+            } else {
+                const list = document.createElement('div');
+                list.className = 'hof-list';
+
+                const topVal = board.entries[0].value;
+                board.entries.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    const isLeader = item.value === topVal;
+                    row.className = `hof-row${isLeader ? ' is-record-leader' : ''}`;
+
+                    const rankEl = document.createElement('span');
+                    rankEl.className = 'hof-rank';
+                    rankEl.textContent = isLeader ? '👑' : `#${idx + 1}`;
+
+                    const info = document.createElement('div');
+                    info.className = 'hof-player-info';
+
+                    const nameRow = document.createElement('button');
+                    nameRow.type = 'button';
+                    nameRow.className = 'hof-player-btn';
+                    const dot = document.createElement('span');
+                    dot.className = 'chip-dot';
+                    dot.style.background = item.fav_color;
+                    const nameTxt = document.createElement('span');
+                    nameTxt.className = 'hof-player-name';
+                    nameTxt.textContent = item.display_name;
+                    nameRow.appendChild(dot);
+                    nameRow.appendChild(nameTxt);
+                    if (item.isOngoing) {
+                        const liveBadge = document.createElement('span');
+                        liveBadge.className = 'hof-live-badge';
+                        liveBadge.textContent = 'Đang chạy';
+                        nameRow.appendChild(liveBadge);
+                    }
+                    nameRow.addEventListener('click', () => {
+                        if (window.playerProfileModule) {
+                            window.playerProfileModule.open(item.username);
+                        }
+                    });
+
+                    const metaEl = document.createElement('div');
+                    metaEl.className = 'hof-meta';
+                    const spanStr = this.formatDateSpan(item.startDate, item.endDate);
+                    metaEl.textContent = `${item.game}${spanStr ? ` · ${spanStr}` : ''}`;
+                    metaEl.title = metaEl.textContent;
+
+                    info.appendChild(nameRow);
+                    info.appendChild(metaEl);
+
+                    const valBox = document.createElement('div');
+                    valBox.className = 'hof-val-box';
+                    valBox.innerHTML = `<span class="hof-val">${item.value}</span><span class="hof-unit">bàn</span>`;
+
+                    row.appendChild(rankEl);
+                    row.appendChild(info);
+                    row.appendChild(valBox);
+                    list.appendChild(row);
+                });
+
+                card.appendChild(list);
+            }
+
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
     },
 
     showNoData(filters) {

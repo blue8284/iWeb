@@ -1,0 +1,13 @@
+{
+  "snapshots": [
+    {
+      "run_date": "2026-11-27",
+      "generated_at": "2026-11-27T04:22:54+00:00",
+      "data_from": "2025-08-27",
+      "data_to": "2026-11-26",
+      "valid_multiplayer_rows": 3893,
+      "file": "snapshot_2026-11-27.json"
+    }
+  ],
+  "count": 1
+}
