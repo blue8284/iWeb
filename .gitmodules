@@ -1,3 +1,0 @@
-[submodule "imap"]
-	path = imap
-	url = git@github.com:blue8284/iMap.git

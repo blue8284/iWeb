@@ -1,9 +1,8 @@
 # iWeb — Personal Web Apps Hub (`webs`)
 
-Thư mục `webs/` tập trung mã nguồn các ứng dụng web cá nhân, tổ chức theo mô hình **2 web server độc lập** trên VPS (cùng kết nối vào shared PostgreSQL `postgres:5432` khi cần backend), kết hợp một ứng dụng edge tách riêng trên Cloudflare:
+Monorepo chứa các ứng dụng web tĩnh (zero-build, Vanilla HTML/CSS/JS) được phục vụ tập trung qua một **Nginx reverse proxy / aggregator** duy nhất tại [`portfolio/`](portfolio/), cùng các mini-app tách riêng trong repo.
 
-1. **Server `portfolio` (`portfolio-web-1`, `127.0.0.1:8766 -> :80`)**: Nginx aggregator phục vụ nhiều web tĩnh theo path (`portfolio.xuandai.space/<app>/`), gồm **`bga/`** và **`film_dash/`** (kèm proxy `/api/` tới `film-dash-api`), và dự kiến bổ sung `family-finance/`.
-2. **Server `imap` (`imap-web`, `127.0.0.1:8767 -> :80` + `imap-api`)**: Cụm Docker riêng cho **iMap** (`imap.xuandai.space`), lưu mã nguồn tại [`imap/`](imap/) (submodule trỏ tới repo `blue8284/iMap`), dùng `imap-api` (FastAPI) và schema `imap` trong shared PostgreSQL.
+Thay vì mỗi mini-app phải chạy một web server riêng lẻ, các web trên VPS áp dụng mô hình **Single Nginx Aggregator**: một container `nginx:alpine` (`portfolio-web-1`, `127.0.0.1:8766 -> :80`) bind-mount read-only các thư mục app và điều hướng bằng path-based routing (`portfolio.xuandai.space/<app>/`), đồng thời proxy các API request tới backend container khi cần.
 
 ---
 
@@ -11,37 +10,25 @@ Thư mục `webs/` tập trung mã nguồn các ứng dụng web cá nhân, tổ
 
 ```mermaid
 flowchart LR
-    CF["Browser / Cloudflare Tunnel"] -->|"portfolio.xuandai.space\n(127.0.0.1:8766 -> :80)"| Portfolio["Server 1: portfolio-web-1\n(nginx:alpine)"]
-    CF -->|"imap.xuandai.space\n(127.0.0.1:8767 -> :80)"| IMapWeb["Server 2: imap-web\n(nginx:alpine)"]
+    CF["Browser / Cloudflare Tunnel"] -->|"portfolio.xuandai.space\n(127.0.0.1:8766 -> :80)"| Portfolio["portfolio-web-1\n(nginx:alpine)"]
 
     Portfolio -->|"/bga/"| BGA["bga/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/film_dash/"| FilmDash["film_dash/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/api/ & /film_dash/api/"| FilmAPI["film-dash-api:8000\n(FastAPI)"]
     Portfolio -.->|"/family-finance/ (planned)"| FamilyFin["family-finance/\nDashboard chi tiêu gia đình"]
 
-    BGA -.->|"Client CSV fetch"| GSheets["Google Sheets"]
-    FilmDash -.->|"Static snapshots"| FilmJSON["film_dash/data/*.json"]
-
-    IMapWeb -->|"/ (static)"| IMapStatic["imap/public/\nHTML + Vanilla JS + Leaflet"]
-    IMapWeb -->|"/api/"| IMapAPI["imap-api:8000\n(FastAPI)"]
-
+    BGA -.->|"Client CSV fetch\n(Snowflake-lite join)"| GSheets["Google Sheets\n(fact_play + dim_* + agg_*)"]
+    FilmDash -.->|"Static fallback & providers"| FilmJSON["film_dash/data/*.json"]
     FilmAPI -->|"postgres_internal\npostgres:5432"| PG[("Shared PostgreSQL\nDB: main")]
-    IMapAPI -->|"postgres_internal\npostgres:5432 (schema: imap)"| PG
 ```
 
 ### Nguyên lý thiết kế chung
-- **Tách 2 server theo phạm vi app**:
-  - `portfolio/` là **Single Nginx Aggregator** cho các web dùng chung domain `portfolio.xuandai.space` (`bga`, `film_dash`, tương lai `family-finance`), mount thư mục con `:ro`.
-  - `imap/` chạy **stack Docker riêng** (`imap-web` + `imap-api`) vì có hệ thống đăng nhập cookie session, tuyến đường `/api/` riêng và domain riêng (`imap.xuandai.space`).
-- **No build step / No framework ở frontend**: HTML, CSS và Vanilla JS thuần (Leaflet / Chart.js đóng gói cục bộ hoặc CDN).
-- **Quản lý Git thống nhất**:
-  - Repo chính [`blue8284/iWeb`](https://github.com/blue8284/iWeb) quản lý `portfolio/`, `bga/`, `film_dash/`, `family-finance/`, `hen-san-sai-gon/` và tài liệu gốc.
-  - Thư mục [`imap/`](imap/) là git submodule trỏ tới repo [`blue8284/iMap`](https://github.com/blue8284/iMap) (tránh trùng lặp/double-track với thư mục ngoài).
+- **No build step / No framework**: Toàn bộ frontend viết bằng HTML, CSS và Vanilla JS thuần (dùng Chart.js qua CDN cho biểu đồ). Sửa file là có hiệu lực ngay nhờ volume mount trực tiếp.
+- **Read-only mounts (`:ro`)**: Container `portfolio-web-1` mount các thư mục con ở chế độ chỉ đọc; cập nhật mã nguồn được thực hiện từ host/git.
 - **Tách bạch tầng dữ liệu theo nhu cầu từng app**:
   - `bga/` hoàn toàn **serverless/static**: dữ liệu nằm trên Google Sheets, trình duyệt tự tải 4 sheet CSV song song và join theo mô hình *Snowflake-lite* trong JS.
-  - `film_dash/` kết hợp **hybrid**: vừa đọc snapshot JSON tĩnh (`data/*.json`) cho kho phim / watchlist / nền tảng xem, vừa gọi **FastAPI backend** (`film-dash-api`) qua Nginx `/api/` để truy vấn PostgreSQL.
-  - `imap/` dùng **FastAPI + PostgreSQL (`imap` schema)** toàn phần qua `imap-api`.
-  - `hen-san-sai-gon/` là mã nguồn Cloudflare Worker + D1 (bản đồ sân cầu lông TP.HCM), không deploy trong 2 server Docker trên VPS.
+  - `film_dash/` kết hợp **hybrid**: vừa đọc snapshot JSON tĩnh (`data/*.json`) cho kho phim / watchlist / nền tảng xem, vừa gọi **FastAPI backend** (`film-dash-api`) qua Nginx `/api/` để truy vấn trực tiếp PostgreSQL cho các bảng thống kê động.
+  - `hen-san-sai-gon/` là mã nguồn Cloudflare Worker + D1 (bản đồ sân cầu lông TP.HCM), deploy tách riêng trên Cloudflare, không chạy qua `portfolio-web-1`.
 
 ---
 
@@ -50,9 +37,8 @@ flowchart LR
 ```text
 webs/
 ├── README.md                  # Tài liệu kiến trúc tổng thể & sơ đồ deploy
-├── .gitmodules                # Submodule imap -> git@github.com:blue8284/iMap.git
 │
-├── portfolio/                 # Server 1: Nginx aggregator & Docker Compose
+├── portfolio/                 # Nginx aggregator & Docker Compose điều phối chung
 │   ├── docker-compose.yml     # Service portfolio-web-1 (127.0.0.1:8766 -> 80)
 │   ├── nginx.conf             # Path routing (/bga/, /film_dash/) & proxy (/api/)
 │   └── readme.txt             # Ghi chú vận hành nhanh
@@ -98,26 +84,19 @@ webs/
 │   ├── docs/                  # Design specs & plans qua các phiên bản (V2 -> V4)
 │   └── readme.txt             # Ghi chú kiến trúc API, DB sync & changelog
 │
-├── imap/                      # Server 2: iMap v2 (submodule blue8284/iMap)
-│   ├── docker-compose.yml     # Stack imap-web (127.0.0.1:8767 -> 80) + imap-api
-│   ├── nginx/default.conf     # Static + proxy /api/ -> imap-api:8000
-│   ├── api/                   # FastAPI backend, migrations & pytest suite
-│   ├── public/                # Frontend HTML/CSS/JS + Leaflet
-│   └── tests/                 # Node timeline unit tests
-│
 ├── hen-san-sai-gon/           # Hẹn Sân Sài Gòn — Bản đồ sân cầu lông TP.HCM (Cloudflare Worker + D1)
 │   ├── public/                # Static frontend + CSV/GeoJSON sân cầu lông
 │   ├── worker/                # Cloudflare Worker API
 │   └── drizzle/               # D1 SQLite migrations
 │
-└── family-finance/            # Kế hoạch dashboard tài chính gia đình (PLAN.md)
+└── family-finance/            # Kế hoạch & triển khai dashboard tài chính gia đình
 ```
 
 ---
 
 ## Chi tiết từng thành phần
 
-### 1. [`portfolio/`](portfolio/) — Server 1: Nginx Aggregator (`127.0.0.1:8766`)
+### 1. [`portfolio/`](portfolio/) — Nginx Aggregator (`127.0.0.1:8766`)
 - **Container**: `portfolio-web-1` (`nginx:alpine`), expose nội bộ `127.0.0.1:8766:80` để Cloudflare Tunnel trỏ vào `portfolio.xuandai.space`.
 - **Routing trong [`portfolio/nginx.conf`](portfolio/nginx.conf)**:
   - `/bga/` → `../bga/`
@@ -125,12 +104,7 @@ webs/
   - `/film_dash/api/` và `/api/` → `proxy_pass http://film-dash-api:8000/api/`
   - `/` → `404` (chỉ phục vụ các route đã khai báo)
 
-### 2. [`imap/`](imap/) — Server 2: iMap v2 (`127.0.0.1:8767`)
-- **Container**: `imap-web` (`nginx:alpine`, `127.0.0.1:8767:80`) + `imap-api` (FastAPI `uvicorn` cổng `8000`), trỏ từ Cloudflare Tunnel `imap.xuandai.space`.
-- **Database**: Kết nối shared PostgreSQL (`postgres:5432`, DB `main`, schema `imap`) qua external network `postgres_internal`.
-- **Repo Git**: Submodule trỏ tới [`blue8284/iMap`](https://github.com/blue8284/iMap). Khi cập nhật code iMap, commit & push trong `webs/imap/`, sau đó cập nhật con trỏ submodule ở `webs/`.
-
-### 3. [`bga/`](bga/) — Board Game Arena Dashboard
+### 2. [`bga/`](bga/) — Board Game Arena Dashboard
 Dashboard theo dõi thành tích chơi board game của nhóm người chơi, hoạt động hoàn toàn phía client.
 
 - **Mô hình dữ liệu (*Snowflake-lite*)**: [`bga/data.js`](bga/data.js) fetch song song 4 sheet từ Google Sheets (xuất CSV, fallback qua CORS proxy khi cần):
@@ -147,7 +121,7 @@ Dashboard theo dõi thành tích chơi board game của nhóm người chơi, ho
 - **Lưu ý cấu trúc file trong `bga/`**: [`bga/index.html`](bga/index.html) hiện load các file JS nằm trực tiếp ở thư mục gốc `bga/` (`utils.js`, `data.js`, `filters.js`, `arena.js`, `rivalries.js`, `attributes.js`, `metagame.js`, `main.js`) và chỉ lấy `player-profile.js` từ `bga/modules/`. Các file còn lại trong `bga/modules/` (`arena.js`, `rivalries.js`, `metagame.js`, `metagame.js.backup`) là các bản tách module trước đó/tham khảo.
 - **Kiểm thử**: Có unit test cho date preset & streak logic tại [`bga/tests/presets-and-streaks.test.js`](bga/tests/presets-and-streaks.test.js).
 
-### 4. [`film_dash/`](film_dash/) — Personal Film Library Dashboard (V4)
+### 3. [`film_dash/`](film_dash/) — Personal Film Library Dashboard (V4)
 Dashboard quản lý và khám phá kho phim cá nhân (tích hợp link tải Fshare), thiết kế theo giao diện *Night Cinema* (tông tối, đỏ Netflix + vàng IMDb, font `DM Serif Display`).
 
 - **Các module giao diện**:
@@ -166,23 +140,17 @@ Dashboard quản lý và khám phá kho phim cá nhân (tích hợp link tải F
 
 ## Chạy và kiểm tra nhanh
 
-**Server 1 (`portfolio` — `bga` + `film_dash`):**
+Khởi chạy Nginx aggregator (cần chạy từ thư mục `portfolio/`):
+
 ```bash
 cd portfolio
 docker compose up -d
 ```
 
-**Server 2 (`imap`):**
-```bash
-cd imap
-docker compose up -d --build
-```
+Chạy unit test cho logic date presets & streaks của BGA:
 
-**Kiểm thử nhanh:**
 ```bash
 node --test bga/tests/presets-and-streaks.test.js
-node --test imap/tests/timeline.test.mjs
-docker exec imap-api pytest -q /app/tests/test_ux_redesign.py /app/tests/test_auth_and_places.py
 ```
 
 > **Lưu ý khi chỉnh sửa**:
