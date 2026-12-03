@@ -9,3 +9,6 @@ services:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
       - ../bga:/usr/share/nginx/sites/bga:ro
       - ../film_dash:/usr/share/nginx/sites/film_dash:ro
+      - ../family-finance:/usr/share/nginx/sites/family-finance:ro
+      - /home/ubuntu/docker/family_finance_runtime/snapshots/snapshot.json:/usr/share/nginx/sites/family-finance/data/snapshot.json:ro
+      - /home/ubuntu/docker/family_finance_runtime/nginx/.htpasswd:/etc/nginx/family_finance.htpasswd:ro

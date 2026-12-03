@@ -15,7 +15,7 @@ flowchart LR
     Portfolio -->|"/bga/"| BGA["bga/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/film_dash/"| FilmDash["film_dash/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/api/ & /film_dash/api/"| FilmAPI["film-dash-api:8000\n(FastAPI)"]
-    Portfolio -.->|"/family-finance/ (planned)"| FamilyFin["family-finance/\nDashboard chi tiêu gia đình"]
+    Portfolio -->|"/family-finance/ (Basic Auth)"| FamilyFin["family-finance/\nDashboard chi tiêu gia đình"]
 
     BGA -.->|"Client CSV fetch\n(Snowflake-lite join)"| GSheets["Google Sheets\n(fact_play + dim_* + agg_*)"]
     FilmDash -.->|"Static fallback & providers"| FilmJSON["film_dash/data/*.json"]

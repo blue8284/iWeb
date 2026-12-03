@@ -1,0 +1,48 @@
+{
+  "Mapping": [
+    ["Pattern", "Name", null, null, "Name", "Cate", null, "mã", "thẻ", "from", "to"],
+    ["MART", "Cửa hàng A", null, null, "Cửa hàng A", "Mart", null, "1111", "Thẻ Gia Đình 1", "20", "19"],
+    ["COFFEE", "Quán Cà Phê B", null, null, "Quán Cà Phê B", "Food & Drink", null, "2222", "Thẻ Gia Đình 2", "26", "25"],
+    ["TRA THE", "Trả thẻ", null, null, "Trả thẻ", "Plus", null, "3333", "Thẻ Debit", "1", "31"],
+    [null, null, null, null, null, null, null, "4444", "Tài khoản chính", "1", "31"]
+  ],
+  "Credit": [
+    ["Received date", "Card Type", "Last 4", "Amount", "TransDate", "Status", "Mess ID", "PayTo", "PayFor", "is read", "tele_mess_ID", "cate1", "cate2", "Transaction Date", "mapping", "def", "Month", "report_date"],
+    ["2026-10-18 10:00:00", "Visa", "1111", -500000, "2026-10-18 09:58:00", "Thành công", "msg-c1", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-10", "2026-10"],
+    ["2026-10-22 23:55:00", "Visa", "1111", -300000, "2026-10-22 23:50:00", "Thành công", "msg-c2", "COFFEE HOUSE", "", "0", "", "", "", "", "Quán Cà Phê B", "Food & Drink", "2026-10", "2026-11"],
+    ["2026-10-22 23:56:00", "Visa", "1111", -300000, "2026-10-22 23:50:00", "Thành công", "msg-c2", "COFFEE HOUSE", "", "0", "", "", "", "", "Quán Cà Phê B", "Food & Drink", "2026-10", "2026-11"],
+    ["2026-10-23 08:00:00", "Visa", "1111", -200000, "2026-10-23 08:00:00", "Thành công", "msg-c-conflict", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-10", "2026-11"],
+    ["2026-10-23 08:05:00", "Visa", "1111", -250000, "2026-10-23 08:05:00", "Thành công", "msg-c-conflict", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-10", "2026-11"],
+    ["2026-10-24 12:00:00", "Visa", "1111", 400000, "2026-10-24 12:00:00", "Hủy", "msg-c3", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-10", "2026-11"],
+    ["2026-10-25 12:00:00", "VISA", "2222", 800000, "2026-10-25 12:00:00", "Thành công", "msg-c4", "TRA THE TIN DUNG", "", "0", "", "thanh toán sao kê", "", "", "Trả thẻ", "Plus", "2026-10", "2026-10"],
+    ["2026-11-02 10:00:00", "Visa", "1111", 100000, "2026-11-02 10:00:00", "Thành công", "msg-c5", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-11", "2026-11"],
+    ["2026-11-03 10:00:00", "Visa", "1111", 950000, "2026-11-03 10:00:00", "Thành công", "msg-c6", "UNMATCHED SHOP", "", "0", "", "", "", "", "Shop Lạ", "Shopping", "2026-11", "2026-11"],
+    ["2026-11-04 10:00:00", "Visa", "1111", -150000, "2026-11-04 10:00:00", "Thành công", "msg-c7", "NEW VENDOR", "", "0", "", "", "", "", "", "Unknown", "2026-11", "2026-11"],
+    ["2026-11-05 10:00:00", "Visa", "3333", -120000, "2026-11-05 10:00:00", "Thành công", "msg-c8", "COFFEE HOUSE", "", "0", "", "", "", "", "Quán Cà Phê B", "Food & Drink", "2026-11", "2026-11"],
+    ["2026-11-06 10:00:00", "Visa", "1111", "#NUM!", "2026-11-06 10:00:00", "Thành công", "msg-c9", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-11", "2026-11"],
+    ["2026-12-01 09:00:00", "Visa", "1111", -250000, "2026-12-01 08:55:00", "Thành công", "msg-c10", "MART STORE", "", "0", "", "", "", "", "Cửa hàng A", "Mart", "2026-12", "2026-12"],
+    ["2026-12-02 18:00:00", "VISA", "2222", -180000, "2026-12-02 17:58:00", "Thành công", "msg-c11", "COFFEE HOUSE", "", "0", "", "", "", "", "Quán Cà Phê B", "Food & Drink", "2026-12", "2026-12"]
+  ],
+  "Debit": [
+    ["Received date", "Card Type", "Last 4", "Amount", "TransDate", "Status", "Mess ID", "Account number", "Beneficiary", "Describe", "is read", "tele_messid", "cate1", "cate2", "report_month"],
+    ["2026-10-10 11:00:00", "Debit", "4444", -2000000, "2026-10-10 11:00:00", "Success", "msg-d1", "0001", "TK Noi Bo", "Chuyen noi bo", "0", "", "chuyển nội bộ", "chuyển nội bộ", "2026-10"],
+    ["2026-10-12 12:00:00", "Debit", "4444", -1400000, "2026-10-12 12:00:00", "Success", "msg-d2", "0002", "BQL", "Thanh toan phi quan ly", "0", "", "phí quản lý", "phí quản lý", "2026-10"],
+    ["2026-10-15 19:00:00", "Debit", "4444", -450000, "2026-10-15 19:00:00", "Success", "msg-d3", "0003", "Nhom Cau Long", "Dat san", "0", "", "cầu lông chi hộ", "", "2026-10"],
+    ["2026-11-12 14:00:00", "Debit", "4444", -90000, "", "Success", "msg-d4", "0004", "Quan Com", "Com trua", "0", "", "", "cơm trưa", "2026-11"],
+    ["2026-11-15 14:00:00", "Debit", "4444", -75000, "2026-11-15 14:00:00", "Success", "msg-d5", "0005", "Nguoi La", "Ck", "0", "", "", "khác", "2026-11"],
+    ["2026-12-02 11:30:00", "Debit", "4444", -110000, "2026-12-02 11:29:00", "Success", "msg-d6", "0004", "Quan Com", "Com trua", "0", "", "cơm trưa", "cơm trưa", "2026-12"]
+  ],
+  "Apartment management fee": [
+    ["Month", "amount"],
+    ["2026-10-01", 1400000],
+    ["2026-11-01", 1450000],
+    ["2026-12-01", 1480000]
+  ],
+  "Report": [
+    [null, "Month", "2026-10", null, "Total paid", -500000],
+    [null],
+    [null, null, null, "1111", "2222"],
+    [null, "Cate", "Detail", "Thẻ Gia Đình 1", "Thẻ Gia Đình 2"],
+    [null, "Total", null, -500000, 0]
+  ]
+}

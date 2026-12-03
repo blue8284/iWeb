@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T21:00:00+07:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "data_status": "ok",
+  "sources": [
+    "Credit",
+    "Debit",
+    "Mapping",
+    "Apartment management fee"
+  ],
+  "covered_accounts": [
+    "Thẻ A (Demo) (credit)",
+    "Thẻ B (Demo) (credit)",
+    "Thẻ Debit (Demo) (credit)",
+    "Tài khoản chính (Demo) (debit)"
+  ],
+  "stats": {
+    "total_records": 18,
+    "duplicates_merged": 1,
+    "excluded_counts": {
+      "cancelled_or_failed": 1
+    }
+  },
+  "reconciliation": {
+    "month": "2026-10",
+    "report_total_vnd": 500000,
+    "pipeline_report_scope_vnd": 500000,
+    "pipeline_all_credit_vnd": 500000,
+    "diff_report_scope_vnd": 0,
+    "scope_note": "Report!F1 cộng D5:G5 theo report_date của 4 thẻ tín dụng, không gồm Debit Visa và tài khoản Debit."
+  },
+  "upcoming_due_30d": [
+    {
+      "id": "stmt-2026-12-Thẻ A (Demo)",
+      "kind": "card_statement",
+      "title": "Sao kê Thẻ A (Demo) (2026-12)",
+      "account_alias": "Thẻ A (Demo)",
+      "statement_month": "2026-12",
+      "due_date": "2026-12-05",
+      "amount_vnd": 250000,
+      "status": "scheduled"
+    },
+    {
+      "id": "stmt-2026-12-Thẻ B (Demo)",
+      "kind": "card_statement",
+      "title": "Sao kê Thẻ B (Demo) (2026-12)",
+      "account_alias": "Thẻ B (Demo)",
+      "statement_month": "2026-12",
+      "due_date": "2026-12-15",
+      "amount_vnd": 180000,
+      "status": "scheduled"
+    },
+    {
+      "id": "apt-2026-12",
+      "kind": "management_fee",
+      "title": "Phí quản lý căn hộ (2026-12)",
+      "account_alias": "BQL Căn hộ",
+      "statement_month": "2026-12",
+      "due_date": "2026-12-10",
+      "amount_vnd": 1480000,
+      "status": "scheduled"
+    }
+  ],
+  "missing_due_date_items": [
+    {
+      "id": "stmt-2026-12-Thẻ Debit (Demo)",
+      "kind": "card_statement",
+      "title": "Sao kê Thẻ Debit (Demo) (2026-12)",
+      "account_alias": "Thẻ Debit (Demo)",
+      "statement_month": "2026-12",
+      "due_date": null,
+      "amount_vnd": 120000,
+      "status": "unpaid"
+    }
+  ],
+  "available_months": [
+    "2026-10",
+    "2026-11",
+    "2026-12"
+  ],
+  "default_month": "2026-12",
+  "months": {
+    "2026-10": {
+      "month": "2026-10",
+      "net_spending_vnd": 2200000,
+      "budget_remaining_vnd": 1100000,
+      "reimbursable_vnd": 450000,
+      "internal_transfer_vnd": 2000000,
+      "card_payment_vnd": 800000,
+      "needs_review_excluded_count": 2,
+      "needs_review_excluded_vnd": 450000,
+      "missing_category_count": 0,
+      "categories": [
+        {
+          "category": "Phí quản lý",
+          "actual_vnd": 1400000,
+          "budget_vnd": 1500000,
+          "remaining_vnd": 100000,
+          "over_budget": false
+        },
+        {
+          "category": "Siêu thị & Mart",
+          "actual_vnd": 500000,
+          "budget_vnd": 1000000,
+          "remaining_vnd": 500000,
+          "over_budget": false
+        },
+        {
+          "category": "Ăn uống",
+          "actual_vnd": 300000,
+          "budget_vnd": 800000,
+          "remaining_vnd": 500000,
+          "over_budget": false
+        }
+      ],
+      "statements": [
+        {
+          "id": "stmt-2026-10-Thẻ A (Demo)",
+          "kind": "card_statement",
+          "title": "Sao kê Thẻ A (Demo) (2026-10)",
+          "account_alias": "Thẻ A (Demo)",
+          "statement_month": "2026-10",
+          "due_date": "2026-10-05",
+          "amount_vnd": 500000,
+          "status": "unpaid"
+        }
+      ],
+      "needs_review": [
+        {
+          "id": "a7acb425673a",
+          "source": "credit",
+          "account_alias": "Thẻ A (Demo)",
+          "transaction_date": "2026-10-23 08:00",
+          "amount_vnd": 200000,
+          "category": "Cần duyệt",
+          "review_reason": "duplicate_conflict",
+          "merchant_label": "Cửa hàng A",
+          "in_total": false
+        },
+        {
+          "id": "a7acb425673a",
+          "source": "credit",
+          "account_alias": "Thẻ A (Demo)",
+          "transaction_date": "2026-10-23 08:05",
+          "amount_vnd": 250000,
+          "category": "Cần duyệt",
+          "review_reason": "duplicate_conflict",
+          "merchant_label": "Cửa hàng A",
+          "in_total": false
+        }
+      ],
+      "comparison": {
+        "prev_month": "2026-09",
+        "is_same_day_comparison": false,
+        "compared_through_day": 31,
+        "prev_period_spending_vnd": 0,
+        "label": "Cả tháng 10 so với tháng 09"
+      }
+    },
+    "2026-11": {
+      "month": "2026-11",
+      "net_spending_vnd": 260000,
+      "budget_remaining_vnd": 3190000,
+      "reimbursable_vnd": 0,
+      "internal_transfer_vnd": 0,
+      "card_payment_vnd": 0,
+      "needs_review_excluded_count": 3,
+      "needs_review_excluded_vnd": 1025000,
+      "missing_category_count": 1,
+      "categories": [
+        {
+          "category": "Ăn uống",
+          "actual_vnd": 210000,
+          "budget_vnd": 800000,
+          "remaining_vnd": 590000,
+          "over_budget": false
+        },
+        {
+          "category": "Chưa phân loại",
+          "actual_vnd": 150000,
+          "budget_vnd": null,
+          "remaining_vnd": null,
+          "over_budget": false
+        },
+        {
+          "category": "Phí quản lý",
+          "actual_vnd": 0,
+          "budget_vnd": 1500000,
+          "remaining_vnd": 1500000,
+          "over_budget": false
+        },
+        {
+          "category": "Siêu thị & Mart",
+          "actual_vnd": -100000,
+          "budget_vnd": 1000000,
+          "remaining_vnd": 1100000,
+          "over_budget": false
+        }
+      ],
+      "statements": [
+        {
+          "id": "stmt-2026-11-Thẻ A (Demo)",
+          "kind": "card_statement",
+          "title": "Sao kê Thẻ A (Demo) (2026-11)",
+          "account_alias": "Thẻ A (Demo)",
+          "statement_month": "2026-11",
+          "due_date": "2026-11-05",
+          "amount_vnd": 450000,
+          "status": "unpaid"
+        }
+      ],
+      "needs_review": [
+        {
+          "id": "d14d4b32d6a7",
+          "source": "credit",
+          "account_alias": "Thẻ A (Demo)",
+          "transaction_date": "2026-11-03 10:00",
+          "amount_vnd": 950000,
+          "category": "Mua sắm",
+          "review_reason": "unmatched_refund",
+          "merchant_label": "Shop Lạ",
+          "in_total": false
+        },
+        {
+          "id": "b7fdd2f09455",
+          "source": "credit",
+          "account_alias": "Thẻ A (Demo)",
+          "transaction_date": "2026-11-06 10:00",
+          "amount_vnd": 0.0,
+          "category": "Cần duyệt",
+          "review_reason": "invalid_amount",
+          "merchant_label": "Cửa hàng A",
+          "in_total": false
+        },
+        {
+          "id": "91798fe60088",
+          "source": "debit",
+          "account_alias": "Tài khoản chính (Demo)",
+          "transaction_date": "2026-11-15 14:00",
+          "amount_vnd": 75000,
+          "category": "Cần duyệt",
+          "review_reason": "needs_classification",
+          "merchant_label": "khác",
+          "in_total": false
+        },
+        {
+          "id": "e5f392f5c2f6",
+          "source": "credit",
+          "account_alias": "Thẻ A (Demo)",
+          "transaction_date": "2026-11-04 10:00",
+          "amount_vnd": 150000,
+          "category": "Chưa phân loại",
+          "review_reason": "missing_category",
+          "merchant_label": "Cửa hàng chưa map",
+          "in_total": true
+        }
+      ],
+      "comparison": {
+        "prev_month": "2026-10",
+        "is_same_day_comparison": false,
+        "compared_through_day": 31,
+        "prev_period_spending_vnd": 2200000,
+        "label": "Cả tháng 11 so với tháng 10"
+      }
+    },
+    "2026-12": {
+      "month": "2026-12",
+      "net_spending_vnd": 540000,
+      "budget_remaining_vnd": 2760000,
+      "reimbursable_vnd": 0,
+      "internal_transfer_vnd": 0,
+      "card_payment_vnd": 0,
+      "needs_review_excluded_count": 0,
+      "needs_review_excluded_vnd": 0,
+      "missing_category_count": 0,
+      "categories": [
+        {
+          "category": "Ăn uống",
+          "actual_vnd": 290000,
+          "budget_vnd": 800000,
+          "remaining_vnd": 510000,
+          "over_budget": false
+        },
+        {
+          "category": "Siêu thị & Mart",
+          "actual_vnd": 250000,
+          "budget_vnd": 1000000,
+          "remaining_vnd": 750000,
+          "over_budget": false
+        },
+        {
+          "category": "Phí quản lý",
+          "actual_vnd": 0,
+          "budget_vnd": 1500000,
+          "remaining_vnd": 1500000,
+          "over_budget": false
+        }
+      ],
+      "statements": [
+        {
+          "id": "stmt-2026-12-Thẻ A (Demo)",
+          "kind": "card_statement",
+          "title": "Sao kê Thẻ A (Demo) (2026-12)",
+          "account_alias": "Thẻ A (Demo)",
+          "statement_month": "2026-12",
+          "due_date": "2026-12-05",
+          "amount_vnd": 250000,
+          "status": "scheduled"
+        },
+        {
+          "id": "stmt-2026-12-Thẻ B (Demo)",
+          "kind": "card_statement",
+          "title": "Sao kê Thẻ B (Demo) (2026-12)",
+          "account_alias": "Thẻ B (Demo)",
+          "statement_month": "2026-12",
+          "due_date": "2026-12-15",
+          "amount_vnd": 180000,
+          "status": "scheduled"
+        },
+        {
+          "id": "stmt-2026-12-Thẻ Debit (Demo)",
+          "kind": "card_statement",
+          "title": "Sao kê Thẻ Debit (Demo) (2026-12)",
+          "account_alias": "Thẻ Debit (Demo)",
+          "statement_month": "2026-12",
+          "due_date": null,
+          "amount_vnd": 120000,
+          "status": "unpaid"
+        }
+      ],
+      "needs_review": [],
+      "comparison": {
+        "prev_month": "2026-11",
+        "is_same_day_comparison": true,
+        "compared_through_day": 3,
+        "prev_period_spending_vnd": -100000,
+        "label": "01–03/12 so với 01–03/11"
+      }
+    }
+  }
+}

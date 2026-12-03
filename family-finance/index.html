@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Tài chính gia đình — Báo cáo chi tiêu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">₫</span>
+        <div>
+          <h1>Tài chính gia đình</h1>
+          <p class="subtitle">Theo dõi chi tiêu, ngân sách &amp; khoản đến hạn</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="month-picker" for="month-select">
+          <span>Tháng</span>
+          <select id="month-select" aria-label="Chọn tháng báo cáo"></select>
+        </label>
+        <button id="btn-reload" class="btn-secondary" type="button">Làm mới</button>
+      </div>
+    </div>
+    <div id="status-banner" class="status-banner" hidden role="status"></div>
+  </header>
+
+  <main id="app" class="container">
+    <section id="loading-state" class="state-card">
+      <p>Đang tải dữ liệu báo cáo...</p>
+    </section>
+
+    <section id="error-state" class="state-card state-error" hidden>
+      <h2>Không tải được dữ liệu</h2>
+      <p id="error-message"></p>
+    </section>
+
+    <div id="dashboard-content" hidden>
+      <!-- Khối 1: Tổng quan tháng -->
+      <section class="section" aria-labelledby="sec-overview">
+        <div class="section-head">
+          <h2 id="sec-overview">1. Tổng quan tháng <span id="overview-month-label"></span></h2>
+          <span id="meta-updated" class="meta-pill"></span>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Tổng chi ròng đã ghi nhận</span>
+            <strong id="kpi-net-spending" class="kpi-value">—</strong>
+            <small id="kpi-comparison" class="kpi-note"></small>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Ngân sách còn lại (nhóm có hạn mức)</span>
+            <strong id="kpi-budget-remaining" class="kpi-value">—</strong>
+            <small id="kpi-budget-note" class="kpi-note"></small>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Còn phải trả trong 30 ngày tới</span>
+            <strong id="kpi-due-30d" class="kpi-value">—</strong>
+            <small id="kpi-due-note" class="kpi-note"></small>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Cần duyệt (chưa vào tổng)</span>
+            <strong id="kpi-review-excluded" class="kpi-value">—</strong>
+            <small id="kpi-review-note" class="kpi-note"></small>
+          </article>
+        </div>
+
+        <div class="source-strip">
+          <div><strong>Nguồn dữ liệu:</strong> <span id="meta-sources">—</span></div>
+          <div><strong>Tài khoản bao phủ:</strong> <span id="meta-accounts">—</span></div>
+          <div id="meta-reconciliation" hidden></div>
+        </div>
+      </section>
+
+      <!-- Khối 2: Chi theo nhóm và ngân sách -->
+      <section class="section" aria-labelledby="sec-categories">
+        <div class="section-head">
+          <h2 id="sec-categories">2. Chi theo nhóm và ngân sách</h2>
+          <div class="extra-flows" id="extra-flows"></div>
+        </div>
+
+        <div class="card table-wrap">
+          <table class="data-table" id="category-table">
+            <thead>
+              <tr>
+                <th>Nhóm chi</th>
+                <th class="num">Ngân sách</th>
+                <th class="num">Thực chi</th>
+                <th class="num">Còn lại / Vượt</th>
+                <th>Tiến độ</th>
+              </tr>
+            </thead>
+            <tbody id="category-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Khối 3: Xu hướng 6 tháng -->
+      <section class="section" aria-labelledby="sec-trend">
+        <div class="section-head">
+          <h2 id="sec-trend">3. Xu hướng 6 tháng</h2>
+          <span id="trend-compare-note" class="meta-pill"></span>
+        </div>
+
+        <div class="trend-grid">
+          <div class="card chart-card">
+            <h3>Tổng chi ròng theo tháng giao dịch</h3>
+            <div id="trend-chart" class="trend-bars"></div>
+          </div>
+          <div class="card">
+            <h3>Nhóm chi lớn trong 6 tháng</h3>
+            <div id="trend-top-cats" class="top-cats-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khối 4: Sao kê và khoản đến hạn -->
+      <section class="section" aria-labelledby="sec-due">
+        <div class="section-head">
+          <h2 id="sec-due">4. Sao kê và khoản đến hạn</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Khoản đến hạn trong 30 ngày tới</h3>
+            <ul id="due-list" class="item-list"></ul>
+            <div id="missing-due-box" class="missing-due" hidden>
+              <h4>Khoản thiếu ngày đến hạn</h4>
+              <ul id="missing-due-list" class="item-list compact"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Sao kê thẻ kỳ <span id="stmt-month-label"></span></h3>
+            <ul id="statement-list" class="item-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khối 5: Cần duyệt -->
+      <section class="section" aria-labelledby="sec-review">
+        <div class="section-head">
+          <h2 id="sec-review">5. Giao dịch cần duyệt</h2>
+          <div class="filter-row">
+            <select id="filter-reason" aria-label="Lọc theo lý do">
+              <option value="">Tất cả lý do</option>
+            </select>
+            <select id="filter-source" aria-label="Lọc theo nguồn">
+              <option value="">Tất cả nguồn</option>
+              <option value="credit">Credit</option>
+              <option value="debit">Debit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Nguồn / Tài khoản</th>
+                <th>Nhãn giao dịch</th>
+                <th>Lý do</th>
+                <th>Tính vào tổng</th>
+                <th class="num">Số tiền</th>
+              </tr>
+            </thead>
+            <tbody id="review-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
