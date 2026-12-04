@@ -44,6 +44,7 @@ a {
 }
 
 .cv-header {
+  flex-direction: row;
   padding-bottom: 12px;
   gap: 16px;
 }
@@ -114,6 +115,11 @@ a {
   margin-bottom: 11px;
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.exp-header,
+.exp-subrole {
+  flex-direction: row;
 }
 
 .exp-bullets,
