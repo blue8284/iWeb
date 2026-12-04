@@ -12,10 +12,10 @@ Thay vì mỗi mini-app phải chạy một web server riêng lẻ, các web tr�
 flowchart LR
     CF["Browser / Cloudflare Tunnel"] -->|"portfolio.xuandai.space\n(127.0.0.1:8766 -> :80)"| Portfolio["portfolio-web-1\n(nginx:alpine)"]
 
+    Portfolio -->|"/"| CV["cv/\nCV & Portfolio (Static + Print PDF)"]
     Portfolio -->|"/bga/"| BGA["bga/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/film_dash/"| FilmDash["film_dash/\nStatic HTML + Vanilla JS"]
     Portfolio -->|"/api/ & /film_dash/api/"| FilmAPI["film-dash-api:8000\n(FastAPI)"]
-    Portfolio -->|"/family-finance/ (Basic Auth)"| FamilyFin["family-finance/\nDashboard chi tiêu gia đình"]
 
     BGA -.->|"Client CSV fetch\n(Snowflake-lite join)"| GSheets["Google Sheets\n(fact_play + dim_* + agg_*)"]
     FilmDash -.->|"Static fallback & providers"| FilmJSON["film_dash/data/*.json"]
@@ -99,10 +99,11 @@ webs/
 ### 1. [`portfolio/`](portfolio/) — Nginx Aggregator (`127.0.0.1:8766`)
 - **Container**: `portfolio-web-1` (`nginx:alpine`), expose nội bộ `127.0.0.1:8766:80` để Cloudflare Tunnel trỏ vào `portfolio.xuandai.space`.
 - **Routing trong [`portfolio/nginx.conf`](portfolio/nginx.conf)**:
+  - `/` → `../cv/` (trang CV & Portfolio chính, kèm `Cache-Control: no-cache`; chặn `/docs/`, `/tests/`, `/scripts/`)
   - `/bga/` → `../bga/`
   - `/film_dash/` → `../film_dash/` (kèm `Cache-Control: no-cache` để trình duyệt/CDN luôn revalidate file JS/CSS mới)
   - `/film_dash/api/` và `/api/` → `proxy_pass http://film-dash-api:8000/api/`
-  - `/` → `404` (chỉ phục vụ các route đã khai báo)
+  - `/family-finance/` → tạm tắt (comment out trong `nginx.conf` và `docker-compose.yml`)
 
 ### 2. [`bga/`](bga/) — Board Game Arena Dashboard
 Dashboard theo dõi thành tích chơi board game của nhóm người chơi, hoạt động hoàn toàn phía client.

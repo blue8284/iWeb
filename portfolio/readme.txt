@@ -2,13 +2,15 @@ App: portfolio (nginx aggregator for static sites)
 Chức năng: Single nginx container serving multiple static mini-sites under portfolio.xuandai.space via path-based routing
 Trạng thái: active
 Path: ~/docker/webs/portfolio/
-Dependencies: ../bga/ and ../film_dash/ directories must exist (bind-mounted read-only)
+Dependencies: ../cv/, ../bga/ and ../film_dash/ directories must exist (bind-mounted read-only)
 Cách chạy: docker compose up -d
 Container: portfolio-web-1 (nginx:alpine)
 Port: 127.0.0.1:8766 → container 80
 Routes:
+  - portfolio.xuandai.space/            → ~/docker/webs/cv/
   - portfolio.xuandai.space/bga/        → ~/docker/webs/bga/
   - portfolio.xuandai.space/film_dash/  → ~/docker/webs/film_dash/
+  (family-finance route commented out / on hold)
 Sub-apps:
   - bga/         — Board game arena webapp (static JS/HTML), served via nginx alias
   - film_dash/   — Film dashboard (static JS/HTML/JSON data), served via nginx alias
