@@ -1,0 +1,13 @@
+keywords	type	category
+chuyển nội bộ|internal	internal_transfer	Chuyển nội bộ
+trả thẻ|thanh toán sao kê|card payment	card_payment	Trả thẻ
+chi hộ|chia tiền|chia cầu lông|trả hộ	reimbursable	Chi hộ
+phí quản lý|bql|management fee	expense	Phí quản lý
+cơm|ăn|cafe|bánh|phở|bún|súp|trái cây|tiệc|uống|food	expense	Ăn uống
+mua hàng|shop|bhx|coop|siêu thị|mart	expense	Mua sắm & Siêu thị
+xăng|vé xe|grab|gửi xe|xe	expense	Di chuyển
+cầu lông|thể thao|bga	expense	Giải trí & Thể thao
+điện|nước|internet|wifi|nhà	expense	Nhà cửa & Tiện ích
+thuốc|bệnh viện|y tế|khám	expense	Y tế
+trả má|biếu|gia đình	expense	Gia đình
+đổi tiền	internal_transfer	Đổi tiền

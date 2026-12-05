@@ -130,7 +130,7 @@ function renderMonth(ym) {
 
   if (m.budget_remaining_vnd == null) {
     $("kpi-budget-remaining").textContent = "Chưa đặt ngân sách";
-    $("kpi-budget-note").textContent = "Cấu hình hạn mức nhóm trên VPS";
+    $("kpi-budget-note").textContent = "Đặt hạn mức theo nhóm chi tiêu";
   } else {
     $("kpi-budget-remaining").textContent = formatVnd(m.budget_remaining_vnd);
     $("kpi-budget-note").textContent = m.budget_remaining_vnd < 0 ? "Đang vượt hạn mức các nhóm có ngân sách" : "Tổng còn lại của các nhóm đã đặt hạn mức";

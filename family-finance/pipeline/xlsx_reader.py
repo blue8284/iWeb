@@ -6,6 +6,7 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from typing import BinaryIO
 
 VN_TZ = timezone(timedelta(hours=7))
 EXCEL_EPOCH = datetime(1899, 12, 30, tzinfo=VN_TZ)
@@ -39,7 +40,7 @@ def excel_serial_to_dt(value: str | float | int | None) -> datetime | None:
     return EXCEL_EPOCH + timedelta(days=num)
 
 
-def read_xlsx_sheets(path: str, sheet_names: set[str] | None = None) -> dict[str, list[list[str | None]]]:
+def read_xlsx_sheets(path: str | BinaryIO, sheet_names: set[str] | None = None) -> dict[str, list[list[str | None]]]:
     """Read raw cell values from an .xlsx file keyed by sheet name."""
     with zipfile.ZipFile(path) as zf:
         shared: list[str] = []
