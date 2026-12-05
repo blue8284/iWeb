@@ -1,6 +1,6 @@
 @page {
   size: A4;
-  margin: 11mm 13mm;
+  margin: 12mm 14mm;
 }
 
 :root,
@@ -115,6 +115,10 @@ a {
   margin-bottom: 11px;
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.print-page-start {
+  break-before: page;
 }
 
 .exp-header,
