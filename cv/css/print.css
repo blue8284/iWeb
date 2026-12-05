@@ -1,0 +1,145 @@
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #ffffff;
+  --bg-sheet: #ffffff;
+  --bg-subtle: #f8fafc;
+  --text-primary: #111827;
+  --text-secondary: #1f2937;
+  --text-muted: #4b5563;
+  --accent: #0f3d66;
+  --accent-strong: #0d7377;
+  --border: #cbd5e1;
+}
+
+html,
+body {
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 12.2px;
+  line-height: 1.42;
+}
+
+.no-print {
+  display: none !important;
+}
+
+.page-sheet {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #ffffff !important;
+}
+
+a {
+  color: #0f3d66;
+  text-decoration: none;
+}
+
+.cv-header {
+  flex-direction: row;
+  padding-bottom: 12px;
+  gap: 16px;
+}
+
+.candidate-name {
+  font-size: 1.65rem;
+}
+
+.candidate-role {
+  margin: 4px 0 8px;
+  font-size: 0.92rem;
+}
+
+.contact-list {
+  font-size: 0.84rem;
+  gap: 4px 14px;
+}
+
+.qr-card {
+  padding: 6px;
+  background: #ffffff;
+}
+
+.qr-image {
+  width: 78px;
+  height: 78px;
+}
+
+.qr-caption {
+  font-size: 0.65rem;
+}
+
+.cv-section {
+  margin-top: 14px;
+}
+
+.section-title {
+  margin-bottom: 7px;
+  font-size: 0.88rem;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.profile-summary {
+  font-size: 0.88rem;
+}
+
+.skills-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skill-card {
+  padding: 8px 10px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.skill-card h3 {
+  font-size: 0.84rem;
+}
+
+.skill-card p {
+  font-size: 0.8rem;
+}
+
+.exp-item {
+  margin-bottom: 11px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-page-start {
+  break-before: page;
+}
+
+.exp-header,
+.exp-subrole {
+  flex-direction: row;
+}
+
+.exp-bullets,
+.achievement-list {
+  margin-top: 5px;
+  font-size: 0.85rem;
+}
+
+.exp-bullets li,
+.achievement-list li {
+  margin-bottom: 3px;
+}
+
+.bottom-two-col {
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

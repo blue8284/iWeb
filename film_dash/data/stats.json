@@ -69,7 +69,7 @@
     {
       "title": "Project Hail Mary",
       "year": 2026,
-      "total_dl": 234,
+      "total_dl": 237,
       "imdb_id": "tt12042730"
     },
     {
@@ -93,13 +93,13 @@
     {
       "title": "Backrooms",
       "year": 2026,
-      "total_dl": 172,
+      "total_dl": 153,
       "imdb_id": "tt26657236"
     },
     {
       "title": "The Furious",
       "year": 2026,
-      "total_dl": 152,
+      "total_dl": 153,
       "imdb_id": "tt33311069"
     },
     {
@@ -115,15 +115,9 @@
       "imdb_id": "tt32275943"
     },
     {
-      "title": "The Devil Wears Prada 2",
-      "year": 2026,
-      "total_dl": 127,
-      "imdb_id": "tt33612209"
-    },
-    {
       "title": "Beauty in Rope Hell",
       "year": 1983,
-      "total_dl": 121,
+      "total_dl": 122,
       "imdb_id": "tt0285498"
     },
     {
@@ -137,6 +131,12 @@
       "year": 2026,
       "total_dl": 103,
       "imdb_id": "tt0427340"
+    },
+    {
+      "title": "The Devil Wears Prada 2",
+      "year": 2026,
+      "total_dl": 102,
+      "imdb_id": "tt33612209"
     },
     {
       "title": "Hoppers",
@@ -153,14 +153,8 @@
     {
       "title": "Disclosure Day",
       "year": 2026,
-      "total_dl": 95,
+      "total_dl": 96,
       "imdb_id": "tt15047880"
-    },
-    {
-      "title": "Crime 101",
-      "year": 2026,
-      "total_dl": 94,
-      "imdb_id": "tt32430579"
     },
     {
       "title": "The Get Out",
@@ -171,7 +165,7 @@
     {
       "title": "Evil Dead Burn",
       "year": 2026,
-      "total_dl": 91,
+      "total_dl": 92,
       "imdb_id": "tt31170389"
     },
     {
@@ -215,6 +209,12 @@
       "year": 2025,
       "total_dl": 76,
       "imdb_id": "tt9603208"
+    },
+    {
+      "title": "Crime 101",
+      "year": 2026,
+      "total_dl": 75,
+      "imdb_id": "tt32430579"
     },
     {
       "title": "Razor",
